@@ -315,7 +315,7 @@ osc_register_script('jquery-treeview', osc_assets_url('js/jquery.treeview.js'), 
 osc_register_script('jquery-nested', osc_assets_url('js/jquery.ui.nestedSortable.js'), array('jquery', OC_ADMIN ? 'jquery-ui-backoffice' : 'jquery-ui'));
 osc_register_script('jquery-rotate', osc_assets_url('js/jquery.rotate.min.js'), 'jquery');
 osc_register_script('tabber', osc_assets_url('js/tabber-minimized.js'), 'jquery');
-osc_register_script('tiny_mce', osc_assets_url('js/tinymce/tinymce.min.js'));
+osc_register_script('tiny_mce', osc_assets_url('js/tinymce/tinymce.min.js?v=' . OSC_TINYMCE_VERSION));
 osc_register_script('colorpicker', osc_assets_url('js/colorpicker/js/colorpicker.js'));
 osc_register_script('php-date', osc_assets_url('js/date.js'));
 osc_register_script('jquery-fineuploader', osc_assets_url('js/fineuploader/jquery.fineuploader.min.js'), 'jquery');

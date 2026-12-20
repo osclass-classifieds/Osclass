@@ -214,7 +214,8 @@ class CAdminTranslations extends AdminSecBaseModel {
         }
 
         // For core translations, update index.php with correct author and version
-        if(Params::getParam('type') == 'CORE' && Params::getParam('section') == 'CORE') {
+        // locale code is used in function name of generated file
+        if(Params::getParam('type') == 'CORE' && Params::getParam('section') == 'CORE' && is_string(Params::getParam('language')) && preg_match('/^[a-zA-Z0-9_]+$/D', Params::getParam('language'))) {
           $path_index = $this->get_path_index(Params::getParam('language'));
           $locales_all = osc_listLocales();
           $locale_data = isset($locales_all[Params::getParam('language')]) ? $locales_all[Params::getParam('language')] : array();

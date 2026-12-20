@@ -140,6 +140,27 @@ function osc_is_web_user_logged_in() {
   if(Session::newInstance()->_get("userId") > 0) {
     $user = osc_get_user_row(Session::newInstance()->_get("userId"));
 
+    // password was changed on another device: end this session
+    $session_check = (string)Session::newInstance()->_get('userPassCheck');
+    if(isset($user['pk_i_id']) && strpos($session_check, (int)$user['pk_i_id'] . ':') !== 0) {
+      // session started before 8.4.1, or signed in by a plugin without the check: bind it to the current password
+      Session::newInstance()->_set('userPassCheck', osc_user_session_check($user));
+
+    } else if(isset($user['pk_i_id']) && !hash_equals($session_check, osc_user_session_check($user))) {
+      Session::newInstance()->_drop('userId');
+      Session::newInstance()->_drop('userName');
+      Session::newInstance()->_drop('userEmail');
+      Session::newInstance()->_drop('userPhone');
+      Session::newInstance()->_drop('userPassCheck');
+
+      Cookie::newInstance()->pop('oc_userId');
+      Cookie::newInstance()->pop('oc_userSecret');
+      Cookie::newInstance()->set();
+
+      osc_run_hook('user_session_expired', $user);
+      return false;
+    }
+
     View::newInstance()->_exportVariableToView('_loggedUser', $user);
 
     if(isset($user['b_enabled']) && $user['b_enabled']==1) {
@@ -150,8 +171,13 @@ function osc_is_web_user_logged_in() {
   }
 
   //can already be a logged user or not, we'll take a look into the cookie
-  if(Cookie::newInstance()->get_value('oc_userId') != '' && Cookie::newInstance()->get_value('oc_userSecret') != '') {
-    $user = User::newInstance()->findByIdSecret(Cookie::newInstance()->get_value('oc_userId'), Cookie::newInstance()->get_value('oc_userSecret'));
+  // remember-me cookie holds a signed token, never the secret itself
+  if((int)Cookie::newInstance()->get_value('oc_userId') > 0 && Cookie::newInstance()->get_value('oc_userSecret') != '') {
+    $user = User::newInstance()->findByPrimaryKey((int)Cookie::newInstance()->get_value('oc_userId'));
+    if(!isset($user['pk_i_id']) || !hash_equals(osc_user_remember_token($user), (string)Cookie::newInstance()->get_value('oc_userSecret'))) {
+      $user = false;
+    }
+
     View::newInstance()->_exportVariableToView('_loggedUser', $user);
     if(isset($user['b_enabled']) && $user['b_enabled']==1) {
       Session::newInstance()->_set('userId', $user['pk_i_id']);
@@ -159,6 +185,7 @@ function osc_is_web_user_logged_in() {
       Session::newInstance()->_set('userEmail', $user['s_email']);
       $phone = osc_esc_html($user['s_phone_mobile'] ? $user['s_phone_mobile'] : $user['s_phone_land']);
       Session::newInstance()->_set('userPhone', $phone);
+      osc_set_user_session_secret($user);
 
       return true;
     } else {
@@ -257,9 +284,15 @@ function osc_is_admin_user_logged_in() {
 
   //can already be a logged user or not, we'll take a look into the cookie
   if(class_exists('Cookie') && class_exists('Admin')) { // update 420 - installation fix
-    if(Cookie::newInstance()->get_value('oc_adminId') > 0 && Cookie::newInstance()->get_value('oc_adminSecret') != '') {
-      $admin = Admin::newInstance()->findByIdSecret(Cookie::newInstance()->get_value('oc_adminId'), Cookie::newInstance()->get_value('oc_adminSecret'));
-      if(isset($admin['pk_i_id'])) {
+    // remember-me cookie holds a signed token, never the secret itself
+    if((int)Cookie::newInstance()->get_value('oc_adminId') > 0 && Cookie::newInstance()->get_value('oc_adminSecret') != '') {
+      $admin = Admin::newInstance()->findByPrimaryKey((int)Cookie::newInstance()->get_value('oc_adminId'));
+      if(isset($admin['pk_i_id']) && hash_equals(osc_admin_remember_token($admin), (string)Cookie::newInstance()->get_value('oc_adminSecret'))) {
+        // new session id on login (prevents session fixation)
+        if(session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
+          session_regenerate_id(true);
+        }
+
         Session::newInstance()->_set('adminId', $admin['pk_i_id']);
         Session::newInstance()->_set('adminUserName', $admin['s_username']);
         Session::newInstance()->_set('adminName', $admin['s_name']);

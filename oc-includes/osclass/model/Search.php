@@ -279,13 +279,13 @@ class Search extends DAO {
   public function addLocale($locale) {
     if(is_array($locale)) {
       foreach($locale as $l) {
-        if($l!='') {
+        if(is_string($l) && preg_match('/^[a-zA-Z0-9_%-]{1,20}$/D', $l)) {
           $this->locale_code[$l] = $l;
         }
       }
 
     } else {
-      if($locale!='') {
+      if(is_string($locale) && preg_match('/^[a-zA-Z0-9_%-]{1,20}$/D', $locale)) {
         $this->locale_code[$locale] = $locale;
       }
     }

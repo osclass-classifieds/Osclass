@@ -83,7 +83,7 @@ if($backup_folder == '') {
             <div class="form-controls">
               <input type="text" class="input-large" name="bck_dir" value="<?php echo osc_esc_html($backup_folder); ?>" />
               <div class="help-box">
-                <?php _e("<strong>WARNING</strong>: If you don't specify a backup folder, the backup files will be created in the root of your Osclass installation."); ?>
+                <?php _e("<strong>WARNING</strong>: If you don't specify a backup folder, the backup files will be created in the _backup folder of your Osclass installation. It is closed to the web with a .htaccess file; a folder above the web root is safer."); ?>
                 <br />
                 <?php _e("This is the folder in which your backups will be created. We recommend that you choose a non-public path."); ?>
                 <br />

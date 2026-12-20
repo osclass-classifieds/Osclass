@@ -32,14 +32,18 @@ class CWebLanguage extends BaseModel {
     $changed = false;
     $locale = str_replace('-', '_', (string)Params::getParam('locale'));
     $locale_strict = strtolower(substr($locale, 0, 2)) . '_' . strtoupper(substr($locale, 3, 2));   // os810
+    $locales = osc_get_locales_all('FRONT', true);
 
-    //if(preg_match('/.{2}_.{2}/', $locale)) {
-    if(preg_match('/[a-z]{2}_[a-zA-Z]{2}/', $locale) || preg_match('/\/[a-z]{2}-[a-zA-Z]{2}\//', $locale)) {
+    // only codes like en or en_US, full codes only of a language enabled on the site
+    if(!preg_match('/^[a-z]{2}(_[a-z]{2})?$/iD', $locale)) {
+      $locale = '';
+    }
+
+    if(strlen($locale) == 5 && isset($locales[$locale_strict])) {
       Session::newInstance()->_set('userLocale', $locale_strict);
       osc_run_hook('user_locale_changed', $locale_strict);
       $changed = true;
-    //} else if(preg_match('/.{2}/', $locale)) {
-    } else if(preg_match('/[a-z]{2}/', $locale)) {
+    } else if(strlen($locale) == 2) {
       $find_lang = OSCLocale::newInstance()->findByShortCode($locale);
 
       if($find_lang !== false && isset($find_lang['pk_c_code']) && $find_lang['pk_c_code'] != '') {
@@ -49,8 +53,9 @@ class CWebLanguage extends BaseModel {
       }
     }
 
+    // back to the page of this site the visitor came from, never to a foreign one
     $redirect_url = '';
-    if(Params::getServerParam('HTTP_REFERER', false, false) != '') {
+    if(osc_is_site_url(Params::getServerParam('HTTP_REFERER', false, false))) {
       $redirect_url = Params::getServerParam('HTTP_REFERER', false, false);
     } else {
       $redirect_url = osc_base_url(true);

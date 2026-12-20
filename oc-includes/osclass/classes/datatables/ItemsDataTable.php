@@ -304,19 +304,19 @@ class ItemsDataTable extends DataTable {
         $this->withFilters = true;
       }
       if($k === 'b_premium' && $v != '') {
-        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_premium = '.$v);
+        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_premium = '.(int)$v);   // flags are numbers
         $this->withFilters = true;
       }
       if($k === 'b_active' && $v != '') {
-        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_active = '.$v);
+        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_active = '.(int)$v);   // flags are numbers
         $this->withFilters = true;
       }
       if($k === 'b_enabled' && $v != '') {
-        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_enabled = '.$v);
+        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_enabled = '.(int)$v);   // flags are numbers
         $this->withFilters = true;
       }
       if($k === 'b_spam' && $v != '') {
-        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_spam = '.$v);
+        $this->mSearch->addItemConditions(DB_TABLE_PREFIX.'t_item.b_spam = '.(int)$v);   // flags are numbers
         $this->withFilters = true;
       }
       if($k === 'contactName' && $v != '') {

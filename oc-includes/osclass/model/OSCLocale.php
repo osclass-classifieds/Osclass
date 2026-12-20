@@ -213,10 +213,16 @@ class OSCLocale extends DAO {
    * @return array
    */
   public function findByShortCode($code) {
+    // only a 2-letter language code can match
+    $code = strtolower(is_string($code) ? $code : '');
+    if(!preg_match('/^[a-z]{2}$/D', $code)) {
+      return false;
+    }
+
     $this->dao->select();
     $this->dao->from($this->getTableName());
     $this->dao->orderBy('b_enabled', 'DESC');
-    $this->dao->where(sprintf('left(pk_c_code, 2) = "%s"', strtolower($code)));
+    $this->dao->where('left(pk_c_code, 2) =', $code);
     $this->dao->limit(1);
 
     $result = $this->dao->get();

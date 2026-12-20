@@ -46,8 +46,13 @@ if($type == '' || $type == 'page') {
   $image_folder_path = osc_uploads_path() . 'item-images/';
 } elseif($type == 'widget') {
   $image_folder_path = osc_uploads_path() . 'widget-images/';
+} elseif($type == 'user') {
+  $image_folder_path = osc_uploads_path() . 'user-images/';
 } elseif($type == 'custom') {
   $image_folder_path = osc_uploads_path() . 'custom-images/';
+} else {
+  header("HTTP/1.1 400 Invalid type.");
+  exit;
 }
 
 

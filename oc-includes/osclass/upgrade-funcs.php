@@ -984,6 +984,18 @@ if($current_version < 840) {
   $updated_version = 840;       // Version 8.4.0
 }
 
+if($current_version < 841) {
+  // Security release, no database changes. Backups made by earlier versions in the web root move to the protected backup folder.
+  $backup_dir = osc_backup_path();
+  foreach((array)@scandir(ABS_PATH) as $backup_file) {
+    if(preg_match('/^(osclass_(db|file)_backup_[0-9]+\.(sql|zip)|osclass_backup\.[a-z0-9._\-]+)$/iD', (string)$backup_file) && is_file(ABS_PATH . $backup_file) && $backup_dir != ABS_PATH) {
+      @rename(ABS_PATH . $backup_file, $backup_dir . $backup_file);
+    }
+  }
+
+  $updated_version = 841;       // Version 8.4.1
+}
+
 // Resolve current version
 // Critical for auto-upgrade, where constant OSCLASS_VERSION keeps current installation version, as new file is being downloaded
 $known_version = (int)str_replace('.', '', OSCLASS_VERSION);

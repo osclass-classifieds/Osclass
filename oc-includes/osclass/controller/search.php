@@ -372,6 +372,7 @@ class CWebSearch extends BaseModel {
     $p_sPattern = (is_array($p_sPattern) ? '' : trim((string)$p_sPattern));
     $p_sPattern = html_entity_decode($p_sPattern, ENT_QUOTES, 'UTF-8');
     $p_sPattern = preg_replace('/<\/?[a-zA-Z][^>]*>/', '', $p_sPattern);
+    $p_sPattern = preg_replace('/<(?=[a-zA-Z\/!?])/', '', $p_sPattern);   // no unclosed tag either, "<500" stays
     $p_sPattern = osc_apply_filter('search_pattern', $p_sPattern);
 
     // ADD TO THE LIST OF LAST SEARCHES
@@ -558,6 +559,7 @@ class CWebSearch extends BaseModel {
     
     if(is_array($custom_fields)) {
       foreach($custom_fields as $key => $aux) {
+        $key = (int)$key;   // field ids are numbers
         if(in_array($key, $fields)) {
           $field = Field::newInstance()->findByPrimaryKey($key);
           
@@ -612,8 +614,8 @@ class CWebSearch extends BaseModel {
               
             case 'DATEINTERVAL':
               if(is_array($aux) && (!empty($aux['from']) && !empty($aux['to']))) {
-                $from = $aux['from'];
-                $to = $aux['to'];
+                $from = (int)$aux['from'];
+                $to = (int)$aux['to'];
                 $start = $from;
                 $end = $to;
                 $sql = "SELECT fk_i_item_id FROM $table WHERE ";

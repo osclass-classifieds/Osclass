@@ -16,7 +16,7 @@
  */
 
 if(!defined('OSCLASS_VERSION')){
-  define('OSCLASS_VERSION', '8.4.0');
+  define('OSCLASS_VERSION', '8.4.1');
 }
 
 if(!defined('OC_ADMIN')) {
@@ -213,4 +213,9 @@ if(!defined('IMPORTSQL_FORCE_COLLATE')){
 
 if(!defined('MAX_ITEMS_PER_ALERT')){
   define('MAX_ITEMS_PER_ALERT', 50);
+}
+
+// Bundled TinyMCE version, also the browser cache key of its files
+if(!defined('OSC_TINYMCE_VERSION')){
+  define('OSC_TINYMCE_VERSION', '5.10.9');
 }

@@ -258,6 +258,7 @@ class CWebUser extends WebSecBaseModel {
         }
 
         User::newInstance()->update(array('s_password' => osc_hash_password(Params::getParam ('new_password', false, false))), array('pk_i_id' => Session::newInstance()->_get('userId')));
+        osc_rotate_user_secret($user['pk_i_id'], 'change');
 
         osc_add_flash_ok_message(_m('The password has been changed'));
         $this->redirectTo(osc_user_profile_url());

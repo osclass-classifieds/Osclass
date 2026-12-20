@@ -232,6 +232,11 @@ class User extends DAO {
    * @return array|bool
 */
   public function findByIdSecret($id, $secret, $locale = null) {
+    // an empty secret never matches
+    if(!is_scalar($secret) || (string)$secret === '') {
+      return false;
+    }
+
     $this->dao->select();
     $this->dao->from($this->getTableName());
     $conditions = array(

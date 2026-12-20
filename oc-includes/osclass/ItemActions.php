@@ -1884,7 +1884,8 @@ class ItemActions {
 
     if(is_array($ajax_photos) && !empty($ajax_photos)) {
       foreach($ajax_photos as $photo) {
-        if(trim((string)$photo) != '' && file_exists(osc_content_path() . 'uploads/temp/' . $photo)) {
+        // only names the uploader gave to files in the temporary folder
+        if(is_string($photo) && preg_match('/^(auto_)?(qq|uppy)file_[a-f0-9]+\.[a-z0-9]+$/iD', $photo) && file_exists(osc_content_path() . 'uploads/temp/' . $photo)) {
           $order = 0;
 
           if(osc_image_upload_reorder()) {

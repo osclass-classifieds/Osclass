@@ -411,20 +411,48 @@ function osc_highlight($txt, $len = 300, $start_tag = '<strong>', $end_tag = '</
 
 // Get referer url
 function osc_get_http_referer() {
-  if(Rewrite::newInstance()->get_http_referer() != '') {
-    return Rewrite::newInstance()->get_http_referer();
+  // only an address of this site: callers redirect to it and the http_referer parameter or Referer header can point anywhere
+  $ref = (string)Rewrite::newInstance()->get_http_referer();
 
-  } elseif(Cookie::newInstance()->_getTrueReferer() != '') {
-    return Cookie::newInstance()->_getTrueReferer();
-
-  } else if(Session::newInstance()->_getReferer() != '') {
-    return Session::newInstance()->_getReferer();
-
-  } else if(Params::existServerParam('HTTP_REFERER') && filter_var(Params::getServerParam('HTTP_REFERER', false, false), FILTER_VALIDATE_URL)){
-    return Params::getServerParam('HTTP_REFERER', false, false);
+  if(!osc_is_site_url($ref)) {
+    $ref = (string)Cookie::newInstance()->_getTrueReferer();
   }
 
-  return '';
+  if(!osc_is_site_url($ref)) {
+    $ref = (string)Session::newInstance()->_getReferer();
+  }
+
+  if(!osc_is_site_url($ref)) {
+    $ref = (string)Params::getServerParam('HTTP_REFERER', false, false);
+  }
+
+  return (osc_is_site_url($ref) ? $ref : '');
+}
+
+
+/**
+ * True for an http(s) address on this site's host (with subdomains on, also the parent domain and its subdomains), safe as a redirect target.
+ *
+ * @param string $url
+ *
+ * @return bool
+ * @since 8.4.1
+ */
+function osc_is_site_url($url) {
+  $url = (string)$url;
+  if(!preg_match('#^https?://#i', $url) || preg_match('/[\x00-\x1F\x7F\\\\]/', $url)) {
+    return false;
+  }
+
+  $host = strtolower((string)parse_url($url, PHP_URL_HOST));
+  $own = strtolower((string)parse_url(osc_base_url(), PHP_URL_HOST));
+  $parent = (osc_subdomain_enabled() ? strtolower(trim((string)osc_get_parent_domain(), './ ')) : '');
+
+  if($host === '' || !preg_match('/^[a-z0-9.-]+$/D', $host)) {
+    return false;
+  }
+
+  return ($host === $own || ($parent !== '' && ($host === $parent || substr($host, -strlen($parent) - 1) === '.' . $parent)));
 }
 
 function osc_add_route($id, $regexp, $url, $file, $user_menu = false, $location = "custom", $section = "custom", $title = "Custom") {

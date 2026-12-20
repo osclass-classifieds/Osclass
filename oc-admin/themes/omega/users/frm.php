@@ -125,7 +125,6 @@ function customHead2() {
   <script type="text/javascript">
     tinyMCE.init({
       selector: "textarea[name^='s_info[']",
-      mode : "textareas",
       width: "100%",
       height: "560px",
       language: 'en',
@@ -174,7 +173,7 @@ function customHead2() {
             return;
           }
 
-          json = JSON.parse(xhr.responseText);
+          try { json = JSON.parse(xhr.responseText); } catch(e) { json = null; }
 
           if(!json || typeof json.location != 'string') {
             failure('Invalid JSON: ' + xhr.responseText);
@@ -187,11 +186,8 @@ function customHead2() {
         formData = new FormData();
         //formData.append('file', blobInfo.blob(), fileName(blobInfo));
 
-        if(typeof(blobInfo.blob().name) !== undefined) {
-          fileName = blobInfo.blob().name;
-        } else {
-          fileName = blobInfo.filename();
-        }
+        // Pasted or dropped images are a Blob without name, filename() gives one with extension
+        var fileName = blobInfo.blob().name || blobInfo.filename();
 
         formData.append('file', blobInfo.blob(), fileName);
 
@@ -199,7 +195,7 @@ function customHead2() {
       },
       mobile: {
         menubar: true,
-        toolbar_mode: true
+        toolbar_mode: 'scrolling'
       }
     });
   </script>
@@ -362,11 +358,11 @@ osc_current_admin_theme_path('parts/header.php');
         <div class="form-label"><?php _e('Last access'); ?></div>
         <div class="form-controls">
           <div class='form-label-checkbox'>
-            <?php echo sprintf(__("%s on %s"), $user['s_access_ip'], $user['dt_access_date']);?>
+            <?php echo sprintf(__("%s on %s"), osc_esc_html($user['s_access_ip']), $user['dt_access_date']);?>
 
             <?php if($user['s_access_ip'] != '' && osc_ip_lookup_url($user['s_access_ip']) !== false) { ?>
               <p style="font-size:13px;">
-                <a target="_blank" href="<?php echo osc_ip_lookup_url($user['s_access_ip']); ?>"><?php _e('Lookup IP'); ?></a>
+                <a target="_blank" href="<?php echo osc_esc_html(osc_ip_lookup_url($user['s_access_ip'])); ?>"><?php _e('Lookup IP'); ?></a>
               </p>
             <?php } ?>
           </div>

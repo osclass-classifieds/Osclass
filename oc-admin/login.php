@@ -34,6 +34,13 @@ class CAdminLogin extends AdminBaseModel
         $page_redirect = '';
         $password = Params::getParam('password', false, false);
 
+        // admin language only from the list of enabled admin languages, otherwise the default one
+        $locale = (is_string(Params::getParam('locale')) ? Params::getParam('locale') : '');
+        $admin_locales = osc_get_locales_all('BACK', true);
+        if(!isset($admin_locales[$locale])) {
+          $locale = '';
+        }
+
         $is_demo = false;
         if((defined('DEMO_PLUGINS') && DEMO_PLUGINS === true) || (defined('DEMO_THEMES') && DEMO_THEMES === true) || (defined('DEMO') && DEMO === true)) {
           $is_demo = true;
@@ -120,15 +127,18 @@ class CAdminLogin extends AdminBaseModel
           // currently it only updates secret if it is blank
           if($admin['s_secret'] == '') {
             require_once osc_lib_path() . 'osclass/helpers/hSecurity.php';
-            $secret = osc_genRandomPassword();
+            $secret = osc_genRandomPassword(32);
             Admin::newInstance()->update(array('s_secret' => $secret), array('pk_i_id' => $admin['pk_i_id']));
             $admin['s_secret'] = $secret;
           }
 
+          // token is built from the saved row (password hash may have been renewed above)
+          $admin = Admin::newInstance()->findByPrimaryKey($admin['pk_i_id']);
+
           // Cookie::newInstance()->set_expires(osc_time_cookie());
           Cookie::newInstance()->push('oc_adminId', $admin['pk_i_id']);
-          Cookie::newInstance()->push('oc_adminSecret', $admin['s_secret']);
-          Cookie::newInstance()->push('oc_adminLocale', Params::getParam('locale'));
+          Cookie::newInstance()->push('oc_adminSecret', osc_admin_remember_token($admin));
+          Cookie::newInstance()->push('oc_adminLocale', $locale);
           Cookie::newInstance()->set();
         }
 
@@ -137,11 +147,16 @@ class CAdminLogin extends AdminBaseModel
           Admin::newInstance()->updateLoginFailed($admin['pk_i_id'], 0);   // reset fail login counter
         }
 
+        // new session id on login (prevents session fixation)
+        if(session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
+          session_regenerate_id(true);
+        }
+
         Session::newInstance()->_set('adminId', $admin['pk_i_id']);
         Session::newInstance()->_set('adminUserName', $admin['s_username']);
         Session::newInstance()->_set('adminName', $admin['s_name']);
         Session::newInstance()->_set('adminEmail', $admin['s_email']);
-        Session::newInstance()->_set('adminLocale', Params::getParam('locale'));
+        Session::newInstance()->_set('adminLocale', $locale);
 
         osc_run_hook('login_admin', $admin);
 
@@ -174,14 +189,8 @@ class CAdminLogin extends AdminBaseModel
             }
           }
 
-          require_once osc_lib_path() . 'osclass/helpers/hSecurity.php';
-          $newPassword = osc_genRandomPassword(40);
-
-          Admin::newInstance()->update(
-            array('s_secret' => $newPassword),
-            array('pk_i_id' => $admin['pk_i_id'])
-          );
-          $password_url = osc_forgot_admin_password_confirm_url($admin['pk_i_id'], $newPassword);
+          // signed link valid for 1 hour, the account itself is not changed
+          $password_url = osc_forgot_admin_password_confirm_url($admin['pk_i_id'], osc_admin_reset_code($admin));
 
           osc_run_hook('hook_email_user_forgot_password', $admin, $password_url);
         }
@@ -191,7 +200,7 @@ class CAdminLogin extends AdminBaseModel
         break;
 
       case('forgot'):     // form to recover the password (in this case we have the form in /gui/)
-        $admin = Admin::newInstance()->findByIdSecret(Params::getParam('adminId'), Params::getParam('code'));
+        $admin = osc_admin_by_reset_code(Params::getParam('adminId'), Params::getParam('code'));
         if(!$admin ) {
           osc_add_flash_error_message( _m('Sorry, the link is not valid'), 'admin');
           $this->redirectTo( osc_admin_base_url() );
@@ -202,15 +211,20 @@ class CAdminLogin extends AdminBaseModel
 
       case('forgot_post'):
         osc_csrf_check();
-        $admin = Admin::newInstance()->findByIdSecret(Params::getParam('adminId'), Params::getParam('code'));
+        $admin = osc_admin_by_reset_code(Params::getParam('adminId'), Params::getParam('code'));
         if(!$admin ) {
           osc_add_flash_error_message( _m('Sorry, the link is not valid'), 'admin');
           $this->redirectTo( osc_admin_base_url() );
         }
 
+        if(Params::getParam('new_password', false, false) == '') {
+          osc_add_flash_error_message( _m('The password cannot be empty'), 'admin');
+          $this->redirectTo(osc_forgot_admin_password_confirm_url(Params::getParam('adminId'), Params::getParam('code')));
+        }
+
         if(Params::getParam('new_password', false, false) == Params::getParam('new_password2', false, false) ) {
           Admin::newInstance()->update(
-            array('s_secret' => osc_genRandomPassword()
+            array('s_secret' => osc_genRandomPassword(32)
               , 's_password' => osc_hash_password(Params::getParam('new_password', false, false))
             ), array('pk_i_id' => $admin['pk_i_id'])
           );

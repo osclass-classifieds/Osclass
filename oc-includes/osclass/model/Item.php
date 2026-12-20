@@ -725,7 +725,7 @@ class Item extends DAO {
     // Item ID
     if(isset($options['item_id'])) {
       if(is_array($options['item_id'])) {
-        $item_ids = implode(',', array_filter(array_unique(array_map('trim', $options['item_id']))));
+        $item_ids = implode(',', array_filter(array_unique(array_map('intval', $options['item_id']))));
 
         if($item_ids != '') {
           $this->dao->where(sprintf('i.pk_i_id in (%s)', $item_ids));
@@ -1255,7 +1255,7 @@ class Item extends DAO {
    */
   public function enableByCategory($enable, $aIds) {
     $sql  = sprintf('UPDATE %st_item SET b_enabled = %d WHERE ', DB_TABLE_PREFIX, $enable);
-    $sql .= sprintf('%st_item.fk_i_category_id IN (%s)', DB_TABLE_PREFIX, implode(',', $aIds));
+    $sql .= sprintf('%st_item.fk_i_category_id IN (%s)', DB_TABLE_PREFIX, implode(',', array_map('intval', (array)$aIds)));   // category ids are numbers
 
     return $this->dao->query($sql);
   }

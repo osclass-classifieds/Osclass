@@ -228,13 +228,14 @@ abstract class BaseModel {
           $locale = osc_current_user_locale();
 
           //if($lang != '' && (preg_match('/.{2}_.{2}/', $lang) && $locale != $lang || preg_match('/.{2}/', $lang) && substr($locale, 0, 2) != $lang)) {
-          if($lang != '' && (preg_match('/.{2}_.{2}/', $lang) || preg_match('/.{2}/', $lang))) {
+          // only codes like en or en_us
+          if($lang != '' && (preg_match('/^[a-z]{2}_[a-z]{2}$/iD', $lang) || preg_match('/^[a-z]{2}$/iD', $lang))) {
             $find_lang = false;
 
-            if(preg_match('/.{2}_.{2}/', $lang)) {
+            if(preg_match('/^[a-z]{2}_[a-z]{2}$/iD', $lang)) {
               $lang = strtolower(substr($lang, 0, 2)) . '_' . strtolower(substr($lang, 3, 2));
               $find_lang = OSCLocale::newInstance()->findByShortCode($lang);
-            } else if(preg_match('/.{2}/', $lang)) {
+            } else if(preg_match('/^[a-z]{2}$/iD', $lang)) {
               $find_lang = OSCLocale::newInstance()->findByShortCode($lang);
             }
 

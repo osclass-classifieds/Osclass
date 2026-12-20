@@ -282,6 +282,11 @@ class CAdminAppearance extends AdminSecBaseModel {
           };
         }
 
+        // only PHP files of themes and plugins, never uploaded content
+        if(!is_string($file) || !preg_match('#^' . preg_quote(OC_CONTENT_FOLDER, '#') . '/(themes|plugins)/[^?]+\.php$#iD', $file)) {
+          $file = '../';
+        }
+
         if(strpos($file, '../')!==false || strpos($file, '..\\')!==false || !file_exists(osc_base_path() . $file)) {
           osc_add_flash_warning_message(__('Error loading theme custom file'), 'admin');
         };

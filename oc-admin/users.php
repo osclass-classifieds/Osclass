@@ -934,6 +934,7 @@ class CAdminUsers extends AdminSecBaseModel {
         Session::newInstance()->_set('userName', $user['s_name']);
         Session::newInstance()->_set('userEmail', $user['s_email']);
         Session::newInstance()->_set('userPhone', $user['s_phone_mobile'] ? $user['s_phone_mobile'] : $user['s_phone_land']);
+        osc_set_user_session_secret($user);
 
         osc_run_hook('after_login', $user, osc_user_dashboard_url());
         osc_add_flash_ok_message(sprintf(_m('You have logged in as %s'), '<strong>' . $user['s_name'] . '</strong>'));

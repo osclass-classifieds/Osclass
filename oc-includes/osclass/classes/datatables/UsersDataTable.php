@@ -172,7 +172,7 @@ class UsersDataTable extends DataTable {
           $userName = osc_esc_html($aRow['s_name']);
         }
         $row['name'] = $userName . $actions;
-        $row['email'] = '<a href="' . osc_admin_base_url(true) . '?page=items&userId='. $aRow['pk_i_id'] .'&user='. $aRow['s_name'] .'">' . $aRow['s_email'] . '</a>';
+        $row['email'] = '<a href="' . osc_admin_base_url(true) . '?page=items&userId='. $aRow['pk_i_id'] .'&user='. urlencode((string)$aRow['s_name']) .'">' . osc_esc_html($aRow['s_email']) . '</a>';
         $phone = trim((string)($aRow['s_phone_mobile'] <> '' ? $aRow['s_phone_mobile'] : $aRow['s_phone_land']));
         if($phone != '') {
           $phoneFilter = ltrim($phone, '+');
@@ -180,7 +180,7 @@ class UsersDataTable extends DataTable {
         } else {
           $row['phone'] = '';
         }
-        $row['username'] = $aRow['s_username'];
+        $row['username'] = osc_esc_html($aRow['s_username']);
 
         $locationParts = array();
         if(trim((string)$aRow['s_country']) != '') {

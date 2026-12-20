@@ -667,14 +667,30 @@ class CAdminAjax extends AdminSecBaseModel {
           exit;
         }
 
-        osc_csrf_check(false);
+        osc_csrf_check();
 
         $error = 0;
         $message = __('Everything looks good!');
 
-        $url_source_file = Params::getParam('market_download');
-        $filename = Params::getParam('market_filename');
-        $folder = ABS_PATH . OC_CONTENT_FOLDER . '/' . Params::getParam('market_type') . '/' . Params::getParam('market_prod_name') . '/languages/';
+        $url_source_file = (is_string(Params::getParam('market_download')) ? Params::getParam('market_download') : '');
+        $filename = (is_string(Params::getParam('market_filename')) ? Params::getParam('market_filename') : '');
+        $market_type = (is_string(Params::getParam('market_type')) ? Params::getParam('market_type') : '');
+        $prod_name = (is_string(Params::getParam('market_prod_name')) ? Params::getParam('market_prod_name') : '');
+        $folder = ABS_PATH . OC_CONTENT_FOLDER . '/' . $market_type . '/' . $prod_name . '/languages/';
+
+        // translations only: from the translation server, into the languages folder of an installed plugin or theme
+        $source_host = strtolower((string)parse_url($url_source_file, PHP_URL_HOST));
+        $source_ok = false;
+        foreach(array('osclass-classifieds.com', 'osclasspoint.com', strtolower((string)parse_url(osc_language_url(), PHP_URL_HOST))) as $allowed_host) {
+          if($allowed_host != '' && ($source_host === $allowed_host || substr($source_host, -strlen('.' . $allowed_host)) === '.' . $allowed_host)) {
+            $source_ok = true;
+          }
+        }
+
+        if(!$source_ok || !preg_match('#^https?://#i', $url_source_file) || !in_array($market_type, array('plugins', 'themes'), true) || !preg_match('/^[a-zA-Z0-9_\-]+$/D', $prod_name) || !is_dir(ABS_PATH . OC_CONTENT_FOLDER . '/' . $market_type . '/' . $prod_name) || !preg_match('/^[a-zA-Z0-9_.\-]+\.zip$/iD', $filename)) {
+          echo json_encode(array('error' => 2, 'message' => __('Download failed')));
+          exit;
+        }
 
         $result = osc_downloadFile($url_source_file, $filename);
 
@@ -695,10 +711,23 @@ class CAdminAjax extends AdminSecBaseModel {
               $fail = 0;
               while(false !== ($_file = readdir($handle))) {
                 if($_file != '.' && $_file != '..') {
-                  $copyprocess = osc_copy(osc_content_path() . "downloads/oc-temp/" . $_file, $folder_dest . $_file);
-                  if($copyprocess == false) {
-                    $fail = 1;
-                  };
+                  $temp_path = osc_content_path() . "downloads/oc-temp/" . $_file;
+
+                  // only .po and .mo files, loose or in a locale folder (de_DE/messages.po)
+                  if(is_dir($temp_path) && preg_match('/^[a-z]{2}_[a-zA-Z]{2}$/D', $_file)) {
+                    @mkdir($folder_dest . $_file, 0755, true);
+                    $lang_files = glob($temp_path . '/*');
+                    foreach((is_array($lang_files) ? $lang_files : array()) as $lang_file) {
+                      if(is_file($lang_file) && preg_match('/\.(po|mo)$/iD', $lang_file) && !@copy($lang_file, $folder_dest . $_file . '/' . basename($lang_file))) {
+                        $fail = 1;
+                      }
+                    }
+                  } else if(is_file($temp_path) && preg_match('/\.(po|mo)$/iD', $_file)) {
+                    @mkdir($folder_dest, 0755, true);
+                    if(!@copy($temp_path, $folder_dest . $_file)) {
+                      $fail = 1;
+                    }
+                  }
                 }
               }
               closedir($handle);

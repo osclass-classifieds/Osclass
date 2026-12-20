@@ -103,13 +103,14 @@ class Region extends DAO
    * @return array
    */
   public function findByName($name, $country = null) {
-    if(trim((string)$name) == '') {
+    if(!is_scalar($name) || trim((string)$name) == '') {
       return array();
     }
 
     $this->dao->select();
     $this->dao->from($this->getTableName());
-    $this->dao->where(sprintf('(s_name="%s" OR s_name_native="%s")', $name, $name));
+    $name_esc = $this->dao->escape((string)$name);
+    $this->dao->where(sprintf('(s_name=%s OR s_name_native=%s)', $name_esc, $name_esc));
     if($country!=null) {
       $this->dao->where('fk_c_country_code', $country);
     }
