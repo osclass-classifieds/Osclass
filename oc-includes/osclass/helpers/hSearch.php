@@ -1920,7 +1920,20 @@ function osc_get_canonical() {
     $url = View::newInstance()->_get('canonical');
   }
 
-  return osc_apply_filter('osc_get_canonical', $url);
+  return osc_url_attr_encode(osc_apply_filter('osc_get_canonical', $url));
+}
+
+
+/**
+ * Percent-encodes characters that could end an HTML attribute or tag. The URL still points to the same address.
+ *
+ * @param string $url
+ *
+ * @return string
+ * @since 8.4.1
+ */
+function osc_url_attr_encode($url) {
+  return str_replace(array('"', "'", '<', '>', ' ', '`'), array('%22', '%27', '%3C', '%3E', '%20', '%60'), (string)$url);
 }
 
 

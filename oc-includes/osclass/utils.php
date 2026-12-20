@@ -1118,6 +1118,38 @@ function osc_rename_dir($path, $old_dir, $new_dir, $clean_before_rename = false)
 
 
 /**
+ * Folder for backup files: the Backup folder of Tools > Backup (preference tools_backup_folder), else a _backup folder in the root of the installation.
+ * The default folder is created on first use with a deny-all .htaccess, so the files are not downloadable from the web. Set a folder above the web root for full safety.
+ *
+ * @return string path with a trailing slash
+ * @since 8.4.1
+ */
+function osc_backup_path() {
+  $path = trim((string)osc_get_preference('tools_backup_folder', 'osclass'));
+
+  $root = rtrim(osc_base_path(), '/\\') . '/';
+
+  // the root itself (the old default, saved by every earlier backup run) counts as not set
+  if($path != '' && rtrim($path, '/\\') . '/' != $root) {
+    return rtrim($path, '/\\') . '/';
+  }
+
+  $path = $root . '_backup/';
+
+  if(!is_dir($path)) {
+    @mkdir($path, 0755, true);
+  }
+
+  if(is_dir($path) && !file_exists($path . '.htaccess')) {
+    @file_put_contents($path . '.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
+    @file_put_contents($path . 'index.php', '<?php http_response_code(404);');
+  }
+
+  return $path;
+}
+
+
+/**
  * Dump osclass database into path file
  *
  * @param string $path
@@ -1900,8 +1932,9 @@ function _zip_folder_ziparchive($archive_folder, $archive_name) {
       $dh = opendir($dir);
       while(false !== ($_file = readdir($dh))) {
         $is_backup_file = (stripos($_file, 'Osclass_backup.') !== false || stripos($_file, 'osclass_file_backup_') === 0 || stripos($_file, 'osclass_db_backup_') === 0);
+        $is_config = (str_replace(ABS_PATH, '', $dir . $_file) === 'config.php');   // database password and secret key never leave the server in an archive
 
-        if($_file !== '.' && $_file !== '..' && !$is_backup_file) {
+        if($_file !== '.' && $_file !== '..' && !$is_backup_file && !$is_config) {
           if(is_file($dir . $_file)) {
             $zip->addFile($dir . $_file, str_replace(ABS_PATH, '', $dir . $_file));
           } elseif(is_dir($dir . $_file)) {
@@ -1949,6 +1982,11 @@ function _zip_folder_pclzip($archive_folder, $archive_name) {
       $v_remove = substr($v_dir, 2);
     }
     $v_list = $zip->create($dir, PCLZIP_OPT_REMOVE_PATH, $v_remove, PCLZIP_OPT_BY_EREG, '(Osclass_backup\.|osclass_file_backup_|osclass_db_backup_)');
+
+    // database password and secret key never leave the server in an archive
+    if($v_list != 0) {
+      $zip->delete(PCLZIP_OPT_BY_NAME, 'config.php');
+    }
 
     return !($v_list == 0);
   }
@@ -2614,7 +2652,8 @@ function get_ip() {
  * @return string
  */
 function osc_get_ip() {
-  if(isset($_SERVER["HTTP_CF_CONNECTING_IP"])) {
+  // a header counts only when it holds a valid IP address
+  if(isset($_SERVER["HTTP_CF_CONNECTING_IP"]) && filter_var($_SERVER["HTTP_CF_CONNECTING_IP"], FILTER_VALIDATE_IP)) {
     $_SERVER['REMOTE_ADDR'] = $_SERVER["HTTP_CF_CONNECTING_IP"];
     $_SERVER['HTTP_CLIENT_IP'] = $_SERVER["HTTP_CF_CONNECTING_IP"];
   }
@@ -2628,7 +2667,7 @@ function osc_get_ip() {
   } elseif(filter_var($forward, FILTER_VALIDATE_IP)) {
     $ip = $forward;
   } else {
-    $ip = $remote;
+    $ip = (filter_var($remote, FILTER_VALIDATE_IP) ? $remote : '');
   }
 
   return $ip;

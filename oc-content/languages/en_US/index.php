@@ -21,7 +21,7 @@ function locale_en_US_info() {
     'name'            => 'English (US)',
     'short_name'      => 'English',
     'description'     => 'American english translation',
-    'version'         => '8.4.0',
+    'version'         => '8.4.1',
     'author_name'     => 'OsclassPoint',
     'author_url'      => 'https://osclass-classifieds.com/',
     'currency_format' => '{NUMBER} {CURRENCY}',

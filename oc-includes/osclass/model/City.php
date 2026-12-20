@@ -173,13 +173,14 @@ class City extends DAO
    * @return array
    */
   public function findByName($cityName, $regionId = null) {
-    if(trim((string)$cityName) == '') {
+    if(!is_scalar($cityName) || trim((string)$cityName) == '') {
       return array();
     }
 
     $this->dao->select($this->getFields());
     $this->dao->from($this->getTableName());
-    $this->dao->where(sprintf('(s_name="%s" OR s_name_native="%s")', $cityName, $cityName));
+    $name_esc = $this->dao->escape((string)$cityName);
+    $this->dao->where(sprintf('(s_name=%s OR s_name_native=%s)', $name_esc, $name_esc));
     $this->dao->limit(1);
     if($regionId != null ) {
       $this->dao->where('fk_i_region_id', $regionId);

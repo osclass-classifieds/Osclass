@@ -182,18 +182,12 @@ class CWebLogin extends BaseModel {
 
         } else if($logged==3) {
           if(Params::getParam('remember') == 1) {
-            // disabled, otherwise you could not keep login from different devices
-            // currently it only updates secret if it is blank
-            if($user['s_secret'] == '') {
-              require_once osc_lib_path() . 'osclass/helpers/hSecurity.php';
-              $secret = osc_genRandomPassword();
-              User::newInstance()->update(array('s_secret' => $secret), array('pk_i_id' => $user['pk_i_id']));
-              $user['s_secret'] = $secret;
-            }
+            // secret is shared by all devices, bootstrap_login creates it when blank; token is built from the saved row
+            $user = User::newInstance()->findByPrimaryKey($user['pk_i_id']);
 
             // Cookie::newInstance()->set_expires(osc_time_cookie());
             Cookie::newInstance()->push('oc_userId', $user['pk_i_id']);
-            Cookie::newInstance()->push('oc_userSecret', $user['s_secret']);
+            Cookie::newInstance()->push('oc_userSecret', osc_user_remember_token($user));
             Cookie::newInstance()->set();
           }
 
@@ -329,6 +323,7 @@ class CWebLogin extends BaseModel {
              ),
               array('pk_i_id' => $user['pk_i_id'])
            );
+            osc_rotate_user_secret($user['pk_i_id'], 'reset');
             osc_add_flash_ok_message(_m('The password has been changed'));
             $this->redirectTo(osc_user_login_url());
           } else {

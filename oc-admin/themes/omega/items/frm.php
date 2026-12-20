@@ -138,7 +138,6 @@ function customHead2() {
   <script type="text/javascript">
     tinyMCE.init({
       selector: 'textarea[name^="description["]',
-      mode : "textareas",
       width: "100%",
       height: "560px",
       language: 'en',
@@ -187,7 +186,7 @@ function customHead2() {
             return;
           }
 
-          json = JSON.parse(xhr.responseText);
+          try { json = JSON.parse(xhr.responseText); } catch(e) { json = null; }
 
           if(!json || typeof json.location != 'string') {
             failure('Invalid JSON: ' + xhr.responseText);
@@ -200,11 +199,8 @@ function customHead2() {
         formData = new FormData();
         //formData.append('file', blobInfo.blob(), fileName(blobInfo));
 
-        if(typeof(blobInfo.blob().name) !== undefined) {
-          fileName = blobInfo.blob().name;
-        } else {
-          fileName = blobInfo.filename();
-        }
+        // Pasted or dropped images are a Blob without name, filename() gives one with extension
+        var fileName = blobInfo.blob().name || blobInfo.filename();
 
         formData.append('file', blobInfo.blob(), fileName);
 
@@ -212,7 +208,7 @@ function customHead2() {
       },
       mobile: {
         menubar: true,
-        toolbar_mode: true
+        toolbar_mode: 'scrolling'
       }
     });
   </script>
@@ -412,11 +408,11 @@ osc_current_admin_theme_path( 'parts/header.php' );
 
                     <?php if(osc_item_ip() != '' && osc_ip_lookup_url(osc_item_ip()) !== false) { ?>
                       <span style="font-weight:normal;">
-                        (<a target="_blank" href="<?php echo osc_ip_lookup_url(osc_item_ip()); ?>"><?php _e('Lookup IP'); ?></a>)
+                        (<a target="_blank" href="<?php echo osc_esc_html(osc_ip_lookup_url(osc_item_ip())); ?>"><?php _e('Lookup IP'); ?></a>)
                       </span>
                     <?php } ?>
                   </label>
-                  <input id="ipAddress" type="text" name="ipAddress" value="<?php echo osc_item_ip(); ?>" class="valid" readonly="readonly">
+                  <input id="ipAddress" type="text" name="ipAddress" value="<?php echo osc_esc_html(osc_item_ip()); ?>" class="valid" readonly="readonly">
                 </div>
                 <?php } ?>
               </div>

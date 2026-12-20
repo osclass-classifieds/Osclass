@@ -61,7 +61,7 @@ function customHead() {
   ?>
   <script type="text/javascript">
     tinyMCE.init({
-      mode : "textareas",
+      selector: 'textarea',
       width: "100%",
       height: "560px",
       language: 'en',
@@ -108,7 +108,7 @@ function customHead() {
             return;
           }
 
-          json = JSON.parse(xhr.responseText);
+          try { json = JSON.parse(xhr.responseText); } catch(e) { json = null; }
 
           if(!json || typeof json.location != 'string') {
             failure('Invalid JSON: ' + xhr.responseText);
@@ -121,11 +121,8 @@ function customHead() {
         formData = new FormData();
         //formData.append('file', blobInfo.blob(), fileName(blobInfo));
 
-        if(typeof(blobInfo.blob().name) !== undefined) {
-          fileName = blobInfo.blob().name;
-        } else {
-          fileName = blobInfo.filename();
-        }
+        // Pasted or dropped images are a Blob without name, filename() gives one with extension
+        var fileName = blobInfo.blob().name || blobInfo.filename();
 
         formData.append('file', blobInfo.blob(), fileName);
 
@@ -133,7 +130,7 @@ function customHead() {
       },
       mobile: {
         menubar: true,
-        toolbar_mode: true
+        toolbar_mode: 'scrolling'
       }
     });
   </script>

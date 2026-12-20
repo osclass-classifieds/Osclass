@@ -356,7 +356,7 @@ function printLocaleContentWidget($locales = null, $widget = null) {
     $name = $locale['pk_c_code'] . '#s_content';
     $currentClass = ($locale['pk_c_code'] == $current ? ' widget-locale-current' : '');
     echo '<div class="widget-locale-content' . $currentClass . '"><label for="' . osc_esc_html($name) . '">' . __('Content') . '</label>';
-    echo '<textarea class="widget-html" id="' . $name . '" name="' . $name . '" rows="10">' . $content . '</textarea></div>';
+    echo '<textarea class="widget-html" id="' . $name . '" name="' . $name . '" rows="10">' . htmlspecialchars($content, ENT_QUOTES, 'UTF-8') . '</textarea></div>';
   }
 }
 

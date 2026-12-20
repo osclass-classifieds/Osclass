@@ -1,3 +1,12 @@
+Osclass 8.4.1
+------------------------
+- Security release: fixes several vulnerabilities, one of them critical. Update as soon as possible.
+- Visitor input is checked more strictly before it reaches the database, files and pages.
+- Sign-in is better protected. After the update, "Remember me" asks for the password once more, and a password change signs out other devices.
+- Redirects only go to addresses of the site, new backups are kept out of reach of the web, and the visual editor is updated to TinyMCE 5.10.9.
+- After updating, check your administrator accounts, plugins and themes and remove anything you do not recognize.
+
+
 Osclass 8.4.0
 ------------------------
 - IMPORTANT: Minimum PHP version to run Osclass has changed from 7.2 to 7.4 (based on library dependencies).

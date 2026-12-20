@@ -33,7 +33,7 @@ function customHead() {
   ?>
   <script type="text/javascript">
     tinyMCE.init({
-      mode : "textareas",
+      selector: 'textarea',
       width: "100%",
       height: "600px",
       language: 'en',
@@ -65,7 +65,7 @@ function customHead() {
       convert_urls : false,
       mobile: {
         menubar: true,
-        toolbar_mode: true
+        toolbar_mode: 'scrolling'
       }
     });
 

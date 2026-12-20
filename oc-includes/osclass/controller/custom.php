@@ -50,7 +50,7 @@ class CWebCustom extends BaseModel
     }
 
     // valid file?
-    if(strpos($file, '../') !== false || strpos($file, '..\\') !==false || stripos($file, '/admin/') !== false ) { //If the file is inside an "admin" folder, it should NOT be opened in frontend
+    if(!is_string($file) || strpos($file, '../') !== false || strpos($file, '..\\') !==false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder (also the theme's own admin folder), it should NOT be opened in frontend
       $this->do404();
       return;
     }

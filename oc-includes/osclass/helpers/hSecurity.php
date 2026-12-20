@@ -37,11 +37,11 @@ if(!defined('BCRYPT_COST')) {
  */
 function osc_genRandomPassword($length = 8) {
   $dict = array_merge(range('a', 'z'), range('0', '9'), range('A', 'Z'));
-  shuffle($dict);
 
+  // cryptographically secure, values are used as secrets and tokens
   $pass = '';
   for($i = 0; $i < $length; $i ++) {
-    $pass .= $dict[mt_rand(0 , count( $dict ) - 1 )];
+    $pass .= $dict[random_int(0, count($dict) - 1)];
   }
 
   return $pass;
@@ -314,6 +314,231 @@ function osc_verify_password($password , $hash) {
 function osc_hash_password($password) {
   $options = array('cost' => BCRYPT_COST);
   return password_hash($password, PASSWORD_BCRYPT, $options);
+}
+
+
+/**
+ * Key of remember-me cookies and admin reset links. Never stored in the database, so database data alone cannot sign anybody in.
+ * OSC_AUTH_KEY in config.php, otherwise built from the database login in config.php (same on every entry point and server).
+ *
+ * @return string
+ * @since 8.4.1
+ */
+function osc_auth_key() {
+  if(defined('OSC_AUTH_KEY') && (string)OSC_AUTH_KEY !== '') {
+    return (string)OSC_AUTH_KEY;
+  }
+
+  return hash('sha256', (defined('DB_NAME') ? DB_NAME : '') . '|' . (defined('DB_USER') ? DB_USER : '') . '|' . (defined('DB_PASSWORD') ? DB_PASSWORD : ''));
+}
+
+
+/**
+ * Value of the user "Remember me" cookie. It changes with the secret and the password, so a password change ends remembered logins.
+ *
+ * @param array $user user row
+ *
+ * @return string empty when the user has no secret
+ * @since 8.4.1
+ */
+function osc_user_remember_token($user) {
+  if(!isset($user['pk_i_id']) || (string)$user['s_secret'] === '') {
+    return '';
+  }
+
+  return hash_hmac('sha256', 'user|' . (int)$user['pk_i_id'] . '|' . (string)$user['s_secret'] . '|' . (string)$user['s_password'], osc_auth_key());
+}
+
+
+/**
+ * Value of the admin "Remember me" cookie. It changes with the secret and the password.
+ *
+ * @param array $admin admin row
+ *
+ * @return string empty when the admin has no secret
+ * @since 8.4.1
+ */
+function osc_admin_remember_token($admin) {
+  if(!isset($admin['pk_i_id']) || (string)$admin['s_secret'] === '') {
+    return '';
+  }
+
+  return hash_hmac('sha256', 'admin|' . (int)$admin['pk_i_id'] . '|' . (string)$admin['s_secret'] . '|' . (string)$admin['s_password'], osc_auth_key());
+}
+
+
+/**
+ * Code of the admin password reset link: creation time and signature. Valid for 1 hour and only once (the new password changes it).
+ *
+ * @param array $admin admin row
+ * @param int|null $time creation time, null = now
+ *
+ * @return string
+ * @since 8.4.1
+ */
+function osc_admin_reset_code($admin, $time = null) {
+  $time = ($time === null ? time() : (int)$time);
+  return $time . '.' . hash_hmac('sha256', 'reset|' . (int)$admin['pk_i_id'] . '|' . $time . '|' . (string)$admin['s_secret'] . '|' . (string)$admin['s_password'], osc_auth_key());
+}
+
+
+/**
+ * Admin from a password reset link, false when the link is not valid, older than 1 hour or already used.
+ *
+ * @param int $admin_id
+ * @param string $code
+ *
+ * @return array|false
+ * @since 8.4.1
+ */
+function osc_admin_by_reset_code($admin_id, $code) {
+  $code = (is_string($code) ? $code : '');
+  $time = (int)substr($code, 0, (int)strpos($code, '.'));
+  $admin = ((int)$admin_id > 0 ? Admin::newInstance()->findByPrimaryKey((int)$admin_id) : false);
+
+  if(!isset($admin['pk_i_id']) || $time < time() - 3600 || $time > time() + 60 || !hash_equals(osc_admin_reset_code($admin, $time), $code)) {
+    return false;
+  }
+
+  return $admin;
+}
+
+
+/**
+ * Called on user login and password change: new session id (prevents session fixation) and a fingerprint of the password
+ * stored in session, so a password change on another device ends this session.
+ *
+ * @param array $user user row
+ *
+ * @since 8.4.1
+ */
+function osc_set_user_session_secret($user) {
+  if(session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
+    session_regenerate_id(true);
+  }
+
+  Session::newInstance()->_set('userPassCheck', osc_user_session_check($user));
+}
+
+
+/**
+ * Session fingerprint of a user: user id and a hash of the stored password. It changes only when the password changes.
+ *
+ * @param array $user user row
+ *
+ * @return string
+ * @since 8.4.1
+ */
+function osc_user_session_check($user) {
+  return (int)(isset($user['pk_i_id']) ? $user['pk_i_id'] : 0) . ':' . hash('sha256', (string)(isset($user['s_password']) ? $user['s_password'] : ''));
+}
+
+
+/**
+ * New user secret after a password change: other devices (sessions and remember-me cookies) are logged out, current device stays logged in.
+ * A user who has not activated the account yet keeps the secret: the activation link in the email is built from it.
+ *
+ * @param int $user_id
+ * @param string $context change, reset, admin
+ *
+ * @return string new secret
+ * @since 8.4.1
+ */
+function osc_rotate_user_secret($user_id, $context = '') {
+  $user = User::newInstance()->findByPrimaryKey((int)$user_id);
+  if(!isset($user['pk_i_id'])) {
+    return '';
+  }
+
+  if((int)$user['b_active'] !== 1) {
+    return (string)$user['s_secret'];
+  }
+
+  $user['s_secret'] = osc_genRandomPassword(32);
+  User::newInstance()->update(array('s_secret' => $user['s_secret']), array('pk_i_id' => (int)$user['pk_i_id']));
+
+  // keep current device logged in
+  if(!OC_ADMIN && osc_logged_user_id() == $user['pk_i_id']) {
+    osc_set_user_session_secret($user);
+
+    if(Cookie::newInstance()->get_value('oc_userSecret') != '') {
+      Cookie::newInstance()->push('oc_userId', $user['pk_i_id']);
+      Cookie::newInstance()->push('oc_userSecret', osc_user_remember_token($user));
+      Cookie::newInstance()->set();
+    }
+  }
+
+  osc_run_hook('user_password_changed', $user['pk_i_id'], $context);
+  return $user['s_secret'];
+}
+
+
+/**
+ * Ends the "Remember me" login of this browser on logout: when its cookie is still valid, the secret is replaced,
+ * so a copy of the cookies stops working. Other "Remember me" devices of the account sign in again at their next visit.
+ * The session id is renewed. A browser without the remember cookie changes nothing on the account.
+ *
+ * @param string $scope user or admin
+ *
+ * @return void
+ * @since 8.4.1
+ */
+function osc_logout_end_remember($scope = 'user') {
+  $admin = ($scope === 'admin');
+  $id = (int)Cookie::newInstance()->get_value($admin ? 'oc_adminId' : 'oc_userId');
+  $token = (string)Cookie::newInstance()->get_value($admin ? 'oc_adminSecret' : 'oc_userSecret');
+
+  if($id > 0 && $token !== '') {
+    $model = ($admin ? Admin::newInstance() : User::newInstance());
+    $row = $model->findByPrimaryKey($id);
+    $valid = (isset($row['pk_i_id']) && hash_equals($admin ? osc_admin_remember_token($row) : osc_user_remember_token($row), $token));
+
+    // a user who has not activated the account yet keeps the secret: the activation link in the email is built from it
+    $pending = (!$admin && isset($row['b_active']) && (int)$row['b_active'] !== 1);
+
+    if($valid && osc_apply_filter('logout_rotate_remember_secret', !$pending, $scope, $row)) {
+      $new = osc_genRandomPassword(32);
+      $model->update(array('s_secret' => $new), array('pk_i_id' => (int)$row['pk_i_id']));
+
+      osc_run_hook('remember_secret_rotated', $scope, (int)$row['pk_i_id']);
+    }
+  }
+
+  if(session_status() === PHP_SESSION_ACTIVE && !headers_sent()) {
+    session_regenerate_id(true);
+  }
+}
+
+
+/**
+ * Logout links are plain GET links, so a foreign page must not be able to trigger them (image tag, redirect).
+ * Allowed: a request from our own origin (Sec-Fetch-Site same-origin or none), or a Referer of our own host, or a browser that sends neither.
+ * Filter logout_request_allowed switches the check off or widens it.
+ *
+ * @return bool
+ * @since 8.4.1
+ */
+function osc_logout_request_allowed() {
+  $ok = true;
+  $site = (isset($_SERVER['HTTP_SEC_FETCH_SITE']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) : '');
+  $ref = (isset($_SERVER['HTTP_REFERER']) ? (string)$_SERVER['HTTP_REFERER'] : '');
+
+  if($site !== '') {
+    $ok = in_array($site, array('same-origin', 'same-site', 'none'), true);
+
+  } else if($ref !== '') {
+    // own host, its www form or a subdomain of the site (subdomain categories, countries, languages)
+    $host = preg_replace('/^www\./', '', strtolower((string)parse_url($ref, PHP_URL_HOST)));
+    $ok = false;
+    foreach(array(osc_base_url(), osc_admin_base_url()) as $own_url) {
+      $own = preg_replace('/^www\./', '', strtolower((string)parse_url($own_url, PHP_URL_HOST)));
+      if($own !== '' && $host !== '' && ($host === $own || substr($host, -strlen('.' . $own)) === '.' . $own)) {
+        $ok = true;
+      }
+    }
+  }
+
+  return (bool)osc_apply_filter('logout_request_allowed', $ok, $site, $ref);
 }
 
 

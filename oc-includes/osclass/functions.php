@@ -759,14 +759,14 @@ function osc_generate_lang_tags() {
         }
 
         $new_code = osc_base_url_locale_slug($locale['pk_c_code']);
-        echo '<link rel="alternate" href="' . $url . '" hreflang="' . $new_code . '"/>' . PHP_EOL;
+        echo '<link rel="alternate" href="' . osc_url_attr_encode($url) . '" hreflang="' . $new_code . '"/>' . PHP_EOL;
         if($locale['pk_c_code'] == $default_code) {
           $default_url = $url;
         }
       }
 
       if($default_url != '') {
-        echo '<link rel="alternate" href="' . $default_url . '" hreflang="x-default"/>' . PHP_EOL;
+        echo '<link rel="alternate" href="' . osc_url_attr_encode($default_url) . '" hreflang="x-default"/>' . PHP_EOL;
       }
 
     // Language based subdomains
@@ -792,7 +792,7 @@ function osc_generate_lang_tags() {
         } else {
           continue;
         }
-        echo '<link rel="alternate" href="' . $original_url . '" hreflang="' . $used_code . '"/>' . PHP_EOL;
+        echo '<link rel="alternate" href="' . osc_url_attr_encode($original_url) . '" hreflang="' . $used_code . '"/>' . PHP_EOL;
       }
     }
   }
@@ -2561,7 +2561,7 @@ function osc_tinymce_item_script() {
         },
         mobile: {
           menubar: true,
-          toolbar_mode: true
+          toolbar_mode: 'scrolling'
         }
         <?php echo osc_run_hook('tinymce_item_script_bottom'); ?>
       });
@@ -2597,7 +2597,6 @@ function osc_tinymce_user_script() {
       tinyMCE.init({
         <?php echo osc_run_hook('tinymce_user_script_top'); ?>
         selector: "textarea[name^='s_info[']",
-        mode : "textareas",
         width: "100%",
         height: "560px",
         language: 'en',
@@ -2619,7 +2618,7 @@ function osc_tinymce_user_script() {
         convert_urls : false,
         mobile: {
           menubar: true,
-          toolbar_mode: true
+          toolbar_mode: 'scrolling'
         }
         <?php echo osc_run_hook('tinymce_user_script_bottom'); ?>
       });
@@ -2632,6 +2631,22 @@ function osc_tinymce_user_script() {
 }
 
 osc_add_hook('footer', 'osc_tinymce_user_script', 10);
+
+
+// Defaults for every TinyMCE editor (core and plugins): new version reloads plugin/skin files, no warnings about TinyMCE 6 we never move to
+function osc_tinymce_defaults() {
+  if(isset(Scripts::newInstance()->getScripts()['tiny_mce'])) { ?>
+  <script type="text/javascript">
+    if(window.tinymce) {
+      tinymce.overrideDefaults(tinymce.util.Tools.extend({}, tinymce.defaultSettings, {cache_suffix: '?v=<?php echo OSC_TINYMCE_VERSION; ?>', deprecation_warnings: false}));
+    }
+  </script>
+  <?php
+  }
+}
+
+osc_add_hook('scripts_loaded', 'osc_tinymce_defaults');
+osc_add_hook('admin_scripts_loaded', 'osc_tinymce_defaults');
 
 
 function osc_rotate_js() {
@@ -2668,12 +2683,14 @@ function osc_search_title() {
 
   // CHECK IF IT'S ALERT URL
   $alert_id = (int)Params::getParam('iAlertId');
+  $alert_secret = Params::getParam('sAlertSecret');
 
-  if($alert_id > 0) {
+  if($alert_id > 0 && is_string($alert_secret) && $alert_secret != '') {
     $alert = Alerts::newInstance()->findByPrimaryKey($alert_id);
 
-    if(isset($alert['s_name'])) {
-      $result = sprintf(__('Alert #%d: %s'), $alert_id, ($alert['s_name'] <> '' ? $alert['s_name'] : '-'));
+    // alert name only with the secret of the alert
+    if(isset($alert['s_name']) && hash_equals((string)$alert['s_secret'], $alert_secret)) {
+      $result = sprintf(__('Alert #%d: %s'), $alert_id, ($alert['s_name'] <> '' ? osc_esc_html($alert['s_name']) : '-'));
       return osc_apply_filter('search_title', $result);
     }
   }

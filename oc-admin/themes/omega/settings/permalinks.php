@@ -1079,6 +1079,8 @@ osc_current_admin_theme_path('parts/header.php');
               <IfModule mod_rewrite.c>
               RewriteEngine On
               RewriteBase {$rewrite_base}
+              RewriteRule (^|/)osclass_(db|file)_backup_[0-9]+\.(sql|zip)$ - [F,L]
+              RewriteRule ^oc-content/[^/]+\.log$ - [F,L]
               RewriteRule ^index\.php$ - [L]
               RewriteCond %{REQUEST_FILENAME} !-f
               RewriteCond %{REQUEST_FILENAME} !-d

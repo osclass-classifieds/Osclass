@@ -732,11 +732,17 @@ function osc_is_login_redirect_url($url) {
  * @return string
  */
 function osc_sanitize_login_redirect_url($url) {
-  if(osc_is_login_redirect_url($url)) {
+  // the referer can come from another site (Referer header, http_referer parameter), an address outside this site goes to the dashboard
+  $url = (string)$url;
+  if($url == '') {
+    return '';
+  }
+
+  if(osc_is_login_redirect_url($url) || !osc_is_site_url($url)) {
     return osc_user_dashboard_url();
   }
 
-  return (string)$url;
+  return $url;
 }
 
 /**

@@ -95,7 +95,7 @@ class CWebRegister extends BaseModel {
         $id = (int) Params::getParam('id');
         $code = Params::getParam('code');
         $userManager = new User();
-        $user = $userManager->findByIdSecret($id, $code);
+        $user = (is_string($code) && $code != '' ? $userManager->findByIdSecret($id, $code) : false);   // an empty code never matches
 
         if(!$user) {
           osc_add_flash_error_message(_m('The link is not valid anymore. Sorry for the inconvenience!'));
@@ -117,6 +117,7 @@ class CWebRegister extends BaseModel {
           Session::newInstance()->_set('userEmail', $user['s_email']);
           $phone = $user[ 's_phone_mobile' ] ?: $user[ 's_phone_land' ];
           Session::newInstance()->_set('userPhone', $phone);
+          osc_set_user_session_secret($user);
 
           osc_run_hook('hook_email_user_registration', $user);
           osc_run_hook('validate_user', $user);

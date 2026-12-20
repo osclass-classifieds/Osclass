@@ -24,13 +24,7 @@ class CAdminTools extends AdminSecBaseModel {
   }
 
   private function get_saved_backup_folder() {
-    $path = trim((string)osc_get_preference('tools_backup_folder', 'osclass'));
-
-    if($path == '') {
-      $path = osc_base_path();
-    }
-
-    return rtrim($path, '/\\') . '/';
+    return osc_backup_path();
   }
 
   private function get_backup_folder() {
@@ -39,7 +33,6 @@ class CAdminTools extends AdminSecBaseModel {
     if($path != '') {
       $path = rtrim($path, '/\\') . '/';
       osc_set_preference('tools_backup_folder', $path, 'osclass', 'STRING');
-      return $path;
     }
 
     return $this->get_saved_backup_folder();

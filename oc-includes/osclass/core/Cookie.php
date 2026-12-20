@@ -188,12 +188,9 @@ class Cookie {
   public function get_value($key) {
     $key_clean = $this->sanitizeCookieName($key);
 
+    // only from the Osclass cookie: a loose browser cookie (oc_userId, oc_userSecret) must not sign anyone in
     if(isset($this->val[$key_clean])) {
       return $this->val[$key_clean];
-    }
-
-    if(isset($COOKIE[$key_clean])) {
-      return $COOKIE[$key_clean];
     }
 
     return '';

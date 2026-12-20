@@ -118,7 +118,7 @@ function customHead2() {
             return;
           }
 
-          json = JSON.parse(xhr.responseText);
+          try { json = JSON.parse(xhr.responseText); } catch(e) { json = null; }
 
           if(!json || typeof json.location != 'string') {
             failure('Invalid JSON: ' + xhr.responseText);
@@ -130,11 +130,8 @@ function customHead2() {
 
         formData = new FormData();
 
-        if(typeof(blobInfo.blob().name) !== undefined) {
-          fileName = blobInfo.blob().name;
-        } else {
-          fileName = blobInfo.filename();
-        }
+        // Pasted or dropped images are a Blob without name, filename() gives one with extension
+        var fileName = blobInfo.blob().name || blobInfo.filename();
 
         formData.append('file', blobInfo.blob(), fileName);
 
@@ -142,7 +139,7 @@ function customHead2() {
       },
       mobile: {
         menubar: true,
-        toolbar_mode: true
+        toolbar_mode: 'scrolling'
       }
     });
   </script>

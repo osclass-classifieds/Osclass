@@ -219,6 +219,11 @@ class UserActions {
     $this->manager->update($input, array('pk_i_id' => $userId));
 
     if($this->is_admin) {
+      // password changed by admin, devices of user are logged out
+      if(isset($input['s_password'])) {
+        osc_rotate_user_secret($userId, 'admin');
+      }
+
       Item::newInstance()->update(array('s_contact_name' => $input['s_name'], 's_contact_email' => $input['s_email']), array('fk_i_user_id' => $userId));
       ItemComment::newInstance()->update(array('s_author_name' => $input['s_name'], 's_author_email' => $input['s_email']), array('fk_i_user_id' => $userId));
       Alerts::newInstance()->update(array('s_email' => $input['s_email']), array('fk_i_user_id' => $userId));
@@ -312,7 +317,7 @@ class UserActions {
       $input['dt_reg_date'] = $date;
       $input['dt_mod_date'] = $date;
       $input['dt_access_date'] = $date;
-      $input['s_secret'] = osc_genRandomPassword();
+      $input['s_secret'] = osc_genRandomPassword(32);
       $input['s_access_ip'] = osc_get_ip(); //Params::getServerParam('REMOTE_ADDR');
     } else {
       $input['dt_mod_date'] = date('Y-m-d H:i:s');
@@ -590,12 +595,19 @@ class UserActions {
       return 2;
     }
 
+    // secret is needed to end sessions on other devices after password change
+    if($user['s_secret'] == '') {
+      $user['s_secret'] = osc_genRandomPassword(32);
+      User::newInstance()->update(array('s_secret' => $user['s_secret']), array('pk_i_id' => $user['pk_i_id']));
+    }
+
     //we are logged in... let's go!
     Session::newInstance()->_set('userId', $user['pk_i_id']);
     Session::newInstance()->_set('userName', $user['s_name']);
     Session::newInstance()->_set('userEmail', $user['s_email']);
     $phone = $user['s_phone_mobile'] ?: $user['s_phone_land'];
     Session::newInstance()->_set('userPhone', $phone);
+    osc_set_user_session_secret($user);
 
     return 3;
   }

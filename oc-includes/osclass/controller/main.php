@@ -31,6 +31,11 @@ class CWebMain extends BaseModel {
   public function doModel() {
     switch($this->action) {
       case('logout'):     // unset only the required parameters in Session
+        if(!osc_logout_request_allowed()) {   // a foreign page cannot sign the user out
+          $this->redirectTo(osc_base_url());
+        }
+
+        osc_logout_end_remember('user');
         osc_run_hook('logout');
 
         Session::newInstance()->_drop('userId');

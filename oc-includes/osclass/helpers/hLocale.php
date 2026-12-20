@@ -506,8 +506,10 @@ function osc_current_user_locale_dir() {
  * @return string Locale Code
  */
 function osc_current_user_locale() {
-  if(Session::newInstance()->_get('userLocale') != '') {
-    return Session::newInstance()->_get('userLocale');
+  // only codes like en_US, anything else falls back to the site language
+  $locale = Session::newInstance()->_get('userLocale');
+  if(is_string($locale) && preg_match('/^[a-z]{2}_[a-z]{2}$/iD', $locale)) {
+    return $locale;
   }
 
   return osc_language();
@@ -531,8 +533,10 @@ function osc_current_user_locale_code() {
  * @return string OSCLocale Code
  */
 function osc_current_admin_locale() {
-  if(Session::newInstance()->_get('adminLocale') != '') {
-    return Session::newInstance()->_get('adminLocale');
+  // only codes like en_US, anything else falls back to the admin language
+  $locale = Session::newInstance()->_get('adminLocale');
+  if(is_string($locale) && preg_match('/^[a-z]{2}_[a-z]{2}$/iD', $locale)) {
+    return $locale;
   }
 
   return osc_admin_language();

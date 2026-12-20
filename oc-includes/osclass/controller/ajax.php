@@ -76,7 +76,14 @@ class CWebAjax extends BaseModel {
 
         $degrees = -90;
         $filename = Params::getParam('file_name');
+        $filename = (is_string($filename) ? $filename : '');
         $filesrc = osc_content_path().'uploads/temp/'.$filename;
+
+        // only names the uploader gave to files in the temporary folder
+        if(!preg_match('/^(auto_)?(qq|uppy)file_[a-f0-9]+\.[a-z0-9]+$/iD', $filename) || !file_exists($filesrc)) {
+          echo json_encode(array('success' => false, 'msg' => _m("The selected photo couldn't be rotated")));
+          return false;
+        }
 
         $ext = strtolower((string)pathinfo($filename, PATHINFO_EXTENSION));
         $success = false;
@@ -468,7 +475,7 @@ class CWebAjax extends BaseModel {
         }
 
         // valid file?
-        if(strpos($file, '../') !== false  || strpos($file, '..\\') !== false || stripos($file, '/admin/') !== false) { //If the file is inside an "admin" folder, it should NOT be opened in frontend
+        if(!is_string($file) || strpos($file, '../') !== false  || strpos($file, '..\\') !== false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder, it should NOT be opened in frontend
           echo json_encode(array('error' => 'no valid ajaxFile'));
           break;
         }

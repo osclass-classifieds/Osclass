@@ -196,6 +196,11 @@ class Admin extends DAO {
    * @return array|bool
    */
   public function findByIdSecret($id, $secret) {
+    // an empty secret never matches
+    if(!is_scalar($secret) || (string)$secret === '') {
+      return false;
+    }
+
     $this->dao->select();
     $this->dao->from($this->getTableName());
     $conditions = array('pk_i_id' => $id, 's_secret' => $secret);
