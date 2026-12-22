@@ -693,7 +693,7 @@ function osc_search_url($params = null, $lang_code = '') {
         // echo 'Matched: ' . $rule . ' : ' . $url;
         // exit;
 
-        return osc_apply_filter('search_url', str_replace('%2C', ',', $url), $params, $lang_code);
+        return osc_apply_filter('search_url', osc_url_attr_encode(str_replace('%2C', ',', $url)), $params, $lang_code);
 
       } else {
         Params::unsetParam('sCustomRuleId');
@@ -1034,7 +1034,7 @@ function osc_search_url($params = null, $lang_code = '') {
     }
   }
 
-  return osc_apply_filter('search_url', str_replace('%2C', ',', $url), $params, $lang_code);
+  return osc_apply_filter('search_url', osc_url_attr_encode(str_replace('%2C', ',', $url)), $params, $lang_code);
 }
 
 

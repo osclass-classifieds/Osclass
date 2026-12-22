@@ -414,7 +414,7 @@ class CAdminAjax extends AdminSecBaseModel {
         }
 
         // valid file?
-        if(stripos($file, '../') !== false || stripos($file, '..\\') !== false) {
+        if(!is_string($file) || !preg_match('/\.php$/iD', $file) || stripos($file, '../') !== false || stripos($file, '..\\') !== false) {
           echo json_encode(array('error' => 'no valid file'));
           break;
         }

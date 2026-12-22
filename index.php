@@ -178,11 +178,11 @@ if(osc_subdomain_enabled() && Params::getParam('page') != 'cron' && Params::getP
 
       if(osc_subdomain_type() == 'country') {
         if(Params::getParam('restricted') == 1) {
-          osc_add_flash_error_message(sprintf(__('Sorry, this site is not available from %s!'), urldecode(Params::getParam('restrictedFrom'))));
+          osc_add_flash_error_message(sprintf(__('Sorry, this site is not available from %s!'), osc_esc_html(urldecode(Params::getParam('restrictedFrom')))));
           osc_redirect_to(osc_subdomain_top_url(true, true));
           
         } else if (Params::getParam('restricted') == 2) {
-          osc_add_flash_error_message(sprintf(__('Sorry, this site is only available to customers from %s!'), urldecode(Params::getParam('restrictedDomain'))));
+          osc_add_flash_error_message(sprintf(__('Sorry, this site is only available to customers from %s!'), osc_esc_html(urldecode(Params::getParam('restrictedDomain')))));
           osc_redirect_to(osc_subdomain_top_url(true, true));
         }
       }
@@ -198,7 +198,7 @@ if(osc_subdomain_enabled() && Params::getParam('page') != 'cron' && Params::getP
           $message = '';
           
           if(Params::getParam('restricted') == 1) {
-            $message .= '<div class="sd-err">' . sprintf(__('Sorry, this site is only available to customers from %s!'), urldecode(Params::getParam('restrictedName'))) . '</div>';
+            $message .= '<div class="sd-err">' . sprintf(__('Sorry, this site is only available to customers from %s!'), osc_esc_html(urldecode(Params::getParam('restrictedName')))) . '</div>';
           }
           
           $message .= '<div class="m25">' . __('Join our community to buy and sell from each other everyday around the world.') . '</div>';

@@ -217,6 +217,11 @@ class CAdminAppearance extends AdminSecBaseModel {
         break;
 
       case('delete_widget'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message(_m('This action cannot be done because it is a demo site'), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=appearance&action=widgets');
+        }
+
         osc_csrf_check();
         $id = Params::getParam('id');
         if(!is_array($id)) {
@@ -239,17 +244,32 @@ class CAdminAppearance extends AdminSecBaseModel {
         break;
 
       case('edit_widget_post'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message(_m('This action cannot be done because it is a demo site'), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=appearance&action=widgets');
+        }
+
         osc_csrf_check();
         $this->saveWidget(true);
         break;
 
       case('add_widget_post'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message(_m('This action cannot be done because it is a demo site'), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=appearance&action=widgets');
+        }
+
         osc_csrf_check();
         $this->saveWidget(false);
         break;
 
       /* /widget */
       case('activate'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message(_m('This action cannot be done because it is a demo site'), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=appearance');
+        }
+
         osc_csrf_check();
         osc_set_preference('theme', Params::getParam('theme'));
         osc_add_flash_ok_message( _m('The theme has been activated'), 'admin');
@@ -299,6 +319,11 @@ class CAdminAppearance extends AdminSecBaseModel {
         break;
 
       case('customization_update'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message(_m('This action cannot be done because it is a demo site'), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=appearance&action=customization');
+        }
+
         osc_csrf_check();
         $error = '';
         $iUpdated = 0;

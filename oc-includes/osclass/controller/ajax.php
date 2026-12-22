@@ -449,7 +449,10 @@ class CWebAjax extends BaseModel {
             break;
 
           default:
-            osc_run_hook('ajax_' . $hook);
+            // Hooks of oc-admin (ajax_admin_*) run here only for a signed-in admin
+            if(is_string($hook) && (strpos($hook, 'admin_') !== 0 || osc_is_admin_user_logged_in())) {
+              osc_run_hook('ajax_' . $hook);
+            }
             break;
         }
 
@@ -475,7 +478,7 @@ class CWebAjax extends BaseModel {
         }
 
         // valid file?
-        if(!is_string($file) || strpos($file, '../') !== false  || strpos($file, '..\\') !== false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder, it should NOT be opened in frontend
+        if(!is_string($file) || !preg_match('/\.php$/iD', $file) || strpos($file, '../') !== false  || strpos($file, '..\\') !== false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder, it should NOT be opened in frontend
           echo json_encode(array('error' => 'no valid ajaxFile'));
           break;
         }

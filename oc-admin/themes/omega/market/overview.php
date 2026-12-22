@@ -4,11 +4,17 @@
   }
 
   require_once ABS_PATH . 'oc-load.php';
+
+  if(!osc_is_admin_user_logged_in()) {
+    header('HTTP/1.1 401 Unauthorized');
+    exit;
+  }
+
   $api_valid = __get('api_valid');
 
   $id = Params::getParam('productId');
 
-  $p = osc_file_get_contents_json('https://osclasspoint.com/oc-content/plugins/market/api/v3/products.php?productId=' . $id . '&apiKey=' . osc_get_preference('osclasspoint_api_key', 'osclass'));
+  $p = osc_file_get_contents_json('https://osclasspoint.com/oc-content/plugins/market/api/v3/products.php?productId=' . (int)$id . '&apiKey=' . osc_get_preference('osclasspoint_api_key', 'osclass'));
 ?>
 <link href="<?php echo osc_current_admin_theme_url('css/new.css?v=' . date('YmdHis')); ?>" rel="stylesheet" type="text/css" />
 <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" type="text/css" />

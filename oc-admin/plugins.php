@@ -454,7 +454,7 @@ class CAdminPlugins extends AdminSecBaseModel {
           };
         }
         osc_run_hook('renderplugin_controller');
-        if(stripos($file, '../')===false && stripos($file, '..\\')===false && $file!="") {
+        if(is_string($file) && preg_match('/\.php$/iD', $file) && stripos($file, '../')===false && stripos($file, '..\\')===false) {
           $this->_exportVariableToView("file", osc_plugins_path() . $file);
           $this->doView("plugins/view.php");
         }

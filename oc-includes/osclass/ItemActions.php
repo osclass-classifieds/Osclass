@@ -1835,7 +1835,7 @@ class ItemActions {
       $aItem['active'] = $active;
     } else {      // EDIT
       $aItem['secret'] = Params::getParam('secret');
-      $aItem['idItem'] = Params::getParam('id');
+      $aItem['idItem'] = (int)Params::getParam('id');
     }
 
     // get params
