@@ -441,6 +441,17 @@ class CWebAjax extends BaseModel {
           }
         }
 
+        // IDs go to the forms of plugins as numbers only, empty stays empty
+        if(is_string($hook) && preg_match('/^item_(form|edit)/', $hook)) {
+          foreach(array('catId', 'itemId') as $key) {
+            $value = Params::getParam($key);
+
+            if($value !== '') {
+              Params::setParam($key, (is_scalar($value) ? (string)(int)$value : ''));
+            }
+          }
+        }
+
         switch($hook) {
           case 'item_form':
             osc_run_hook('item_form', Params::getParam('catId'));
