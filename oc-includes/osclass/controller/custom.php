@@ -47,6 +47,7 @@ class CWebCustom extends BaseModel
       // DEPRECATED: Disclosed path in URL is deprecated, use routes instead
       // This will be REMOVED in 3.4
       $file = Params::getParam('file');
+      $user_menu = (is_string($file) && Rewrite::newInstance()->isUserFile($file));    // same login rule as its route
     }
 
     // valid file?
