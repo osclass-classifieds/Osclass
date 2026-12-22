@@ -676,6 +676,7 @@ class CAdminAjax extends AdminSecBaseModel {
         $filename = (is_string(Params::getParam('market_filename')) ? Params::getParam('market_filename') : '');
         $market_type = (is_string(Params::getParam('market_type')) ? Params::getParam('market_type') : '');
         $prod_name = (is_string(Params::getParam('market_prod_name')) ? Params::getParam('market_prod_name') : '');
+        if(!is_dir(ABS_PATH . OC_CONTENT_FOLDER . '/' . $market_type . '/' . $prod_name)) { $prod_name = str_replace('-', '_', $prod_name); }   // online-chat lives in online_chat
         $folder = ABS_PATH . OC_CONTENT_FOLDER . '/' . $market_type . '/' . $prod_name . '/languages/';
 
         // translations only: from the translation server, into the languages folder of an installed plugin or theme
