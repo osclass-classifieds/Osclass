@@ -94,6 +94,7 @@ function customHead() {
         {
           page: 'ajax',
           action: 'test_mail_template',
+          octoken: '<?php echo osc_csrfguard_generate_token(); ?>',
           email:  $('input[name="test_email"]:visible').val(),
           title:  $('input[name*="s_title"]:visible').val(),
           body: tinyMCE.get(idTinymce).getContent({format : 'html'})

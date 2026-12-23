@@ -75,7 +75,8 @@ class WebThemes extends Themes {
     $demo_theme = osc_esc_html($demo_theme != '' ? $demo_theme : Session::newInstance()->_get('demo_theme'));
     $demo_theme = osc_esc_html($demo_theme != '' ? $demo_theme : Cookie::newInstance()->get_value('demo_theme'));
 
-    if($demo_theme != '' && Session::newInstance()->_get('adminId') != '') {
+    // preview takes the name of a theme folder, never a path
+    if($demo_theme != '' && Session::newInstance()->_get('adminId') != '' && preg_match('#^[^./\\\\][^/\\\\]*$#D', $demo_theme)) {
       $this->setCurrentTheme($demo_theme);
     } else {
       $this->setCurrentTheme(osc_theme());

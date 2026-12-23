@@ -128,6 +128,7 @@ class CityStats extends DAO
    */
   public function setNumItems($cityID, $numItems)
   {
+    $cityID = (int)$cityID; $numItems = (int)$numItems;
     return $this->dao->query( 'INSERT INTO ' . $this->getTableName() . " (fk_i_city_id, i_num_items) VALUES ($cityID, $numItems) ON DUPLICATE KEY UPDATE i_num_items = " . $numItems);
   }
 
@@ -152,7 +153,7 @@ class CityStats extends DAO
    */
   public function deleteByRegion($regionId)
   {
-    return $this->dao->query('DELETE FROM '.DB_TABLE_PREFIX.'t_city_stats WHERE fk_i_city_id IN (SELECT pk_i_id FROM '.DB_TABLE_PREFIX.'t_city WHERE fk_i_region_id = '.$regionId.');');
+    return $this->dao->query('DELETE FROM '.DB_TABLE_PREFIX.'t_city_stats WHERE fk_i_city_id IN (SELECT pk_i_id FROM '.DB_TABLE_PREFIX.'t_city WHERE fk_i_region_id = '.(int)$regionId.');');
   }
 
   /**
@@ -181,7 +182,7 @@ class CityStats extends DAO
       $this->dao->where('i_num_items '.$zero.' 0' );
 
       if($region > 0) {
-        $this->dao->where(DB_TABLE_PREFIX.'t_city.fk_i_region_id = '.$region);
+        $this->dao->where(DB_TABLE_PREFIX.'t_city.fk_i_region_id = '.(int)$region);
       }
       $this->dao->orderBy($order);
 
@@ -299,7 +300,7 @@ class CityStats extends DAO
   public function calculateNumItems($cityId)
   {
     $sql  = 'SELECT count(*) as total FROM '.DB_TABLE_PREFIX.'t_item_location, '.DB_TABLE_PREFIX.'t_item, '.DB_TABLE_PREFIX.'t_category ';
-    $sql .= 'WHERE '.DB_TABLE_PREFIX.'t_item_location.fk_i_city_id = '.$cityId.' AND ';
+    $sql .= 'WHERE '.DB_TABLE_PREFIX.'t_item_location.fk_i_city_id = '.(int)$cityId.' AND ';
     $sql .= DB_TABLE_PREFIX.'t_item.pk_i_id = '.DB_TABLE_PREFIX.'t_item_location.fk_i_item_id AND ';
     $sql .= DB_TABLE_PREFIX.'t_category.pk_i_id = '.DB_TABLE_PREFIX.'t_item.fk_i_category_id AND ';
     $sql .= DB_TABLE_PREFIX.'t_item.b_active = 1 AND '.DB_TABLE_PREFIX.'t_item.b_enabled = 1 AND '.DB_TABLE_PREFIX.'t_item.b_spam = 0 AND ';

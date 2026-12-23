@@ -133,10 +133,10 @@ if(is_array($translations)) {
         <form id="translations-list" action="<?php echo osc_admin_base_url(true); ?>" method="POST">
           <input type="hidden" name="page" value="translations"/>
           <input type="hidden" name="action" value="edit_post"/>
-          <input type="hidden" name="path" value="<?php echo __get('path'); ?>"/>
-          <input type="hidden" name="file" value="<?php echo __get('file'); ?>"/>
-          <input type="hidden" name="file_name" value="<?php echo __get('file_name'); ?>"/>
-          <input type="hidden" name="language" value="<?php echo __get('language'); ?>"/>
+          <input type="hidden" name="path" value="<?php echo osc_esc_html(__get('path')); ?>"/>
+          <input type="hidden" name="file" value="<?php echo osc_esc_html(__get('file')); ?>"/>
+          <input type="hidden" name="file_name" value="<?php echo osc_esc_html(__get('file_name')); ?>"/>
+          <input type="hidden" name="language" value="<?php echo osc_esc_html(__get('language')); ?>"/>
           <input type="hidden" name="type" value="<?php echo osc_esc_html(Params::getParam('type')); ?>"/>
           <input type="hidden" name="section" value="<?php echo osc_esc_html(Params::getParam('section')); ?>"/>
           <input type="hidden" name="theme" value="<?php echo osc_esc_html(Params::getParam('theme')); ?>"/>
@@ -250,7 +250,7 @@ if(is_array($translations)) {
 
               <div>
                 <?php if(!$exists) { ?>
-                  <a href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=update_from_source&language=' . Params::getParam('language') . '&type=' . Params::getParam('type') . '&section=' . Params::getParam('section') . '&theme=' . Params::getParam('theme') . '&plugin=' . Params::getParam('plugin'); ?>" class="create btn btn-submit"><?php _e('Create file from source code'); ?></a>
+                  <a href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=update_from_source&language=' . osc_esc_html(Params::getParam('language')) . '&type=' . osc_esc_html(Params::getParam('type')) . '&section=' . osc_esc_html(Params::getParam('section')) . '&theme=' . osc_esc_html(Params::getParam('theme')) . '&plugin=' . osc_esc_html(Params::getParam('plugin')); ?>" class="create btn btn-submit"><?php _e('Create file from source code'); ?></a>
                 <?php } ?>
               </div>
             </div>
@@ -289,11 +289,11 @@ if(is_array($translations)) {
           <?php osc_run_hook('admin_translations_edit_buttons_top'); ?>
           <a class="save btn btn-submit" href="#" title="<?php echo osc_esc_html(__('Save translations into .po file and update .mo file')); ?>"><i class="fa fa-save"></i> <?php _e('Save translation'); ?></a>
           <?php osc_run_hook('admin_translations_edit_buttons_middle'); ?>
-          <a class="update btn " href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=update_from_source&language=' . Params::getParam('language') . '&type=' . Params::getParam('type') . '&section=' . Params::getParam('section') . '&theme=' . Params::getParam('theme') . '&plugin=' . Params::getParam('plugin'); ?>" title="<?php echo osc_esc_html(__('Update translations from source code. It may take a while.')); ?>"><i class="fa fa-upload"></i> <?php if($exists) { _e('Update from source code'); } else { _e('Create from source code'); } ?></a>
+          <a class="update btn " href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=update_from_source&language=' . osc_esc_html(Params::getParam('language')) . '&type=' . osc_esc_html(Params::getParam('type')) . '&section=' . osc_esc_html(Params::getParam('section')) . '&theme=' . osc_esc_html(Params::getParam('theme')) . '&plugin=' . osc_esc_html(Params::getParam('plugin')); ?>" title="<?php echo osc_esc_html(__('Update translations from source code. It may take a while.')); ?>"><i class="fa fa-upload"></i> <?php if($exists) { _e('Update from source code'); } else { _e('Create from source code'); } ?></a>
           <a class="btn <?php if(!$exists) { ?>disabled<?php } ?>" <?php if(!$exists) { ?>title="<?php echo osc_esc_html(__('Translation does not exists')); ?>"<?php } ?> href="<?php echo $link; ?>" target="_blank"><i class="fa fa-external-link-square"></i> <?php _e('Open in browser'); ?></a>
-          <a class="btn" href="<?php echo __get('market_search_url'); ?>"><i class="fa fa-search"></i> <?php _e('Search on market'); ?></a>
-          <a class="btn <?php if(!$exists) { ?>disabled<?php } ?>" <?php if(!$exists) { ?>title="<?php echo osc_esc_html(__('Translation does not exists')); ?>"<?php } ?> href="<?php echo osc_admin_base_url(true); ?>?<?php echo osc_csrf_token_url(); ?>&page=translations&action=download&language=<?php echo Params::getParam('language'); ?>&type=<?php echo Params::getParam('type'); ?>&section=<?php echo Params::getParam('section'); ?>&theme=<?php echo Params::getParam('theme'); ?>&plugin=<?php echo Params::getParam('plugin'); ?>"><i class="fa fa-download"></i> <?php _e('Download as archive'); ?></a>
-          <a class="btn <?php if(!$exists) { ?>disabled<?php } ?>" <?php if(!$exists || $i == 0 || $missing > 0) { ?>title="<?php echo osc_esc_html(__('Translation does not exists')); ?>"<?php } ?> href="<?php echo osc_admin_base_url(true); ?>?<?php echo osc_csrf_token_url(); ?>&page=translations&action=remove&language=<?php echo Params::getParam('language'); ?>&type=<?php echo Params::getParam('type'); ?>&section=<?php echo Params::getParam('section'); ?>&theme=<?php echo Params::getParam('theme'); ?>&plugin=<?php echo Params::getParam('plugin'); ?>" onclick="return <?php if(!$exists) { ?>false<?php } else { ?>confirm('<?php echo osc_esc_js(__('Are you sure you want to remove this translation? Action cannot be undone!')); ?>')<?php } ?>;"><i class="fa fa-trash"></i> <?php _e('Remove this translation'); ?></a>
+          <a class="btn" href="<?php echo osc_esc_html(__get('market_search_url')); ?>"><i class="fa fa-search"></i> <?php _e('Search on market'); ?></a>
+          <a class="btn <?php if(!$exists) { ?>disabled<?php } ?>" <?php if(!$exists) { ?>title="<?php echo osc_esc_html(__('Translation does not exists')); ?>"<?php } ?> href="<?php echo osc_admin_base_url(true); ?>?<?php echo osc_csrf_token_url(); ?>&page=translations&action=download&language=<?php echo osc_esc_html(Params::getParam('language')); ?>&type=<?php echo osc_esc_html(Params::getParam('type')); ?>&section=<?php echo osc_esc_html(Params::getParam('section')); ?>&theme=<?php echo osc_esc_html(Params::getParam('theme')); ?>&plugin=<?php echo osc_esc_html(Params::getParam('plugin')); ?>"><i class="fa fa-download"></i> <?php _e('Download as archive'); ?></a>
+          <a class="btn <?php if(!$exists) { ?>disabled<?php } ?>" <?php if(!$exists || $i == 0 || $missing > 0) { ?>title="<?php echo osc_esc_html(__('Translation does not exists')); ?>"<?php } ?> href="<?php echo osc_admin_base_url(true); ?>?<?php echo osc_csrf_token_url(); ?>&page=translations&action=remove&language=<?php echo osc_esc_html(Params::getParam('language')); ?>&type=<?php echo osc_esc_html(Params::getParam('type')); ?>&section=<?php echo osc_esc_html(Params::getParam('section')); ?>&theme=<?php echo osc_esc_html(Params::getParam('theme')); ?>&plugin=<?php echo osc_esc_html(Params::getParam('plugin')); ?>" onclick="return <?php if(!$exists) { ?>false<?php } else { ?>confirm('<?php echo osc_esc_js(__('Are you sure you want to remove this translation? Action cannot be undone!')); ?>')<?php } ?>;"><i class="fa fa-trash"></i> <?php _e('Remove this translation'); ?></a>
           <?php osc_run_hook('admin_translations_edit_buttons_bottom'); ?>
 
           <?php
@@ -304,13 +304,13 @@ if(is_array($translations)) {
             }
           ?>
 
-          <a class="btn btn-share-tr <?php if(!$share_available) { ?>disabled<?php } ?>" <?php if(!$share_available) { ?>title="<?php echo osc_esc_html(__('Only complete translation catalogs can be submitted to Osclass team and shared with community')); ?>"<?php } else { ?>title="<?php echo osc_esc_html(__('Share your translation catalog with community and help others with translations!')); ?>"<?php } ?> <?php if(!$share_available) { ?>onclick="return false;"<?php } ?> href="<?php echo osc_admin_base_url(true); ?>?<?php echo osc_csrf_token_url(); ?>&page=translations&action=send&language=<?php echo Params::getParam('language'); ?>&type=<?php echo Params::getParam('type'); ?>&section=<?php echo Params::getParam('section'); ?>&theme=<?php echo Params::getParam('theme'); ?>&plugin=<?php echo Params::getParam('plugin'); ?>"><i class="fa fa-users"></i> <?php _e('Provide to community'); ?></a>
+          <a class="btn btn-share-tr <?php if(!$share_available) { ?>disabled<?php } ?>" <?php if(!$share_available) { ?>title="<?php echo osc_esc_html(__('Only complete translation catalogs can be submitted to Osclass team and shared with community')); ?>"<?php } else { ?>title="<?php echo osc_esc_html(__('Share your translation catalog with community and help others with translations!')); ?>"<?php } ?> <?php if(!$share_available) { ?>onclick="return false;"<?php } ?> href="<?php echo osc_admin_base_url(true); ?>?<?php echo osc_csrf_token_url(); ?>&page=translations&action=send&language=<?php echo osc_esc_html(Params::getParam('language')); ?>&type=<?php echo osc_esc_html(Params::getParam('type')); ?>&section=<?php echo osc_esc_html(Params::getParam('section')); ?>&theme=<?php echo osc_esc_html(Params::getParam('theme')); ?>&plugin=<?php echo osc_esc_html(Params::getParam('plugin')); ?>"><i class="fa fa-users"></i> <?php _e('Provide to community'); ?></a>
         </div>
 
         <strong class="heading"><?php _e('Catalog'); ?></strong>
 
         <div class="row props">
-          <div class="line"><strong><?php _e('Language'); ?>:</strong> <?php echo __get('language_name') . ' (' . __get('language') . ')'; ?></div>
+          <div class="line"><strong><?php _e('Language'); ?>:</strong> <?php echo osc_esc_html(__get('language_name')) . ' (' . osc_esc_html(__get('language')) . ')'; ?></div>
           <div class="line">
             <strong><?php _e('Type'); ?>:</strong>
             <?php
@@ -347,18 +347,18 @@ if(is_array($translations)) {
 
           <?php if(Params::getParam('type') == 'CORE') { ?>
             <div class="line core-files">
-              <a class="btn core-link<?php if(Params::getParam('section') == 'CORE') { ?> btn-active<?php } ?>" href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=edit&language=' . Params::getParam('language') . '&type=' . Params::getParam('type') . '&section=CORE&theme=&plugin='; ?>"><?php _e('Core'); ?></a>
-              <a class="btn core-link<?php if(Params::getParam('section') == 'MESSAGES') { ?> btn-active<?php } ?>" href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=edit&language=' . Params::getParam('language') . '&type=' . Params::getParam('type') . '&section=MESSAGES&theme=&plugin='; ?>"><?php _e('Messages'); ?></a>
-              <a class="btn core-link<?php if(Params::getParam('section') == 'THEME') { ?> btn-active<?php } ?>" href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=edit&language=' . Params::getParam('language') . '&type=' . Params::getParam('type') . '&section=THEME&theme=&plugin='; ?>"><?php _e('Theme'); ?></a>
+              <a class="btn core-link<?php if(Params::getParam('section') == 'CORE') { ?> btn-active<?php } ?>" href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=edit&language=' . osc_esc_html(Params::getParam('language')) . '&type=' . osc_esc_html(Params::getParam('type')) . '&section=CORE&theme=&plugin='; ?>"><?php _e('Core'); ?></a>
+              <a class="btn core-link<?php if(Params::getParam('section') == 'MESSAGES') { ?> btn-active<?php } ?>" href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=edit&language=' . osc_esc_html(Params::getParam('language')) . '&type=' . osc_esc_html(Params::getParam('type')) . '&section=MESSAGES&theme=&plugin='; ?>"><?php _e('Messages'); ?></a>
+              <a class="btn core-link<?php if(Params::getParam('section') == 'THEME') { ?> btn-active<?php } ?>" href="<?php echo osc_admin_base_url(true) . '?' . osc_csrf_token_url() . '&page=translations&action=edit&language=' . osc_esc_html(Params::getParam('language')) . '&type=' . osc_esc_html(Params::getParam('type')) . '&section=THEME&theme=&plugin='; ?>"><?php _e('Theme'); ?></a>
             </div>
           <?php } ?>
 
           <?php if(Params::getParam('theme') != '') { ?>
-            <div class="line"><strong><?php _e('Theme'); ?>:</strong> <?php echo ucwords(str_replace('_', ' ', (string)Params::getParam('theme'))); ?></div>
+            <div class="line"><strong><?php _e('Theme'); ?>:</strong> <?php echo osc_esc_html(ucwords(str_replace('_', ' ', (string)Params::getParam('theme')))); ?></div>
           <?php } ?>
 
           <?php if(Params::getParam('plugin') != '') { ?>
-            <div class="line"><strong><?php _e('Plugin'); ?>:</strong> <?php echo ucwords(str_replace('_', ' ', (string)Params::getParam('plugin'))); ?></div>
+            <div class="line"><strong><?php _e('Plugin'); ?>:</strong> <?php echo osc_esc_html(ucwords(str_replace('_', ' ', (string)Params::getParam('plugin')))); ?></div>
           <?php } ?>
 
           <?php osc_run_hook('admin_translations_edit_catalog'); ?>

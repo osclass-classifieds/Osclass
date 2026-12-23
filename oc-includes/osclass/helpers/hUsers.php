@@ -276,6 +276,20 @@ function osc_is_admin_user_logged_in() {
   if(Session::newInstance()->_get("adminId") > 0 && class_exists('Admin')) {
     $admin = Admin::newInstance()->findByPrimaryKey(Session::newInstance()->_get("adminId"));
     if(isset($admin['pk_i_id'])) {
+      // password was changed on another device: end this session
+      $session_check = (string)Session::newInstance()->_get('adminPassCheck');
+      if(strpos($session_check, (int)$admin['pk_i_id'] . ':') !== 0) {
+        // session started before 8.4.1, or signed in by a plugin without the check: bind it to the current password
+        Session::newInstance()->_set('adminPassCheck', osc_user_session_check($admin));
+
+      } else if(!hash_equals($session_check, osc_user_session_check($admin))) {
+        foreach(array('adminId', 'adminUserName', 'adminName', 'adminEmail', 'adminPassCheck') as $key) {
+          Session::newInstance()->_drop($key);
+        }
+
+        return false;
+      }
+
       return true;
     } else {
       return false;
@@ -293,6 +307,7 @@ function osc_is_admin_user_logged_in() {
           session_regenerate_id(true);
         }
 
+        Session::newInstance()->_drop('adminPassCheck');
         Session::newInstance()->_set('adminId', $admin['pk_i_id']);
         Session::newInstance()->_set('adminUserName', $admin['s_username']);
         Session::newInstance()->_set('adminName', $admin['s_name']);

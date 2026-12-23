@@ -145,7 +145,7 @@ foreach(Params::getParamsAsArray('get') as $key => $value) {
   }
 }
 
-$reply_cond = (Params::getParam('replyId') > 0 ? '&replyId=' . Params::getParam('replyId') : '');
+$reply_cond = (Params::getParam('replyId') > 0 ? '&replyId=' . (int)Params::getParam('replyId') : '');
 
 osc_current_admin_theme_path( 'parts/header.php' );
 ?>

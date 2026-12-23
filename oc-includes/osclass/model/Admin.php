@@ -93,6 +93,20 @@ class Admin extends DAO {
   }
 
   /**
+   * The next read must get the saved row, not the cached one
+   *
+   * @param array $values
+   * @param array $where
+   *
+   * @return mixed
+   * @since 8.4.1
+   */
+  public function update($values, $where) {
+    $this->cachedAdmin = array();
+    return parent::update($values, $where);
+  }
+
+  /**
    * Searches for admin information, given an email address.
    * If email not exist return false.
    *

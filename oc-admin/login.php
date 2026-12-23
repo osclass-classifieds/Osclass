@@ -152,11 +152,13 @@ class CAdminLogin extends AdminBaseModel
           session_regenerate_id(true);
         }
 
+        Session::newInstance()->_drop('adminPassCheck');
         Session::newInstance()->_set('adminId', $admin['pk_i_id']);
         Session::newInstance()->_set('adminUserName', $admin['s_username']);
         Session::newInstance()->_set('adminName', $admin['s_name']);
         Session::newInstance()->_set('adminEmail', $admin['s_email']);
         Session::newInstance()->_set('adminLocale', $locale);
+        Session::newInstance()->_set('oc_after_login', 1);
 
         osc_run_hook('login_admin', $admin);
 

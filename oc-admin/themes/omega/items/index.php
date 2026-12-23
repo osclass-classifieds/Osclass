@@ -189,7 +189,7 @@ osc_current_admin_theme_path( 'parts/header.php' );
 
 <form method="get" action="<?php echo osc_admin_base_url(true); ?>" id="display-filters" class="has-form-actions hide nocsrf">
   <input type="hidden" name="page" value="items" />
-  <input type="hidden" name="iDisplayLength" value="<?php echo $iDisplayLength;?>" />
+  <input type="hidden" name="iDisplayLength" value="<?php echo (int)$iDisplayLength;?>" />
   <input type="hidden" name="sort" value="<?php echo $sort; ?>" />
   <input type="hidden" name="direction" value="<?php echo $direction; ?>" />
   <div class="form-horizontal">
@@ -330,7 +330,7 @@ osc_current_admin_theme_path( 'parts/header.php' );
       </form>
       <form method="get" action="<?php echo osc_admin_base_url(true); ?>" id="shortcut-filters" class="inline nocsrf">
         <input type="hidden" name="page" value="items" />
-        <input type="hidden" name="iDisplayLength" value="<?php echo $iDisplayLength;?>" />
+        <input type="hidden" name="iDisplayLength" value="<?php echo (int)$iDisplayLength;?>" />
         <?php if($withFilters) { ?>
         <a id="btn-hide-filters" class="btn" href="<?php echo osc_admin_base_url(true).'?page=items'; ?>"><?php _e('Reset filters'); ?></a>
         <?php } ?>

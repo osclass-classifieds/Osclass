@@ -158,15 +158,18 @@ class UserActions {
     } else {
       $this->manager->update(array('b_active' => '1'), array('pk_i_id' => $userId));
 
-      // update items with s_contact_email the same as new user email
-      $items_updated = Item::newInstance()->update(array('fk_i_user_id' => $userId, 's_contact_name' => $input['s_name']), array('s_contact_email' => $input['s_email']));
-      if($items_updated!==false && $items_updated>0) {
-        User::newInstance()->update('i_items = i_items + '. (int)$items_updated, array('pk_i_id' => $userId));
+      // listings, alerts and reports with this email are handed over only when admin created the account: without validation nobody proved the email belongs to new user
+      if(osc_apply_filter('user_register_claim_by_email', $this->is_admin, $userId, $input)) {
+        // update items with s_contact_email the same as new user email
+        $items_updated = Item::newInstance()->update(array('fk_i_user_id' => $userId, 's_contact_name' => $input['s_name']), array('s_contact_email' => $input['s_email']));
+        if($items_updated!==false && $items_updated>0) {
+          User::newInstance()->update('i_items = i_items + '. (int)$items_updated, array('pk_i_id' => $userId));
+        }
+        // update alerts user id with the same email
+        Alerts::newInstance()->update(array('fk_i_user_id' => $userId), array('s_email' => $input['s_email']));
+        // link existing listing reports to this user
+        Report::newInstance()->assignOwnerByContactEmail($userId, $input['s_email']);
       }
-      // update alerts user id with the same email
-      Alerts::newInstance()->update(array('fk_i_user_id' => $userId), array('s_email' => $input['s_email']));
-      // link existing listing reports to this user
-      Report::newInstance()->assignOwnerByContactEmail($userId, $input['s_email']);
 
       $success = 2;
     }
@@ -322,7 +325,7 @@ class UserActions {
     } else {
       $input['dt_mod_date'] = date('Y-m-d H:i:s');
 
-      if(Params::getParam('dt_reg_date') != '') {
+      if($this->is_admin && Params::getParam('dt_reg_date') != '') {
         $input['dt_reg_date'] = Params::getParam('dt_reg_date');
       }
     }
@@ -607,6 +610,7 @@ class UserActions {
     Session::newInstance()->_set('userEmail', $user['s_email']);
     $phone = $user['s_phone_mobile'] ?: $user['s_phone_land'];
     Session::newInstance()->_set('userPhone', $phone);
+    Session::newInstance()->_set('oc_after_login', 1);
     osc_set_user_session_secret($user);
 
     return 3;

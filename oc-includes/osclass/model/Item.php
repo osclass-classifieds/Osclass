@@ -1316,6 +1316,7 @@ class Item extends DAO {
    * @throws \Exception
 */
   public function deleteByPrimaryKey($id) {
+    $id = (int)$id;
     $item = $this->findByPrimaryKey($id);
 
     if(null === $item) {

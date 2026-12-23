@@ -67,6 +67,7 @@ function customHead() {
         {
           page: 'ajax',
           action: 'test_mail_template',
+          octoken: '<?php echo osc_csrfguard_generate_token(); ?>',
           id: testEmailId,
           email: $('input[name="test_email"]').val()
         },

@@ -47,7 +47,7 @@ osc_current_admin_theme_path('parts/header.php');
       <?php if(defined('OSC_DEBUG') && OSC_DEBUG) {
         $rerun = (int)str_replace('.', '', OSCLASS_VERSION);
         if($rerun > 800) { ?>
-          <a class="btn btn-mini float-right" href="<?php echo osc_admin_base_url(true); ?>?page=upgrade&amp;action=upgrade-funcs&amp;rerun=<?php echo $rerun; ?>" onclick="return confirm('<?php echo osc_esc_js(sprintf(__('Re-run the %s upgrade now?'), OSCLASS_VERSION)); ?>');"><?php echo sprintf(__('Rerun %s upgrade'), OSCLASS_VERSION); ?></a>
+          <a class="btn btn-mini float-right" href="<?php echo osc_admin_base_url(true); ?>?page=upgrade&amp;action=upgrade-funcs&amp;<?php echo osc_csrf_token_url(); ?>&amp;rerun=<?php echo $rerun; ?>" onclick="return confirm('<?php echo osc_esc_js(sprintf(__('Re-run the %s upgrade now?'), OSCLASS_VERSION)); ?>');"><?php echo sprintf(__('Rerun %s upgrade'), OSCLASS_VERSION); ?></a>
       <?php }
       } ?>
     </div>

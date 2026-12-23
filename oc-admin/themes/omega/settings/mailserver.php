@@ -43,7 +43,7 @@ function customHead() { ?>
         var btn = $(this);
 
         // $.ajax({
-          // "url": "<?php echo osc_admin_base_url(true)?>?page=ajax&action=test_mail",
+          // "url": "<?php echo osc_admin_base_url(true)?>?page=ajax&action=test_mail&<?php echo osc_csrf_token_url(); ?>",
           // "dataType": 'json',
           // success: function(data) {
             // alert(data.html);
@@ -53,7 +53,7 @@ function customHead() { ?>
         btn.addClass('loading');
 
         $.ajax({
-          url: "<?php echo osc_admin_base_url(true)?>?page=ajax&action=test_mail",
+          url: "<?php echo osc_admin_base_url(true)?>?page=ajax&action=test_mail&<?php echo osc_csrf_token_url(); ?>",
           dataType: 'json',
           timeout: 30000,     // 30 seconds
           success: function(data) {

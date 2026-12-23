@@ -30,7 +30,8 @@ class CAdminTools extends AdminSecBaseModel {
   private function get_backup_folder() {
     $path = trim((string)Params::getParam('bck_dir'));
 
-    if($path != '') {
+    if($path != '' && !defined('DEMO')) {
+      osc_csrf_check(false);
       $path = rtrim($path, '/\\') . '/';
       osc_set_preference('tools_backup_folder', $path, 'osclass', 'STRING');
     }
@@ -226,6 +227,11 @@ class CAdminTools extends AdminSecBaseModel {
         break;
 
       case('debug_download'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=tools&action=debug');
+        }
+
         $file = basename((string)Params::getParam('log_file'));
         $full_path = $this->get_debug_log_full_path($file);
 
@@ -258,6 +264,12 @@ class CAdminTools extends AdminSecBaseModel {
         break;
 
       case('debug_delete'):       // calling info view
+        osc_csrf_check(false);
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=tools&action=debug');
+        }
+
         $file = basename((string)Params::getParam('log_file'));
         $full_path = $this->get_debug_log_full_path($file);
 
@@ -347,6 +359,11 @@ class CAdminTools extends AdminSecBaseModel {
         break;
 
       case('logs_delete'):       // calling info view
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=tools&action=logs');
+        }
+
         osc_csrf_check();
         $iDeleted = 0;
         $logId = Params::getParam('id');
@@ -468,6 +485,7 @@ class CAdminTools extends AdminSecBaseModel {
         break;
 
       case('locations_post'):
+        osc_csrf_check(false);
         if(defined('DEMO')) {
           osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
           $this->redirectTo(osc_admin_base_url(true) . '?page=tools&action=statistics');
@@ -527,6 +545,11 @@ class CAdminTools extends AdminSecBaseModel {
         break;
 
       case('backup-download'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=tools&action=backup');
+        }
+
         $file = trim((string)Params::getParam('file'));
         $file = basename($file);
 
@@ -557,6 +580,11 @@ class CAdminTools extends AdminSecBaseModel {
         break;
 
       case('backup-delete'):
+        if(defined('DEMO')) {
+          osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=tools&action=backup');
+        }
+
         osc_csrf_check();
         $file = trim((string)Params::getParam('file'));
         $file = basename($file);
@@ -775,6 +803,7 @@ class CAdminTools extends AdminSecBaseModel {
         break;
 
       case('cleanup_post'):
+        osc_csrf_check(false);
         if(defined('DEMO')) {
           osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
           $this->redirectTo(osc_admin_base_url(true) . '?page=tools&action=cleanup');

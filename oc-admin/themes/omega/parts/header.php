@@ -68,7 +68,7 @@
   }
 ?>
 
-<body class="<?php echo implode(' ',osc_apply_filter('admin_body_class', array())); ?> page-<?php echo (@$params['page'] <> '' ? @$params['page'] : 'dashboard'); ?> action-<?php echo (@$params['action'] <> '' ? @$params['action'] : 'none'); ?> file-<?php echo ($file <> '' ? $file : 'none'); ?> author-<?php echo ($author <> '' ? $author : 'none'); ?>">
+<body class="<?php echo implode(' ',osc_apply_filter('admin_body_class', array())); ?> page-<?php echo (osc_esc_html(@$params['page'] <> '' ? @$params['page'] : 'dashboard')); ?> action-<?php echo (osc_esc_html(@$params['action'] <> '' ? @$params['action'] : 'none')); ?> file-<?php echo osc_esc_html($file <> '' ? $file : 'none'); ?> author-<?php echo osc_esc_html($author <> '' ? $author : 'none'); ?>">
   <script>
   $(document).ready(function(){
     $('.header-wrapper a').each(function() {
@@ -169,4 +169,4 @@
         </div>
 
           <div class="grid-row grid-first-row grid-100">
-            <div class="row-wrapper page-<?php echo (@$params['page'] <> '' ? @$params['page'] : 'dashboard'); ?> action-<?php echo (@$params['action'] <> '' ? @$params['action'] : 'none'); ?> file-<?php echo ($file <> '' ? $file : 'none'); ?> author-<?php echo ($author <> '' ? $author : 'none'); ?> <?php echo osc_apply_filter('render-wrapper', ''); ?>" id="nice-box">
+            <div class="row-wrapper page-<?php echo (osc_esc_html(@$params['page'] <> '' ? @$params['page'] : 'dashboard')); ?> action-<?php echo (osc_esc_html(@$params['action'] <> '' ? @$params['action'] : 'none')); ?> file-<?php echo osc_esc_html($file <> '' ? $file : 'none'); ?> author-<?php echo osc_esc_html($author <> '' ? $author : 'none'); ?> <?php echo osc_apply_filter('render-wrapper', ''); ?>" id="nice-box">

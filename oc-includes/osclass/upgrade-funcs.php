@@ -34,7 +34,7 @@ if(!defined('AUTO_UPGRADE') && UPGRADE_SKIP_DB === false) {
   }
 
   if(Params::getParam('skipdb') == '' && (int)Params::getParam('rerun') <= 0 && !$error_queries[0]) {
-    $skip_db_link = osc_admin_base_url(true) . '?page=upgrade&action=upgrade-funcs&skipdb=true';
+    $skip_db_link = osc_admin_base_url(true) . '?page=upgrade&action=upgrade-funcs&' . osc_csrf_token_url() . '&skipdb=true';
     $title  = __('Osclass has some errors');
     $message  = __("We've encountered some problems while updating the database structure. The following queries failed:");
     $message .= '<br/><br/>' . '<span class="upgr-errors">' . implode('<br>', $error_queries[2]) . '</span>';

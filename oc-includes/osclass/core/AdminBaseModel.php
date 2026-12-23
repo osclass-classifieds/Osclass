@@ -23,9 +23,13 @@ class AdminBaseModel extends BaseModel
   public function __construct()
   {
     parent::__construct();
-    // @deprecated: to be removed
 
-    osc_run_hook( 'init_admin' );
+    // sign-in page: themes and plugins save their settings on init_admin, so a visitor must not run it
+    if(osc_is_admin_user_logged_in() && !osc_is_moderator()) {
+      osc_csrf_check_foreign_change();
+      osc_run_hook( 'init_admin' );
+    }
+
     osc_run_hook( 'init_admin_insecure' );
   }
 

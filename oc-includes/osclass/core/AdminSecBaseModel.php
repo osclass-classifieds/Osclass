@@ -20,6 +20,8 @@ if(!defined('ABS_PATH')) exit('ABS_PATH is not loaded. Direct access is not allo
 
 class AdminSecBaseModel extends SecBaseModel
 {
+  public $moderator_access = array();   // pages, plugin files and routes a moderator may open
+
   public function __construct()
   {
     parent::__construct();
@@ -28,23 +30,29 @@ class AdminSecBaseModel extends SecBaseModel
 
     $admin = Admin::newInstance()->findByPrimaryKey(osc_logged_admin_id());
 
-    $moderator_access = array();
+    $this->moderator_access = osc_apply_filter( 'moderator_access', array('items','comments','media','login','admins','ajax','stats','main',''));
     if(isset($admin['s_moderator_access']) && trim($admin['s_moderator_access']) <> '') {
-      $moderator_access = array_filter(explode(',', $admin['s_moderator_access']));
+      $this->moderator_access = array_merge($this->moderator_access, array_filter(explode(',', $admin['s_moderator_access'])));
     }
 
+    // plugin page of a moderator: only opening it, no other plugin action, and the route wins over the file as in renderplugin
+    $plugin_page = (Params::existParam('route') ? Params::getParam('route') : Params::getParam('file'));
+
+    // themes save their settings with these parameters on every admin page
+    $theme_change = (Params::getParam('theme_action') != '' || Params::getParam('action_specific') != '');
+
     // check if is moderator and can enter to this page
-    if($this->isModerator()
-      && !in_array( $this->page , osc_apply_filter( 'moderator_access', array('items','comments','media','login','admins','ajax','stats','main','')))
-      && !($this->page == 'plugins' && in_array(Params::getParam('file'), $moderator_access))
-      && !($this->page == 'plugins' && in_array(Params::getParam('route'), $moderator_access))
-    ) {
+    if($this->isModerator() && (
+      (!in_array($this->page, $this->moderator_access) && !($this->page == 'plugins' && $this->action == 'renderplugin' && in_array($plugin_page, $this->moderator_access)))
+      || ($theme_change && !in_array('appearance', $this->moderator_access))
+    )) {
       osc_add_flash_error_message( _m( "You don't have enough permissions to access this section" ) , 'admin' );
 
       $url = (@$_SERVER['HTTP_REFERER'] <> '' ? $_SERVER['HTTP_REFERER'] : osc_admin_base_url());
       $this->redirectTo($url);
     }
 
+    osc_csrf_check_foreign_change();
     osc_run_hook( 'init_admin' );
 
     $config_version = str_replace('.', '', OSCLASS_VERSION);

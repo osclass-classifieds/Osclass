@@ -909,6 +909,7 @@ class Category extends DAO
 
       foreach($aFieldsDescription as $k => $fieldsDescription) {
         //UPDATE for description of categories
+        $fieldsDescription = array_intersect_key($fieldsDescription, array('s_name' => 1, 's_description' => 1, 's_slug' => 1));
         $fieldsDescription['fk_i_category_id'] = $pk;
         $fieldsDescription['fk_c_locale_code'] = $k;
         $slug_tmp = $slug = osc_sanitizeString(osc_apply_filter('slug', isset($fieldsDescription['s_name'])?$fieldsDescription['s_name']:''));
@@ -975,6 +976,7 @@ class Category extends DAO
     $this->dao->insert($this->getTableName(),$fields);
     $category_id = $this->dao->insertedId();
     foreach($aFieldsDescription as $k => $fieldsDescription) {
+      $fieldsDescription = array_intersect_key($fieldsDescription, array('s_name' => 1, 's_description' => 1, 's_slug' => 1));
       $fieldsDescription['fk_i_category_id'] = $category_id;
       $fieldsDescription['fk_c_locale_code'] = $k;
       $slug_tmp = $slug = osc_sanitizeString(osc_apply_filter('slug', $fieldsDescription['s_name']));

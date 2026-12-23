@@ -1570,7 +1570,7 @@ function osc_item_meta_value() {
     }
   } else if($meta['e_type']=="URL") {
     if($value!='') {
-      if(stripos($value,'http://')!==false || stripos($value,'https://')!==false) {
+      if(stripos($value,'http://')===0 || stripos($value,'https://')===0) {
         return '<a href="'.osc_esc_html(html_entity_decode($value, ENT_COMPAT, "UTF-8")).'" >'.osc_esc_html(html_entity_decode($value, ENT_COMPAT, "UTF-8")).'</a>';
       } else {
         return '<a href="http://'.osc_esc_html(html_entity_decode($value, ENT_COMPAT, "UTF-8")).'" >'.osc_esc_html(html_entity_decode($value, ENT_COMPAT, "UTF-8")).'</a>';

@@ -68,7 +68,7 @@ class CWebUserNonSecure extends BaseModel {
             $userOldEmail = $user['s_email'];
             $userEmailTmp = UserEmailTmp::newInstance()->findByPrimaryKey(Params::getParam('userId'));
             $code = osc_genRandomPassword(50);
-            $userManager->update(array('s_email' => $userEmailTmp['s_new_email']), array('pk_i_id' => $userEmailTmp['fk_i_user_id']));
+            $userManager->update(array('s_email' => $userEmailTmp['s_new_email'], 's_pass_code' => $code), array('pk_i_id' => $userEmailTmp['fk_i_user_id']));   // the link works once
             
             Item::newInstance()->update(array('s_contact_email' => $userEmailTmp['s_new_email']), array('fk_i_user_id' => $userEmailTmp['fk_i_user_id']));
             ItemComment::newInstance()->update(array('s_author_email' => $userEmailTmp['s_new_email']), array('fk_i_user_id' => $userEmailTmp['fk_i_user_id']));
@@ -425,6 +425,7 @@ class CWebUserNonSecure extends BaseModel {
       */
         
       case 'contact_post':
+        osc_csrf_check();
         $user = osc_get_user_row(osc_esc_html(Params::getParam('id')));
 
         if($user === false || !isset($user['pk_i_id']) || $user['b_enabled'] == 0 || $user['b_active'] == 0 || osc_user_public_profile_is_enabled($user) === false) {
@@ -446,6 +447,11 @@ class CWebUserNonSecure extends BaseModel {
           }
         }
         
+        if(!osc_validate_email(Params::getParam('yourEmail'))) {
+          osc_add_flash_error_message(_m('The email is not valid'));
+          $this->redirectTo(osc_user_public_profile_url());
+        }
+
         $banned = osc_is_banned(Params::getParam('yourEmail'));
         
         if($banned==1) {

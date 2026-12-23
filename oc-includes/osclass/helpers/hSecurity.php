@@ -80,11 +80,12 @@ function osc_csrf_token_url() {
 /**
  * Check if CSRF token is valid, die in other case
  *
+ * @param bool $enabled false: the token is needed only when the request does not come from this site (links and ajax calls printed without a token)
  * @since 3.1
  */
 function osc_csrf_check($enabled = true) {
   // update 420
-  if(!$enabled) {
+  if(!$enabled && osc_request_from_own_site() === true) {
     return true;
   }
 
@@ -121,7 +122,7 @@ function osc_csrf_check($enabled = true) {
     $url = osc_get_http_referer();
     // drop session referer
     Session::newInstance()->_dropReferer();
-    if($url!='') {
+    if($url!='' && $url !== osc_get_current_url()) {   // never back to the refused address itself
       osc_redirect_to($url);
     }
 
@@ -298,7 +299,12 @@ function osc_is_username_blacklisted($username) {
  * @since 3.3
  */
 function osc_verify_password($password , $hash) {
-  return password_verify($password, $hash)?true:(sha1($password)==$hash);
+  // a password sent as a list, or an account without a password, never matches
+  if(!is_string($password) || $password === '' || (string)$hash === '') {
+    return false;
+  }
+
+  return password_verify($password, (string)$hash) || hash_equals((string)$hash, sha1($password));
 }
 
 
@@ -525,26 +531,67 @@ function osc_logout_end_remember($scope = 'user') {
  * @since 8.4.1
  */
 function osc_logout_request_allowed() {
-  $ok = true;
+  $site = (isset($_SERVER['HTTP_SEC_FETCH_SITE']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) : '');
+  $ref = (isset($_SERVER['HTTP_REFERER']) ? (string)$_SERVER['HTTP_REFERER'] : '');
+
+  return (bool)osc_apply_filter('logout_request_allowed', (osc_request_from_own_site() !== false), $site, $ref);
+}
+
+
+/**
+ * The first page after sign-in was asked for before it, maybe by a link on another site, so it must not change anything without a token.
+ *
+ * @return bool
+ * @since 8.4.1
+ */
+function osc_first_page_after_login() {
+  static $first = null;
+
+  if($first === null) {
+    $dest = (isset($_SERVER['HTTP_SEC_FETCH_DEST']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_DEST']) : '');
+    $first = (($dest === '' || $dest === 'document') && Session::newInstance()->_get('oc_after_login') == 1);
+
+    if($first) {
+      Session::newInstance()->_drop('oc_after_login');
+    }
+  }
+
+  return $first;
+}
+
+
+/**
+ * Did the request come from this site? The browser says it itself, old browsers and plain http addresses send only the referrer.
+ *
+ * @return bool|null true: own page or a typed address, false: link or form on another site, null: the browser did not say
+ * @since 8.4.1
+ */
+function osc_request_from_own_site() {
+  if(osc_first_page_after_login()) {
+    return false;
+  }
+
   $site = (isset($_SERVER['HTTP_SEC_FETCH_SITE']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) : '');
   $ref = (isset($_SERVER['HTTP_REFERER']) ? (string)$_SERVER['HTTP_REFERER'] : '');
 
   if($site !== '') {
-    $ok = in_array($site, array('same-origin', 'same-site', 'none'), true);
+    return in_array($site, array('same-origin', 'same-site', 'none'), true);
+  }
 
-  } else if($ref !== '') {
-    // own host, its www form or a subdomain of the site (subdomain categories, countries, languages)
-    $host = preg_replace('/^www\./', '', strtolower((string)parse_url($ref, PHP_URL_HOST)));
-    $ok = false;
-    foreach(array(osc_base_url(), osc_admin_base_url()) as $own_url) {
-      $own = preg_replace('/^www\./', '', strtolower((string)parse_url($own_url, PHP_URL_HOST)));
-      if($own !== '' && $host !== '' && ($host === $own || substr($host, -strlen('.' . $own)) === '.' . $own)) {
-        $ok = true;
-      }
+  if($ref === '') {
+    return null;
+  }
+
+  // own host, its www form or a subdomain of the site (subdomain categories, countries, languages)
+  $host = preg_replace('/^www\./', '', strtolower((string)parse_url($ref, PHP_URL_HOST)));
+  foreach(array(osc_base_url(), osc_admin_base_url()) as $own_url) {
+    $own = preg_replace('/^www\./', '', strtolower((string)parse_url($own_url, PHP_URL_HOST)));
+    if($own !== '' && $host !== '' && ($host === $own || substr($host, -strlen('.' . $own)) === '.' . $own)) {
+      return true;
     }
   }
 
-  return (bool)osc_apply_filter('logout_request_allowed', $ok, $site, $ref);
+  return false;
 }
 
 
@@ -555,13 +602,13 @@ function osc_logout_request_allowed() {
  * @since 8.4.1
  */
 function osc_csrf_check_foreign_change() {
-  if(!isset($_SERVER['HTTP_SEC_FETCH_SITE']) || strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) !== 'cross-site') {
+  if(osc_request_from_own_site() !== false) {
     return;
   }
 
   $change = ($_SERVER['REQUEST_METHOD'] === 'POST');
-  foreach(array('plugin_action', 'theme_action', 'action_specific', 'what') as $name) {
-    $change = ($change || Params::getParam($name) != '');
+  foreach((array)Params::getParamsAsArray() as $name => $value) {
+    $change = ($change || ($value !== '' && ($value === 'done' || preg_match('/^(what|.*_action.*|action_.*|(delete|remove|approve|activate|deactivate|enable|disable|uninstall|reset|clear|clean)([_A-Z].*)?)$/D', (string)$name))));
   }
 
   if($change) {

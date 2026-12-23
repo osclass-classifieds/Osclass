@@ -71,7 +71,7 @@ osc_current_admin_theme_path( 'market/header.php' );
         <input type="hidden" name="page" value="market" />
         <input type="hidden" name="action" value="<?php echo osc_esc_html($action); ?>" />
 
-        <input type="text" name="pattern" class="input-text" value="<?php echo Params::getParam('pattern'); ?>" placeholder="<?php echo osc_esc_html(__('Search location...')); ?>"/>
+        <input type="text" name="pattern" class="input-text" value="<?php echo osc_esc_html(Params::getParam('pattern')); ?>" placeholder="<?php echo osc_esc_html(__('Search location...')); ?>"/>
         <button type="submit" class="btn btn-submit"><?php _e('Filter'); ?></button>
       </form>
     </div>

@@ -279,6 +279,12 @@ class CAdminAdmins extends AdminSecBaseModel {
         $array['s_email']  = $sEmail;
 
         $iUpdated = $this->adminManager->update($array, $conditions);
+
+        // own password changed: this device stays signed in, the others are signed out
+        if($adminId == osc_logged_admin_id()) {
+          Session::newInstance()->_drop('adminPassCheck');
+        }
+
         osc_run_hook('admin_edit_completed', $adminId, $iUpdated);
 
         if($iUpdated > 0 ) {

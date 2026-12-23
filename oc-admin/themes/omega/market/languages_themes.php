@@ -69,7 +69,7 @@ osc_current_admin_theme_path( 'market/header.php' );
       <form method="get" action="<?php echo osc_admin_base_url(true); ?>"  class="inline nocsrf">
         <input type="hidden" name="page" value="market" />
 
-        <input type="text" name="pattern" class="input-text" value="<?php echo Params::getParam('pattern'); ?>" placeholder="<?php echo osc_esc_html(__('Search language...')); ?>"/>
+        <input type="text" name="pattern" class="input-text" value="<?php echo osc_esc_html(Params::getParam('pattern')); ?>" placeholder="<?php echo osc_esc_html(__('Search language...')); ?>"/>
 
         <select name="action" class="select-box-extra select-box-medium float-left" onchange="this.form.submit();">
           <option value="languages" <?php if(Params::getParam('action') == 'languages' ) echo 'selected="selected"'; ?> ><?php _e('Osclass translations'); ?></option>

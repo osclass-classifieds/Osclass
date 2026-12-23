@@ -748,8 +748,9 @@ function is_osclass_installed() {
     $comm = new DBCommandClass($c_db);
     $rs = $comm->query(sprintf("SELECT * FROM %st_preference WHERE s_name = 'osclass_installed'", DB_TABLE_PREFIX));
 
+    // only a missing table means a new site, any other database error keeps installer closed
     if($rs == false) {
-      return false;
+      return ($comm->getErrorLevel() != 1146);
     }
 
     if($rs->numRows() != 1) {

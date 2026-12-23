@@ -79,6 +79,7 @@ class CAdminSettingsOptimization extends AdminSecBaseModel
         break;
 
       case('optimization_clean'):
+        osc_csrf_check(false);
         osc_clean_optimization_files();
 
         osc_add_flash_ok_message(_m("Optimized CSS and JS files have been removed"), 'admin');
