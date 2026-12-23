@@ -603,6 +603,8 @@ function osc_request_from_own_site($typed = false) {
  * @since 8.4.1
  */
 function osc_csrf_check_foreign_change() {
+  Params::cleanForeignQuery();
+
   if(osc_request_from_own_site() !== false) {
     return;
   }
