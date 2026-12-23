@@ -329,7 +329,13 @@ function osc_auth_key() {
     return (string)OSC_AUTH_KEY;
   }
 
-  return hash('sha256', (defined('DB_NAME') ? DB_NAME : '') . '|' . (defined('DB_USER') ? DB_USER : '') . '|' . (defined('DB_PASSWORD') ? DB_PASSWORD : ''));
+  // slow hash on purpose: a short database password must not be guessable from a cookie
+  static $key = '';
+  if($key === '') {
+    $key = hash_pbkdf2('sha256', (defined('DB_NAME') ? DB_NAME : '') . '|' . (defined('DB_USER') ? DB_USER : '') . '|' . (defined('DB_PASSWORD') ? DB_PASSWORD : ''), 'osclass-auth-key', 20000, 64);
+  }
+
+  return $key;
 }
 
 

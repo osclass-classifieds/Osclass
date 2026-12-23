@@ -430,6 +430,11 @@ class CAdminPlugins extends AdminSecBaseModel {
         break;
 
       case 'renderplugin':
+        // change sent from another site needs a valid token, whatever the plugin checks itself
+        if(isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] === 'cross-site' && ($_SERVER['REQUEST_METHOD'] === 'POST' || Params::getParam('plugin_action') != '' || Params::getParam('what') != '')) {
+          osc_csrf_check();
+        }
+
         if(Params::existParam('route')) {
           $routes = Rewrite::newInstance()->getRoutes();
           $rid = Params::getParam('route');
@@ -454,7 +459,7 @@ class CAdminPlugins extends AdminSecBaseModel {
           };
         }
         osc_run_hook('renderplugin_controller');
-        if(stripos($file, '../')===false && stripos($file, '..\\')===false && $file!="") {
+        if(is_string($file) && preg_match('/\.php$/iD', $file) && stripos($file, '../')===false && stripos($file, '..\\')===false) {
           $this->_exportVariableToView("file", osc_plugins_path() . $file);
           $this->doView("plugins/view.php");
         }

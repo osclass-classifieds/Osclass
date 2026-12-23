@@ -132,7 +132,7 @@ class CWebItem extends BaseModel {
         }
 
         if(!osc_is_web_user_logged_in()) {
-          $user = User::newInstance()->findByEmail($mItems->data['contactEmail']);
+          $user = User::newInstance()->findByEmail(strip_tags(trim((string)$mItems->data['contactEmail'])));
           // The user exists but it's not logged
           if(isset($user['pk_i_id'])) {
             foreach($mItems->data as $key => $value) {
@@ -232,6 +232,12 @@ class CWebItem extends BaseModel {
           }
 
           $this->_exportVariableToView('item', $item);
+
+          // edit form can load saved values of this listing (ajax runhook)
+          $opened = Session::newInstance()->_get('editItems');
+          $opened = (is_array($opened) ? $opened : array());
+          $opened[(int)$id] = 1;
+          Session::newInstance()->_set('editItems', $opened);
 
           osc_run_hook("before_item_edit", $item);
           $this->doView('item-edit.php');

@@ -42,6 +42,7 @@ class CWebMain extends BaseModel {
         Session::newInstance()->_drop('userName');
         Session::newInstance()->_drop('userEmail');
         Session::newInstance()->_drop('userPhone');
+        Session::newInstance()->_drop('userPassCheck');
 
         Cookie::newInstance()->pop('oc_userId');
         Cookie::newInstance()->pop('oc_userSecret');

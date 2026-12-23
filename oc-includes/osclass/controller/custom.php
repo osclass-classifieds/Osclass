@@ -47,10 +47,17 @@ class CWebCustom extends BaseModel
       // DEPRECATED: Disclosed path in URL is deprecated, use routes instead
       // This will be REMOVED in 3.4
       $file = Params::getParam('file');
+      $user_menu = (is_string($file) && Rewrite::newInstance()->isUserFile($file));    // same login rule as its route
+
+      // file of a plugin that is not enabled stays closed
+      if(is_string($file) && is_file(osc_plugins_path() . $file) && !osc_plugin_is_enabled(strtok($file, '/\\') . '/index.php')) {
+        $this->do404();
+        return;
+      }
     }
 
     // valid file?
-    if(!is_string($file) || strpos($file, '../') !== false || strpos($file, '..\\') !==false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder (also the theme's own admin folder), it should NOT be opened in frontend
+    if(!is_string($file) || !preg_match('/\.php$/iD', $file) || strpos($file, '../') !== false || strpos($file, '..\\') !==false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder (also the theme's own admin folder), it should NOT be opened in frontend
       $this->do404();
       return;
     }

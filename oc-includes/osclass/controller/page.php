@@ -103,6 +103,9 @@ class CWebPage extends BaseModel {
     // }
 
     $meta = json_decode(isset($page['s_meta']) ? (string)$page['s_meta'] : '', true);
+    if(isset($meta['template']) && (!is_string($meta['template']) || strpos($meta['template'], '..') !== false || !preg_match('/\.php$/iD', $meta['template']))) {
+      unset($meta['template']);   // only a PHP template of the theme or a plugin
+    }
 
     // load the right template file
     if(file_exists(osc_themes_path() . osc_theme() . '/page-' . $page['s_internal_name'] . '.php')) {

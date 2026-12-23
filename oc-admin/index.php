@@ -105,7 +105,7 @@ if(defined('DEMO_THEMES') && DEMO_THEMES === true) {
 
 // Demo site (any DEMO constant): nobody uploads or downloads code - plugins, themes, languages, upgrades
 if((defined('DEMO_PLUGINS') && DEMO_PLUGINS === true) || (defined('DEMO_THEMES') && DEMO_THEMES === true)) {
-  $demo_blocked = array('plugins/add_post', 'appearance/add_post', 'languages/add_post', 'upgrade/upgrade-funcs', 'tools/upgrade', 'ajax/upgrade', 'ajax/market', 'ajax/languages-plugins', 'ajax/languages-themes');
+  $demo_blocked = array('plugins/add_post', 'appearance/add_post', 'languages/add_post', 'tools/upgrade', 'ajax/upgrade', 'ajax/market', 'ajax/languages-plugins', 'ajax/languages-themes');
   if(in_array((is_string(Params::getParam('page')) ? Params::getParam('page') : '') . '/' . (is_string(Params::getParam('action')) ? Params::getParam('action') : ''), $demo_blocked, true)) {
     if(Params::getParam('page') == 'ajax') {
       echo json_encode(array('error' => '6', 'message' => __('This action cannot be done because it is a demo site')));

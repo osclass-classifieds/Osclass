@@ -43,6 +43,7 @@ class WebSecBaseModel extends SecBaseModel
     Session::newInstance()->_drop('userName');
     Session::newInstance()->_drop('userEmail');
     Session::newInstance()->_drop('userPhone');
+    Session::newInstance()->_drop('userPassCheck');
     Session::newInstance()->session_start();
     Session::newInstance()->_set( 'userLocale', $locale);
     osc_run_hook('user_locale_changed', $locale);

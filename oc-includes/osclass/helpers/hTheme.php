@@ -39,6 +39,7 @@ function osc_render_file($file = '') {
   // Clean $file to prevent hacking of some
   osc_sanitize_url($file);
   $file = str_replace(array("..\\" , '../') , '' , str_replace( '://' , '' , preg_replace( '|http([s]*)|' , '' , $file)));
+  if(!preg_match('/\.php$/iD', (string)$file)) { return; }   // never an uploaded image or attachment
 
   if(file_exists(osc_themes_path() . osc_theme() . '/plugins/' . $file)) {
     include osc_themes_path() . osc_theme() . '/plugins/' . $file;

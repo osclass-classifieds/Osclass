@@ -2740,7 +2740,7 @@ function osc_csrfguard_generate_token() {
 
 function osc_csrfguard_validate_token($token) {
   $token_session = Session::newInstance()->_get('octoken');
-  return $token === $token_session;
+  return (is_string($token) && $token !== '' && $token === $token_session);    // no token in session = nothing to confirm
 }
 
 

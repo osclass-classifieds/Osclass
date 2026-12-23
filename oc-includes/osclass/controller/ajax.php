@@ -427,6 +427,31 @@ class CWebAjax extends BaseModel {
           break;
         }
 
+        // Saved values of a listing are only for its owner, an admin or who opened its edit page, others get the empty form
+        if(is_string($hook) && ($hook == 'item_edit' || substr($hook, 0, 10) == 'item_edit_') && !osc_is_admin_user_logged_in()) {
+          $itemId = (int)Params::getParam('itemId');
+          $opened = Session::newInstance()->_get('editItems');
+
+          if(!is_array($opened) || !isset($opened[$itemId])) {
+            $item = Item::newInstance()->findByPrimaryKey($itemId);
+
+            if(!isset($item['fk_i_user_id']) || (int)$item['fk_i_user_id'] <= 0 || (int)$item['fk_i_user_id'] != (int)osc_logged_user_id()) {
+              $hook = 'item_form' . substr($hook, 9);
+            }
+          }
+        }
+
+        // IDs go to the forms of plugins as numbers only, empty stays empty
+        if(is_string($hook) && preg_match('/^item_(form|edit)/', $hook)) {
+          foreach(array('catId', 'itemId') as $key) {
+            $value = Params::getParam($key);
+
+            if($value !== '') {
+              Params::setParam($key, (is_scalar($value) ? (string)(int)$value : ''));
+            }
+          }
+        }
+
         switch($hook) {
           case 'item_form':
             osc_run_hook('item_form', Params::getParam('catId'));
@@ -449,7 +474,10 @@ class CWebAjax extends BaseModel {
             break;
 
           default:
-            osc_run_hook('ajax_' . $hook);
+            // Hooks of oc-admin (ajax_admin_*) run here only for a signed-in admin
+            if(is_string($hook) && (strpos($hook, 'admin_') !== 0 || osc_is_admin_user_logged_in())) {
+              osc_run_hook('ajax_' . $hook);
+            }
             break;
         }
 
@@ -475,8 +503,20 @@ class CWebAjax extends BaseModel {
         }
 
         // valid file?
-        if(!is_string($file) || strpos($file, '../') !== false  || strpos($file, '..\\') !== false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder, it should NOT be opened in frontend
+        if(!is_string($file) || !preg_match('/\.php$/iD', $file) || strpos($file, '../') !== false  || strpos($file, '..\\') !== false || preg_match('#(^|[/\\\\])admin[/\\\\]#i', $file)) { //If the file is inside an "admin" folder, it should NOT be opened in frontend
           echo json_encode(array('error' => 'no valid ajaxFile'));
+          break;
+        }
+
+        // file of a plugin that is not enabled stays closed
+        if(is_file(osc_plugins_path() . $file) && !osc_plugin_is_enabled(strtok($file, '/\\') . '/index.php')) {
+          echo json_encode(array('error' => 'no valid ajaxFile'));
+          break;
+        }
+
+        // file of a page for signed-in users
+        if(!osc_is_web_user_logged_in() && Rewrite::newInstance()->isUserFile($file)) {
+          echo json_encode(array('error' => 'login required'));
           break;
         }
 

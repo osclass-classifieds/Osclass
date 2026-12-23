@@ -128,6 +128,30 @@ class Rewrite {
   }
 
   /**
+   * True when routes open this file only to signed-in users
+   *
+   * @param $file
+   *
+   * @return bool
+   */
+  public function isUserFile($file) {
+    $path = function($f) { return strtolower(ltrim(preg_replace('#/(\.?/)+#', '/', str_replace('\\', '/', (string)$f)), './')); };
+    $user_file = false;
+
+    foreach($this->getRoutes() as $r) {
+      if(isset($r['file']) && $path($r['file']) === $path($file)) {
+        if(empty($r['user_menu'])) {
+          return false;
+        }
+
+        $user_file = true;
+      }
+    }
+
+    return $user_file;
+  }
+
+  /**
    * Initialize Rewrite rules
    */
   public function init() {
