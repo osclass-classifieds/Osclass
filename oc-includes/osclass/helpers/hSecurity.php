@@ -549,6 +549,28 @@ function osc_logout_request_allowed() {
 
 
 /**
+ * Settings pages of plugins and themes: a change sent from another site needs a valid token, whatever the page checks itself.
+ * Call it when all parameters are known (also those hidden in the file parameter).
+ *
+ * @since 8.4.1
+ */
+function osc_csrf_check_foreign_change() {
+  if(!isset($_SERVER['HTTP_SEC_FETCH_SITE']) || strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) !== 'cross-site') {
+    return;
+  }
+
+  $change = ($_SERVER['REQUEST_METHOD'] === 'POST');
+  foreach(array('plugin_action', 'theme_action', 'action_specific', 'what') as $name) {
+    $change = ($change || Params::getParam($name) != '');
+  }
+
+  if($change) {
+    osc_csrf_check();
+  }
+}
+
+
+/**
  * @param $alert
  *
  * @return string

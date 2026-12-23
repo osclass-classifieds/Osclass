@@ -397,6 +397,8 @@ class CAdminAjax extends AdminSecBaseModel {
         break;
 
       case 'custom': // Execute via AJAX custom file
+        osc_csrf_check_foreign_change();
+
         if(Params::existParam('route')) {
           $routes = Rewrite::newInstance()->getRoutes();
           $rid = Params::getParam('route');
