@@ -108,24 +108,59 @@ class Params
    * Remove markup from request values. Names with quotes or markup never come from a form of the site, they are left out.
    *
    * @param $value
+   * @param bool $quotes remove quotes as well
    *
    * @return array|string
    */
-  private static function _removeMarkup($value)
+  private static function _removeMarkup($value, $quotes = false)
   {
     if(is_array($value)) {
       foreach($value as $k => $v) {
         if(preg_match('/[<>"\']/', (string)$k)) {
           unset($value[$k]);
         } else {
-          $value[$k] = self::_removeMarkup($v);
+          $value[$k] = self::_removeMarkup($v, $quotes);
         }
       }
+    } else if(is_string($value) && $quotes) {
+      $plain = self::_purify($value, true);
+      $clean = str_replace(array('"', "'", '`', '\\'), '', $plain);
+      $value = ($clean !== $plain || preg_match('/["\'<>`\\\\]/', $value) ? $clean : $value);
     } else if(is_string($value) && preg_match('/<[a-z!\/?]/i', $value)) {
       $value = self::_purify($value, true);
     }
 
     return $value;
+  }
+
+  /**
+   * Backoffice page opened by a link that is not in the backoffice: quotes and markup are removed from its address,
+   * because plugins print filter values into their forms and links. Posted values and background requests stay as they are.
+   *
+   * @since 8.4.1
+   */
+  public static function cleanForeignQuery()
+  {
+    $dest = (isset($_SERVER['HTTP_SEC_FETCH_DEST']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_DEST']) : '');
+    $ref = (isset($_SERVER['HTTP_REFERER']) ? (string)parse_url((string)$_SERVER['HTTP_REFERER'], PHP_URL_PATH) : '');
+    $site = (isset($_SERVER['HTTP_SEC_FETCH_SITE']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) : '');
+    $own = (osc_request_from_own_site() === true && $site !== 'same-site');
+
+    if($own && ($dest === 'empty' || strpos($ref, (string)parse_url(osc_admin_base_url(), PHP_URL_PATH)) === 0)) {
+      return;
+    }
+
+    foreach(array_diff_key(self::$_request, $_POST) as $k => $v) {
+      $clean = self::_removeMarkup(array($k => $v), true);
+      unset(self::$_request[$k]);
+      self::$_request += $clean;
+
+      if(isset($_GET[$k])) {
+        unset($_GET[$k], $_REQUEST[$k]);
+        $_GET += $clean;
+        $_REQUEST += $clean;
+      }
+    }
   }
 
   /**

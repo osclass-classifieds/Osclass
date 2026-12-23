@@ -27,6 +27,9 @@ if(file_exists(ABS_PATH . '.maintenance')) {
   }
 }
 
+// Quotes and markup in a link from elsewhere do not reach backoffice pages
+Params::cleanForeignQuery();
+
 // Identify jquery version
 $jquery_version = (trim(osc_get_preference('jquery_version')) == '' ? '1' : trim(osc_get_preference('jquery_version')));
 
