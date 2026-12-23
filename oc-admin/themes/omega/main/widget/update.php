@@ -30,6 +30,7 @@ if(isset($prepare['date']) && strtotime('-3 day') < strtotime($prepare['date']) 
   osc_set_preference('widget_data_update', json_encode(array('date' => date('Y-m-d H:i:s'), 'data' => $updatedata)));
 }
 
+$updatedata = osc_sanitize_feed($updatedata);
 $s_version = $updatedata['version_string'];
 
 $latest = true;

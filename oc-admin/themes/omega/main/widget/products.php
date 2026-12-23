@@ -29,6 +29,8 @@ if(isset($prepare['date']) && strtotime('-3 day') < strtotime($prepare['date']) 
 
   osc_set_preference('widget_data_product', json_encode(array('date' => date('Y-m-d H:i:s'), 'data' => $products)));
 }
+
+$products = osc_sanitize_feed($products);
 ?>
 
 <?php if(!is_array($products) || count($products) <= 0) { ?>

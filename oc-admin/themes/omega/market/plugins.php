@@ -55,7 +55,7 @@ $pattern = urlencode(Params::getParam('pattern'));
 $product = ($action == 'themes' ? 'theme' : 'plugin');
 
 $products_json = osc_file_get_contents('https://osclasspoint.com/oc-content/plugins/market/api/v3/products.php?type=' . $type . '&product=' . $product . '&pattern=' . $pattern . '&sort=' . $sort . '&apiKey=' . osc_get_preference('osclasspoint_api_key', 'osclass'));
-$products = json_decode($products_json, true);
+$products = osc_sanitize_feed(json_decode($products_json, true));
 
 $plugins_all = Plugins::listAll();
 $plugins_enabled = Plugins::listEnabled();
