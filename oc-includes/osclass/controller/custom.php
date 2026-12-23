@@ -48,6 +48,12 @@ class CWebCustom extends BaseModel
       // This will be REMOVED in 3.4
       $file = Params::getParam('file');
       $user_menu = (is_string($file) && Rewrite::newInstance()->isUserFile($file));    // same login rule as its route
+
+      // file of a plugin that is not enabled stays closed
+      if(is_string($file) && is_file(osc_plugins_path() . $file) && !osc_plugin_is_enabled(strtok($file, '/\\') . '/index.php')) {
+        $this->do404();
+        return;
+      }
     }
 
     // valid file?

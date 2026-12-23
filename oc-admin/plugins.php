@@ -430,6 +430,11 @@ class CAdminPlugins extends AdminSecBaseModel {
         break;
 
       case 'renderplugin':
+        // change sent from another site needs a valid token, whatever the plugin checks itself
+        if(isset($_SERVER['HTTP_SEC_FETCH_SITE']) && $_SERVER['HTTP_SEC_FETCH_SITE'] === 'cross-site' && ($_SERVER['REQUEST_METHOD'] === 'POST' || Params::getParam('plugin_action') != '' || Params::getParam('what') != '')) {
+          osc_csrf_check();
+        }
+
         if(Params::existParam('route')) {
           $routes = Rewrite::newInstance()->getRoutes();
           $rid = Params::getParam('route');

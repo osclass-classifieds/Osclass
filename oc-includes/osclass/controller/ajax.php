@@ -508,6 +508,12 @@ class CWebAjax extends BaseModel {
           break;
         }
 
+        // file of a plugin that is not enabled stays closed
+        if(is_file(osc_plugins_path() . $file) && !osc_plugin_is_enabled(strtok($file, '/\\') . '/index.php')) {
+          echo json_encode(array('error' => 'no valid ajaxFile'));
+          break;
+        }
+
         // file of a page for signed-in users
         if(!osc_is_web_user_logged_in() && Rewrite::newInstance()->isUserFile($file)) {
           echo json_encode(array('error' => 'login required'));
