@@ -38,7 +38,7 @@ if($api_key != '') {
   <div class="row"><?php echo sprintf(__('In order to be able to download data from OsclassPoint, you must define your API key in %s section'), '<a href="' . osc_admin_base_url(true) . '?page=settings">' . __('Settings > General > Software updates') . '</a>'); ?>.</div>
 <?php } else { ?>
   <?php if(isset($apidata['error']) && $apidata['error'] <> '') { ?>
-    <div class="row"><?php echo sprintf(_m('API key validation error: %s'), $apidata['error']); ?>.</div>
+    <div class="row"><?php echo sprintf(_m('API key validation error: %s'), osc_esc_html($apidata['error'])); ?>.</div>
   <?php } else { ?>
     <div class="row"><i class="fa fa-check-circle-o"></i> <?php _e('API key is valid, automatic updates & market functions are available'); ?>.</div>
   <?php } ?>

@@ -250,3 +250,33 @@ function osc_sanitize_rich_text($html) {
   $purifier = new HTMLPurifier($config);
   return $purifier->purify($html);
 }
+
+
+// Prepare data of an external feed (marketplace, news) for HTML output: texts are escaped, script links removed, long description keeps safe HTML only
+function osc_sanitize_feed($data, $key = '') {
+  if(is_array($data)) {
+    foreach($data as $k => $v) {
+      $data[$k] = osc_sanitize_feed($v, $k);
+    }
+
+    return $data;
+  }
+
+  if(!is_string($data)) {
+    return $data;
+  }
+
+  if($key === 's_description_long') {
+    return osc_sanitize_rich_text($data);
+  }
+
+  if(preg_match('/url|link|forum|demo|^[0-9]+$/', (string)$key)) {
+    $link = preg_replace('/[\x00-\x20]+/', '', html_entity_decode($data, ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+
+    if(preg_match('/^(javascript|vbscript|data):/i', $link)) {
+      return '';
+    }
+  }
+
+  return osc_esc_html($data);
+}

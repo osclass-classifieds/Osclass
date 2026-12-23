@@ -30,6 +30,8 @@ if(isset($prepare['date']) && strtotime('-3 day') < strtotime($prepare['date']) 
   osc_set_preference('widget_data_blog', json_encode(array('date' => date('Y-m-d H:i:s'), 'data' => $articles)));
 }
 
+$articles = osc_sanitize_feed($articles);
+
 if(is_array($articles)) {
   $articles = array_slice($articles, 0, 5);
 }

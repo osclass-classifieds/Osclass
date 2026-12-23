@@ -27,6 +27,7 @@ if(isset($prepare['date']) && strtotime('-3 day') < strtotime($prepare['date']) 
   osc_set_preference('widget_data_product_updates', json_encode(array('date' => date('Y-m-d H:i:s'), 'data' => $updates)));
 }
 
+$updates = osc_sanitize_feed($updates);
 $list = isset($updates['updates']) ? $updates['updates'] : array();
 ?>
 
@@ -57,7 +58,7 @@ $list = isset($updates['updates']) ? $updates['updates'] : array();
         <em class="ver v<?php echo @$va[0]; ?> sv<?php echo @$va[1]; ?>"><?php echo $u['i_version']; ?></em>
         <a href="<?php echo $u['s_url']; ?>"><?php echo $u['s_title']; ?></a>
       </div>
-      <div class="detail"><?php echo str_replace(';', '.<br/>', str_replace('&amp;', '&', $u['s_comment'])); ?></div>
+      <div class="detail"><?php echo preg_replace('/&#?\w+;(*SKIP)(*F)|;/', '.<br/>', $u['s_comment']); ?></div>
     </div>
   <?php } ?>
 <?php } ?>
