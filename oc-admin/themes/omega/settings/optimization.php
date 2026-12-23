@@ -153,7 +153,7 @@ $optimizationFilesStats = osc_optimization_files_stats();
 
         <div class="form-actions">
           <input type="submit" id="save_changes" value="<?php echo osc_esc_html( __('Save changes') ); ?>" class="btn btn-submit" />
-          <a class="btn" href="<?php echo osc_admin_base_url(true) . '?page=settings&action=optimization_clean'; ?>"><?php echo sprintf(__('Remove optimization files (%s)'), osc_esc_html($optimizationFilesStats['size_formatted'])); ?></a>
+          <a class="btn" href="<?php echo osc_admin_base_url(true) . '?page=settings&action=optimization_clean&' . osc_csrf_token_url(); ?>"><?php echo sprintf(__('Remove optimization files (%s)'), osc_esc_html($optimizationFilesStats['size_formatted'])); ?></a>
         </div>
       </div>
     </fieldset>

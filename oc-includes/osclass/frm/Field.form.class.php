@@ -53,9 +53,7 @@ class FieldForm extends Form {
    * @param string $type
    */
   public static function initDatePicker($id_field, $dateFormat, $value, $type = 'none') {
-    if($value == '') {
-      $value = 0;
-    }
+    $value = (int)$value;
     $aux = <<<FB
     <script type="text/javascript">
     $(document).ready(function(){
@@ -306,12 +304,12 @@ FB;
         }
 
         echo __('from'). ' ';
-        echo '<input type="hidden" id="meta_'.$field['s_slug'].'_from" name="meta['.$field['pk_i_id'].'][from]" value="'.$field['s_value']['from'].'" />';
+        echo '<input type="hidden" id="meta_'.$field['s_slug'].'_from" name="meta['.$field['pk_i_id'].'][from]" value="'.(int)$field['s_value']['from'].'" />';
         echo '<input type="text" id="" class="meta_'.$field['s_slug'].'_from cf_date_interval" value="" />';
         self::initDatePicker('meta_' . $field['s_slug'] . '_from', osc_date_format(), $field['s_value']['from'], 'from');
 
         echo ' ' . __('to'). ' ';
-        echo '<input type="hidden" id="meta_'.$field['s_slug'].'_to" name="meta['.$field['pk_i_id'].'][to]" value="'.$field['s_value']['to'].'" />';
+        echo '<input type="hidden" id="meta_'.$field['s_slug'].'_to" name="meta['.$field['pk_i_id'].'][to]" value="'.(int)$field['s_value']['to'].'" />';
         echo '<input type="text" id="" class="meta_'.$field['s_slug'].'_to cf_date_interval" value="" />';
         self::initDatePicker('meta_' . $field['s_slug'] . '_to', osc_date_format(), $field['s_value']['to'], 'to');
 

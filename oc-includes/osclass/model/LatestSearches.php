@@ -160,7 +160,7 @@ class LatestSearches extends DAO {
    */
   public function purgeByPattern($pattern) {
     $this->dao->from($this->getTableName());
-    $this->dao->where('s_search like "' . $pattern . '"');
+    $this->dao->where('s_search like "' . $this->dao->escapeStr($pattern) . '"');
     return $this->dao->delete();
   }
 

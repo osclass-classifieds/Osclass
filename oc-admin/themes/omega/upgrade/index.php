@@ -46,7 +46,7 @@ function customHead(){ ?>
         $('.tohide').hide();
 
         $.ajax({
-          url: '<?php echo osc_admin_base_url(true); ?>?page=upgrade&action=upgrade-funcs',
+          url: '<?php echo osc_admin_base_url(true); ?>?page=upgrade&action=upgrade-funcs&<?php echo osc_csrf_token_url(); ?>',
           type: "GET",
           success: function(data){
             $('.upgr-load-box').hide();

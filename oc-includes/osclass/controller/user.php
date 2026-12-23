@@ -620,10 +620,11 @@ class CWebUser extends WebSecBaseModel {
         
         if(osc_is_web_user_logged_in()) {
           $user = User::newInstance()->findByPrimaryKey(osc_logged_user_id());
-          osc_run_hook('before_user_delete', $user);
           View::newInstance()->_exportVariableToView('user', $user);
           
           if(!empty($user) && osc_logged_user_id()==$id && $secret==$user['s_secret']) {
+            osc_run_hook('before_user_delete', $user);
+
             try {
               User::newInstance()->deleteUser(osc_logged_user_id());
             } catch (Exception $e) {

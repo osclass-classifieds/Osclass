@@ -46,6 +46,9 @@ class CWebItem extends BaseModel {
     $locales = osc_get_locales();
     $this->_exportVariableToView('locales', $locales);
 
+    // a link on another site cannot act for the signed-in owner, it needs the secret of the listing (links in emails have it)
+    $ownerId = (osc_request_from_own_site() === false ? 0 : (int)$this->userId);
+
     switch($this->action) {
       case 'item_add': // post
         if(osc_reg_user_post() && $this->user == null) {
@@ -312,7 +315,7 @@ class CWebItem extends BaseModel {
       case 'activate':
         $secret = Params::getParam('secret');
         $id = Params::getParam('id');
-        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, (int)($this->userId));
+        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, $ownerId);
 
         // item doesn't exist
         if(count($item) == 0) {
@@ -343,7 +346,7 @@ class CWebItem extends BaseModel {
       case 'deactivate':
         $secret = Params::getParam('secret');
         $id = Params::getParam('id');
-        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, (int)($this->userId));
+        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, $ownerId);
 
         // item doesn't exist
         if(count($item) == 0) {
@@ -377,7 +380,7 @@ class CWebItem extends BaseModel {
       case 'renew':
         $secret = Params::getParam('secret');
         $id = Params::getParam('id');
-        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, (int)($this->userId));
+        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, $ownerId);
 
         // item doesn't exist
         if(count($item) == 0) {
@@ -407,7 +410,7 @@ class CWebItem extends BaseModel {
       case 'item_delete':
         $secret = Params::getParam('secret');
         $id = Params::getParam('id');
-        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, (int)($this->userId));
+        $item = $this->itemManager->listWhere("i.pk_i_id = %d AND (i.s_secret = %s OR i.fk_i_user_id = %d)", (int)($id), $secret, $ownerId);
         if(count($item) == 1) {
           $mItems = new ItemActions(false);
           $success = $mItems->delete($item[0]['s_secret'], $item[0]['pk_i_id']);
@@ -459,7 +462,7 @@ class CWebItem extends BaseModel {
             $this->redirectTo(osc_item_edit_url($secret, $item));
           }
 
-          if($userId == null && $aItem['fk_i_user_id']==null && $secret != $aItem['s_secret']) {
+          if(($userId == null || osc_request_from_own_site() === false) && (!is_string($secret) || $secret === '' || $secret !== (string)$aItem['s_secret'])) {
             osc_add_flash_error_message(_m("The listing doesn't belong to you"));
             $this->redirectTo(osc_item_edit_url($secret, $item));
           }

@@ -302,6 +302,8 @@ class CAdminAppearance extends AdminSecBaseModel {
           };
         }
 
+        osc_csrf_check_foreign_change();
+
         // only PHP files of themes and plugins, never uploaded content
         if(!is_string($file) || !preg_match('#^' . preg_quote(OC_CONTENT_FOLDER, '#') . '/(themes|plugins)/[^?]+\.php$#iD', $file)) {
           $file = '../';

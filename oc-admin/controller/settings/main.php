@@ -93,6 +93,12 @@ class CAdminSettingsMain extends AdminSecBaseModel {
         $selectableParent = Params::getParam('selectable_parent_categories');
         $aCategoryBulkExpiration = Params::getParam('category_bulk_expiration_options');
         $adminTheme = Params::getParam('admin_theme');
+
+        // name of an existing backoffice theme folder, otherwise the theme stays as it is
+        if(!is_string($adminTheme) || !preg_match('#^[^./\\\\][^/\\\\]*$#D', $adminTheme) || !is_dir(osc_admin_base_path() . 'themes/' . $adminTheme)) {
+          $adminTheme = osc_admin_theme();
+        }
+
         $adminColorScheme = Params::getParam('admin_color_scheme');
         $jqueryVersion = Params::getParam('jquery_version');
         $bAutoCron = Params::getParam('auto_cron');

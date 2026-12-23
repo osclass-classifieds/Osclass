@@ -119,17 +119,17 @@ class CAdminAjax extends AdminSecBaseModel {
           if(isset($cat['c'])) {
             $res = $catManager->update(
               array(
-                'fk_i_parent_id' => ($cat['p'] == 'root' ? NULL : $cat['p']),
+                'fk_i_parent_id' => ($cat['p'] == 'root' ? NULL : (int)$cat['p']),
                 'i_position' => $order[$cat['p']]
               ),
-              array('pk_i_id' => $cat['c'])
+              array('pk_i_id' => (int)$cat['c'])
            );
           }
 
           if(is_bool($res) && !$res) {
             $error = 1;
           } else if($res==1) {
-            $aRecountCat[] = $cat['c'];
+            $aRecountCat[] = (int)$cat['c'];
           }
 
           $order[$cat['p']] = $order[$cat['p']]+1;
@@ -397,6 +397,8 @@ class CAdminAjax extends AdminSecBaseModel {
         break;
 
       case 'custom': // Execute via AJAX custom file
+        osc_csrf_check_foreign_change();
+
         if(Params::existParam('route')) {
           $routes = Rewrite::newInstance()->getRoutes();
           $rid = Params::getParam('route');
@@ -419,6 +421,12 @@ class CAdminAjax extends AdminSecBaseModel {
           break;
         }
 
+        // settings pages of plugins only when the moderator has them on the list
+        if($this->isModerator() && preg_match('#/(admin|conf|settings)#i', $file) && !in_array('plugins', $this->moderator_access) && !in_array((Params::existParam('route') ? Params::getParam('route') : $file), $this->moderator_access)) {
+          echo json_encode(array('error' => __("You don't have the necessary permissions")));
+          break;
+        }
+
         if(!file_exists(osc_plugins_path() . $file)) {
           echo json_encode(array('error' => "file doesn't exist"));
           break;
@@ -428,6 +436,7 @@ class CAdminAjax extends AdminSecBaseModel {
         break;
 
       case 'test_mail':
+        osc_csrf_check(false);
         $title = sprintf(__('Test email, %s'), osc_page_title());
         $body = __("Test email") . "<br><br>" . osc_page_title();
 
@@ -455,6 +464,7 @@ class CAdminAjax extends AdminSecBaseModel {
         break;
 
       case 'test_mail_template':
+        osc_csrf_check(false);
         $email = Params::getParam("email");
         $title = Params::getParam("title");
         $body = Params::getParam("body", false, false);
@@ -1225,6 +1235,7 @@ class CAdminAjax extends AdminSecBaseModel {
         break;
 
       case 'remove_profile_img': // AT THIS POINT WE KNOW IF THERE'S AN UPDATE OR NOT
+        osc_csrf_check(false);
         $user_id = Params::getParam('userId');
         $user = User::newInstance()->findByPrimaryKey($user_id);
 
@@ -1237,6 +1248,7 @@ class CAdminAjax extends AdminSecBaseModel {
         break;
 
       case 'admin_widget':
+        osc_csrf_check(false);
         $collapse = Params::getParam('collapse');
         $widget_id = Params::getParam('widgetId');
         $data = osc_get_preference('admindash_widgets_collapsed', 'osclass');

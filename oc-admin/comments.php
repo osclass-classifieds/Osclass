@@ -273,15 +273,15 @@ class CAdminItemComments extends AdminSecBaseModel {
           $commentId = (int)$comment['pk_i_id'];
 
           if($comment['b_active']) {
-            $actions[] = '<a class="btn float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;id='.$commentId.'&amp;value=INACTIVE">'.__('Deactivate').'</a>';
+            $actions[] = '<a class="btn float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;'.osc_csrf_token_url().'&amp;id='.$commentId.'&amp;value=INACTIVE">'.__('Deactivate').'</a>';
           } else {
-            $actions[] = '<a class="btn btn-red float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;id='.$commentId.'&amp;value=ACTIVE">'.__('Activate').'</a>';
+            $actions[] = '<a class="btn btn-red float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;'.osc_csrf_token_url().'&amp;id='.$commentId.'&amp;value=ACTIVE">'.__('Activate').'</a>';
           }
 
           if($comment['b_enabled']) {
-            $actions[] = '<a class="btn float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;id='.$commentId.'&amp;value=DISABLE">'.__('Block').'</a>';
+            $actions[] = '<a class="btn float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;'.osc_csrf_token_url().'&amp;id='.$commentId.'&amp;value=DISABLE">'.__('Block').'</a>';
           } else {
-            $actions[] = '<a class="btn btn-red float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;id='.$commentId.'&amp;value=ENABLE">'.__('Unblock').'</a>';
+            $actions[] = '<a class="btn btn-red float-left" href="'.osc_admin_base_url(true).'?page=comments&amp;action=status&amp;'.osc_csrf_token_url().'&amp;id='.$commentId.'&amp;value=ENABLE">'.__('Unblock').'</a>';
           }
 
           if(isset($comment['fk_i_item_id']) && $comment['fk_i_item_id'] > 0) {

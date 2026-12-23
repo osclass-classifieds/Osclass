@@ -33,6 +33,7 @@ class CAdminLanguages extends AdminSecBaseModel {
   public function doModel() {
     switch($this->action) {
       case('sync'):   // Synchronize - recheck added languages (lang folder)
+        osc_csrf_check(false);
         osc_checkLocales(true);
         osc_add_flash_ok_message(_m('Languages synchronized'), 'admin');
         $this->redirectTo(osc_admin_base_url(true) . '?page=languages');

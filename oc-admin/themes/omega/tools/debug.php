@@ -67,7 +67,7 @@ if($file != '' && strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'log' && f
   $log_file = '';
   $handle = fopen(CONTENT_PATH . $file, "r");
   while(!feof($handle)){
-    $log_file .= fgets($handle);
+    $log_file .= htmlspecialchars((string)fgets($handle), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');   // a log holds text of requests
     $i++;
 
     if($i > $limit_lines) {
@@ -141,7 +141,7 @@ if($file != '' && strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'log' && f
 
           <?php if($log_download_url <> '') { ?>
             <a href="<?php echo osc_esc_html($log_download_url); ?>" class="btn float-right" style="margin-top: -4px;"><?php _e('Download'); ?></a>
-            <a href="<?php echo osc_admin_base_url(true); ?>?page=tools&action=debug_delete&log_file=<?php echo rawurlencode($file); ?>" class="btn float-right" style="margin-top: -4px;"><?php _e('Remove'); ?></a>
+            <a href="<?php echo osc_admin_base_url(true); ?>?page=tools&action=debug_delete&<?php echo osc_csrf_token_url(); ?>&log_file=<?php echo rawurlencode($file); ?>" class="btn float-right" style="margin-top: -4px;"><?php _e('Remove'); ?></a>
           <?php } ?>
         </h3>
       </div>

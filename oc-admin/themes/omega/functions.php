@@ -125,6 +125,7 @@ function omg_replace_gui() {
 }
 
 osc_add_hook('init_admin', 'omg_replace_gui', 9);
+osc_add_hook('init_admin_insecure', 'omg_replace_gui', 9);   // sign-in page opened by a visitor
 
 // clean optimized css & js when you switch theme
 osc_add_hook('theme_activate', 'osc_clean_optimization_files', 9);

@@ -120,6 +120,7 @@ class CAdminSettingsAdvanced extends AdminSecBaseModel {
         break;
 
       case('advanced_cache_flush'):
+        osc_csrf_check(false);
         osc_cache_flush();
         osc_add_flash_ok_message( _m("The cache has been flushed"), 'admin');
         $this->redirectTo(osc_admin_base_url(true) . '?page=settings&action=advanced');

@@ -732,9 +732,15 @@ function osc_reports_attachment_enabled() {
 }
 
 
+// Report attachment is saved to public folder: files that run on server or in browser are never accepted
+function osc_reports_attachment_ext_safe($ext) {
+  return (preg_match('/^[a-z0-9]{1,8}$/D', (string)$ext) && !preg_match('/^(ph|ht|xht|mht|sh|cgi|fcgi|asp|jsp|cfm|py|svg|xml|xsl|swf|wasm|exe|bat|cmd|msi|dll|conf|(inc|pl|rb|js|mjs|cer|com|ini)$)/', (string)$ext));
+}
+
+
 // Get allowed extensions for report attachment
 function osc_reports_attachment_extensions() {
-  return array_filter(array_map('trim', explode(',', strtolower((string)getPreference('reports_attachment_extensions')))));
+  return array_filter(array_map('trim', explode(',', strtolower((string)getPreference('reports_attachment_extensions')))), 'osc_reports_attachment_ext_safe');
 }
 
 
@@ -997,10 +1003,9 @@ function osc_report_create_from_web_contact($params) {
   if(is_array($attachment) && isset($attachment['path']) && $attachment['path'] != '' && file_exists($attachment['path'])) {
     $ext = strtolower(pathinfo((string)$attachment['name'], PATHINFO_EXTENSION));
     $ext = preg_replace('/[^a-z0-9]/', '', $ext);
-    $blocked = array('php', 'phtml', 'phar', 'exe', 'js', 'cgi', 'pl');
     $size_ok = ((int)@filesize($attachment['path']) <= osc_reports_attachment_max_size_mb() * 1024 * 1024);
 
-    if($ext != '' && $size_ok && !in_array($ext, $blocked, true)) {
+    if($size_ok && osc_reports_attachment_ext_safe($ext)) {
       $upload_dir = osc_uploads_path() . 'report/';
       if(!file_exists($upload_dir)) {
         @mkdir($upload_dir, 0755, true);

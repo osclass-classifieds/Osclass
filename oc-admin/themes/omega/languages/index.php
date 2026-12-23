@@ -29,7 +29,7 @@ function customPageHeader(){
   <h1><?php _e('International'); ?>
     <a href="#" class="btn ico ico-32 ico-help float-right"></a>
     <a href="<?php echo osc_admin_base_url(true); ?>?page=languages&action=add" class="btn btn-green ico ico-add-white float-right" ><?php _e('Add language'); ?></a>
-    <a href="<?php echo osc_admin_base_url(true); ?>?page=languages&action=sync" class="btn btn-white ico ico-sync float-right" ><?php _e('Synchronize'); ?></a>
+    <a href="<?php echo osc_admin_base_url(true); ?>?page=languages&action=sync&<?php echo osc_csrf_token_url(); ?>" class="btn btn-white ico ico-sync float-right" ><?php _e('Synchronize'); ?></a>
   </h1>
   <?php
 }

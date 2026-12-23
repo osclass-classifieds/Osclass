@@ -77,7 +77,7 @@ osc_current_admin_theme_path( 'market/header.php' );
         <input type="hidden" name="action" value="<?php echo osc_esc_html($action); ?>" />
         <input type="hidden" name="product" value="<?php echo osc_esc_html($product); ?>" />
 
-        <input type="text" name="pattern" class="input-text" value="<?php echo Params::getParam('pattern'); ?>" placeholder="<?php echo osc_esc_html(__('Search plugin...')); ?>"/>
+        <input type="text" name="pattern" class="input-text" value="<?php echo osc_esc_html(Params::getParam('pattern')); ?>" placeholder="<?php echo osc_esc_html(__('Search plugin...')); ?>"/>
 
         <select name="type" class="select-box-extra select-box-medium float-left" onchange="this.form.submit();">
           <option value="" <?php if(Params::getParam('type') == '' ) echo 'selected="selected"'; ?> ><?php _e('Type of product'); ?></option>
@@ -167,7 +167,7 @@ osc_current_admin_theme_path( 'market/header.php' );
           }
         ?>
 
-        <div class="box <?php echo $box_class ?> type-<?php echo (Params::getParam('type') == '' ? 'none' : Params::getParam('type')); ?>">
+        <div class="box <?php echo $box_class ?> type-<?php echo osc_esc_html(Params::getParam('type') == '' ? 'none' : Params::getParam('type')); ?>">
           <div class="img">
             <span><img src="<?php echo $p['s_thumbnail_url']; ?>" alt="<?php echo osc_esc_html($p['s_title']); ?>"/></span>
           </div>

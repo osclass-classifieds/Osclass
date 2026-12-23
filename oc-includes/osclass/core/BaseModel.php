@@ -28,6 +28,8 @@ abstract class BaseModel {
   protected $time;
 
   public function __construct() {
+    osc_first_page_after_login();
+
     // this is necessary because if HTTP_HOST doesn't have the PORT the parse_url is null
     $current_host = parse_url(Params::getServerParam('HTTP_HOST'), PHP_URL_HOST);
     if($current_host === null) {

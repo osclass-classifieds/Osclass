@@ -2492,7 +2492,7 @@ function osc_update_cat_stats_id($id) {
   }
 
   $sql = 'REPLACE INTO ' . DB_TABLE_PREFIX . 't_category_stats (fk_i_category_id, i_num_items) VALUES ';
-  $sql .= ' (' . $id . ', ' . $categoryTotal . ')';
+  $sql .= ' (' . (int)$id . ', ' . $categoryTotal . ')';
 
   CategoryStats::newInstance()->dao->query($sql);
 
@@ -2804,6 +2804,11 @@ function osc_redirect_to($url, $code = null) {
 
   Cookie::newInstance()->_setRefererHistory();
   Cookie::newInstance()->_setRefererHistory($url);
+
+  // the page behind the redirect is then the first one after sign-in
+  if(osc_first_page_after_login()) {
+    Session::newInstance()->_set('oc_after_login', 1);
+  }
 
   if($code !== null) {
     header('Location: ' . $url, true, $code);

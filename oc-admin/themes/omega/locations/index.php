@@ -515,7 +515,7 @@ osc_current_admin_theme_path('parts/header.php');
     show_region('<?php echo osc_esc_js(Params::getParam('country_code')); ?>', '<?php echo osc_esc_js(Params::getParam('country')); ?>');
     function hook_load_cities() {
       <?php if(Params::getParam('region')!='') { ?>
-      show_city(<?php echo osc_esc_js(Params::getParam('region')); ?>);
+      show_city(<?php echo (int)Params::getParam('region'); ?>);
       hook_load_cities = function() { };
       <?php } ?>
     };

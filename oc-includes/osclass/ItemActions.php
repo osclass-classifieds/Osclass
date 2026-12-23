@@ -1604,7 +1604,7 @@ class ItemActions {
         return 11;
       } else if(osc_comment_reply_user_type() == 'LOGGED' && $userId <= 0) {
         return 12;
-      } else if(osc_comment_reply_user_type() == 'OWNER' && $userId != $item['fk_i_user_id'] && $authorEmail != $item['s_contact_email']) {
+      } else if(osc_comment_reply_user_type() == 'OWNER' && ((int)$userId <= 0 || $userId != $item['fk_i_user_id']) && ($item['fk_i_user_id'] > 0 || $authorEmail != $item['s_contact_email'])) {
         return 13;
       } else if(osc_comment_reply_user_type() == 'ADMIN' && !osc_is_admin_user_logged_in()) {
         return 14;

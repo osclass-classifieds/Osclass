@@ -30,6 +30,11 @@ class CAdminUpgrade extends AdminSecBaseModel {
     //specific things for this class
     switch($this->action) {
       case 'upgrade-funcs':
+        // only a link on another site is refused, nothing else may block the upgrade
+        if(osc_request_from_own_site(true) === false) {
+          osc_csrf_check();
+        }
+
         if(defined('DEMO')) {
           osc_add_flash_warning_message( _m("This action cannot be done because it is a demo site"), 'admin');
           $this->redirectTo(osc_admin_base_url(true));

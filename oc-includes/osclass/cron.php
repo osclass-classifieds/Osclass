@@ -44,7 +44,8 @@ $force = (Params::getParam('force') == 1 ? osc_is_admin_user_logged_in() : false
 
 // For alerts, get last exec date - start date for publish date
 // 1 - all items, 2 - today's items, 3 - from yesterday, 4 - from start of this week, 5 - from start of this month, 6 - from start of this year, 7 - from start of last year
-$force_last_exec = ((osc_is_admin_user_logged_in() && Params::getParam('forceLastExec') != '') ? osc_esc_html(trim((string)Params::getParam('forceLastExec'))) : '');
+$force_last_exec = ((osc_is_admin_user_logged_in() && Params::getParam('forceLastExec') != '') ? trim((string)Params::getParam('forceLastExec')) : '');
+$force_last_exec = (preg_match('/^([1-7]|[0-9]{4}-[0-9]{2}-[0-9]{2}( [0-9]{2}:[0-9]{2}:[0-9]{2})?)$/D', $force_last_exec) ? $force_last_exec : '');
 $force_last_exec = ($force_last_exec == 1 ? '0000-00-00 00:00:00' : $force_last_exec);
 $force_last_exec = ($force_last_exec == 2 ? date('Y-m-d 00:00:00') : $force_last_exec);
 $force_last_exec = ($force_last_exec == 3 ? date('Y-m-d 00:00:00', strtotime('yesterday')) : $force_last_exec);
@@ -71,7 +72,7 @@ if(!defined('CLI')) {
 $messages[] = str_repeat('=', 100);
 $messages[] = sprintf(__('Starting cron at %s'), $d_now);
 $messages[] = str_repeat('-', 100);
-$messages[] = ' > ' . sprintf(__('Cron params: %s'), json_encode(Params::getParamsAsArray()));
+$messages[] = ' > ' . sprintf(__('Cron params: %s'), json_encode(Params::getParamsAsArray(), JSON_HEX_TAG | JSON_HEX_AMP));
 $messages[] = ' > ' . sprintf(__('Last execution date (alerts - items pub date) is set to: %s'), $force_last_exec);
 
 

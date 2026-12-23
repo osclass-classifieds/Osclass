@@ -156,6 +156,13 @@ class LogsDataTable extends DataTable {
         $detail_id = 'log-' . md5($delete_token . '|' . $row_index);
         $row_index++;
 
+        // values can come from a visitor: links stay, scripts and event handlers go
+        foreach(array('s_data', 's_detail', 's_comment') as $col) {
+          if(strpos((string)$aRow[$col], '<') !== false) {
+            $aRow[$col] = osc_sanitize_rich_text((string)$aRow[$col]);
+          }
+        }
+
         $row = array();
         $options = array();
         $options_more = array();

@@ -394,7 +394,7 @@ osc_current_admin_theme_path('parts/header.php');
             </p>
             <?php if($user['s_profile_img'] <> '') { ?>
               <p>
-                <a href="<?php echo osc_admin_base_url(true); ?>?page=ajax&action=remove_profile_img&userId=<?php echo $user['pk_i_id']; ?>" class="btn remove-profile-img"><i class="fa fa-trash"></i> <?php _e('Remove'); ?></a>
+                <a href="<?php echo osc_admin_base_url(true); ?>?page=ajax&action=remove_profile_img&<?php echo osc_csrf_token_url(); ?>&userId=<?php echo $user['pk_i_id']; ?>" class="btn remove-profile-img"><i class="fa fa-trash"></i> <?php _e('Remove'); ?></a>
               </p>
             <?php } ?>
           </div>

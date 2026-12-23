@@ -784,16 +784,12 @@ function fn_email_item_inquiry($aItem) {
     $emailParams['add_bcc'] = $adminEmails;
   }
 
-  $attachment_ok = false;
-
   if(osc_item_attachment()) {
     $attachment = Params::getFiles('attachment');
 
-    if(!empty($attachment) && isset($attachment['error']) && $attachment['error'] == UPLOAD_ERR_OK) {
-      $resourceName = $attachment['name'];
+    if(is_array($attachment) && isset($attachment['error']) && (int)$attachment['error'] === UPLOAD_ERR_OK && is_uploaded_file($attachment['tmp_name'])) {
       $tmpName = $attachment['tmp_name'];
       $resourceType = $attachment['type'];
-      $path = osc_uploads_path() . time() . '_' . $resourceName;
 
       if(function_exists('mime_content_type')){
         $resourceType = mime_content_type($tmpName);
@@ -817,31 +813,14 @@ function fn_email_item_inquiry($aItem) {
       if(!in_array($resourceType, osc_allowed_mime_types())) {
         osc_add_flash_warning_message(_m('Attachment had incorrect extension or mime type and has not been attached to message'));
 
-      } else if(!is_writable(osc_uploads_path())) {
-        osc_add_flash_warning_message(_m('Uploads folder is not writable, attachment has not been attached to message'));
-
-      } else if(!move_uploaded_file($tmpName, $path)) {
-        unset($path);
-        osc_add_flash_warning_message(_m('Attachment could not be moved to uploads folder and has not been attached to message'));
-
       } else {
-        // Everything was fine!
-        $attachment_ok = true;
+        // file is attached from temporary upload folder, it is never saved to public folder
+        $emailParams['attachment'] = array('path' => $tmpName, 'name' => $attachment['name']);
       }
     }
   }
 
-  if($attachment_ok === true && isset($path)) {
-    $emailParams['attachment'] = $path;
-  }
-
   osc_sendMail($emailParams, 'item_inquiry');
-
-
-  // Remove temp attachment file
-  if(isset($path)) {
-    @unlink($path);
-  }
 }
 
 osc_add_hook('hook_email_item_inquiry', 'fn_email_item_inquiry');

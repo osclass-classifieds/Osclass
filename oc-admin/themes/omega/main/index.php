@@ -935,7 +935,7 @@ $(document).ready(function() {
     }
 
     $.ajax({
-      url : 'index.php?page=ajax&action=admin_widget',
+      url : 'index.php?page=ajax&action=admin_widget&<?php echo osc_csrf_token_url(); ?>',
       type: 'POST',
       data: 'collapse='+collapse+'&widgetId='+widgetId,
       success: function(data) {

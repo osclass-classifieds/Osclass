@@ -49,11 +49,11 @@
     <?php } ?>
 
     <?php if(osc_item_show_email() ) { ?>
-      <p class="email bld"><span><?php _e('Email', 'sigma'); ?>:</span> <a href="mailto:<?php echo osc_item_contact_email(); ?>"><?php echo osc_item_contact_email(); ?></a></p>
+      <p class="email bld"><span><?php _e('Email', 'sigma'); ?>:</span> <a href="mailto:<?php echo osc_esc_html(osc_item_contact_email()); ?>"><?php echo osc_item_contact_email(); ?></a></p>
     <?php } ?>
 
     <?php if(osc_item_contact_phone() != '' && osc_item_show_phone()) { ?>
-      <p class="phone bld"><span><?php _e('Phone', 'sigma'); ?>:</span> <?php echo '<a href="tel:' . osc_item_contact_phone(true) . '">' . osc_item_contact_phone(false) . '</a>'; ?></p>
+      <p class="phone bld"><span><?php _e('Phone', 'sigma'); ?>:</span> <?php echo '<a href="tel:' . osc_esc_html(osc_item_contact_phone(true)) . '">' . osc_item_contact_phone(false) . '</a>'; ?></p>
     <?php } ?>
 
     <?php if(osc_item_contact_other() != '' ) { ?>

@@ -236,7 +236,7 @@ class CWebAjax extends BaseModel {
           }
 
           // Check if the secret passphrase match with the item
-          if($userId == null && $aItem['fk_i_user_id']==null && $secret != $aItem['s_secret']) {
+          if(($userId == null || osc_request_from_own_site() === false) && (!is_string($secret) || $secret === '' || $secret !== (string)$aItem['s_secret'])) {
             $json['success'] = false;
             $json['msg'] = _m("The listing doesn't belong to you");
             echo json_encode($json);
@@ -735,7 +735,7 @@ class CWebAjax extends BaseModel {
       case 'remove_profile_img':
         $user_id = osc_logged_user_id();
 
-        if($user_id > 0) {
+        if($user_id > 0 && osc_request_from_own_site() !== false) {
           $user = osc_get_user_row($user_id);
 
           if($user['s_profile_img'] <> '') {

@@ -372,7 +372,7 @@ class CWebSearch extends BaseModel {
     $p_sPattern = (is_array($p_sPattern) ? '' : trim((string)$p_sPattern));
     $p_sPattern = html_entity_decode($p_sPattern, ENT_QUOTES, 'UTF-8');
     $p_sPattern = preg_replace('/<\/?[a-zA-Z][^>]*>/', '', $p_sPattern);
-    $p_sPattern = preg_replace('/<(?=[a-zA-Z\/!?])/', '', $p_sPattern);   // no unclosed tag either, "<500" stays
+    $p_sPattern = preg_replace('/<+(?=[a-zA-Z\/!?])/', '', $p_sPattern);   // no unclosed tag either, "<500" stays
     $p_sPattern = osc_apply_filter('search_pattern', $p_sPattern);
 
     // ADD TO THE LIST OF LAST SEARCHES

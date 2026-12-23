@@ -103,7 +103,7 @@ function osc_generate_alert_name($alert_json, $max_elem = 3, $tags = false) {
       }
 
       if($tags) {
-        $pieces[] = sprintf(__('<b>%s:</b> %s'), $opt_name, $conditions[$opt_id]);
+        $pieces[] = sprintf(__('<b>%s:</b> %s'), $opt_name, osc_esc_html($conditions[$opt_id]));
       } else {
         $pieces[] = sprintf(__('%s: %s'), $opt_name, $conditions[$opt_id]);
       }
@@ -132,7 +132,7 @@ function osc_generate_alert_name($alert_json, $max_elem = 3, $tags = false) {
       }
 
       if($tags) {
-        $pieces[] = sprintf(__('<b>%s:</b> %s'), $opt_name, $merge);
+        $pieces[] = sprintf(__('<b>%s:</b> %s'), $opt_name, osc_esc_html($merge));
       } else {
         $pieces[] = sprintf(__('%s: %s'), $opt_name, $merge);
       }

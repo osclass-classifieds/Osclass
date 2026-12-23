@@ -279,6 +279,7 @@ class CAdminReports extends AdminSecBaseModel {
           $this->redirectTo(osc_admin_base_url(true) . "?page=reports");
         }
 
+        require_once osc_lib_path() . 'osclass/UserActions.php';
         $userActions = new UserActions(true);
         if($userActions->disable($report['fk_i_user_id'])) {
           osc_run_hook('report_block_user', $report);
@@ -299,6 +300,7 @@ class CAdminReports extends AdminSecBaseModel {
           $this->redirectTo(osc_admin_base_url(true) . "?page=reports");
         }
 
+        require_once osc_lib_path() . 'osclass/UserActions.php';
         $userActions = new UserActions(true);
         if($userActions->disable($report['fk_i_reporter_user_id'])) {
           osc_run_hook('report_block_reporter', $report);
