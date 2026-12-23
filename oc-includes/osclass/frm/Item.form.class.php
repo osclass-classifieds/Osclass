@@ -264,7 +264,7 @@ class ItemForm extends Form {
       }
 
       osc.item_post = {};
-      osc.item_post.category_id  = '<?php echo $categoryID; ?>';
+      osc.item_post.category_id  = '<?php echo ($categoryID > 0 ? (int)$categoryID : ''); ?>';
       osc.item_post.category_tree_id  = <?php echo json_encode($categories_tree); ?>;
       <?php if($cascade_validate) { self::category_cascade_jquery_validation_attach_script(); } ?>
 

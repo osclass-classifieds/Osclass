@@ -105,6 +105,30 @@ class Params
   }
 
   /**
+   * Remove markup from request values. Names with quotes or markup never come from a form of the site, they are left out.
+   *
+   * @param $value
+   *
+   * @return array|string
+   */
+  private static function _removeMarkup($value)
+  {
+    if(is_array($value)) {
+      foreach($value as $k => $v) {
+        if(preg_match('/[<>"\']/', (string)$k)) {
+          unset($value[$k]);
+        } else {
+          $value[$k] = self::_removeMarkup($v);
+        }
+      }
+    } else if(is_string($value) && preg_match('/<[a-z!\/?]/i', $value)) {
+      $value = self::_purify($value, true);
+    }
+
+    return $value;
+  }
+
+  /**
    * @param $param
    *
    * @return bool
@@ -267,6 +291,12 @@ class Params
     }
 
     $value = self::_purify($value, $htmlencode); // $xss_check, $quotes_encode );
+
+    // Front-office: markup sent in an address or by a form of another site is removed, the same way as in getParam()
+    if($xss_check && is_array($value) && !(defined('OC_ADMIN') && OC_ADMIN)) {
+      $posted = ($what !== 'get' && !empty($_POST) && osc_request_from_own_site() !== false ? array_intersect_key($value, $_POST) : array());
+      $value = array_replace(self::_removeMarkup($value), $posted);
+    }
 
     // if(get_magic_quotes_gpc()) {
     //   return strip_slashes_extended($value);

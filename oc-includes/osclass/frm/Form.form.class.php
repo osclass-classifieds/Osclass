@@ -164,6 +164,6 @@ class Form {
   */
   protected static function generic_textarea( $name , $value ) {
     $name = osc_esc_html($name);
-    echo '<textarea id="' . preg_replace('|([^_a-zA-Z0-9-]+)|', '', $name) . '" name="' . $name . '" rows="10">' . $value . '</textarea>';
+    echo '<textarea id="' . preg_replace('|([^_a-zA-Z0-9-]+)|', '', $name) . '" name="' . $name . '" rows="10">' . htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false) . '</textarea>';
   }
 }
