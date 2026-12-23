@@ -31,7 +31,7 @@ class CAdminUpgrade extends AdminSecBaseModel {
     switch($this->action) {
       case 'upgrade-funcs':
         // only a link on another site is refused, nothing else may block the upgrade
-        if(osc_request_from_own_site() === false) {
+        if(osc_request_from_own_site(true) === false) {
           osc_csrf_check();
         }
 

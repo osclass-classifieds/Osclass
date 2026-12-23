@@ -72,7 +72,7 @@ if(!defined('CLI')) {
 $messages[] = str_repeat('=', 100);
 $messages[] = sprintf(__('Starting cron at %s'), $d_now);
 $messages[] = str_repeat('-', 100);
-$messages[] = ' > ' . sprintf(__('Cron params: %s'), json_encode(Params::getParamsAsArray()));
+$messages[] = ' > ' . sprintf(__('Cron params: %s'), json_encode(Params::getParamsAsArray(), JSON_HEX_TAG | JSON_HEX_AMP));
 $messages[] = ' > ' . sprintf(__('Last execution date (alerts - items pub date) is set to: %s'), $force_last_exec);
 
 

@@ -43,7 +43,7 @@ class AdminSecBaseModel extends SecBaseModel
 
     // check if is moderator and can enter to this page
     if($this->isModerator() && (
-      (!in_array($this->page, $this->moderator_access) && !($this->page == 'plugins' && $this->action == 'renderplugin' && in_array($plugin_page, $this->moderator_access)))
+      (!in_array($this->page, $this->moderator_access) && !($this->page == 'plugins' && $this->action == 'renderplugin' && $plugin_page != '' && in_array($plugin_page, $this->moderator_access)))
       || ($theme_change && !in_array('appearance', $this->moderator_access))
     )) {
       osc_add_flash_error_message( _m( "You don't have enough permissions to access this section" ) , 'admin' );

@@ -33,13 +33,17 @@ function osc_admin_render_theme_url($file = '') {
  * @param string $file must be a relative path, from PLUGINS_PATH
  */
 function osc_render_file($file = '') {
+  static $osc_render_depth = 0;   // a file that opens itself again must not run forever
+
   if($file=='') {
     $file = __get('file');
   }
   // Clean $file to prevent hacking of some
   osc_sanitize_url($file);
   $file = str_replace(array("..\\" , '../') , '' , str_replace( '://' , '' , preg_replace( '|http([s]*)|' , '' , $file)));
-  if(!preg_match('/\.php$/iD', (string)$file)) { return; }   // never an uploaded image or attachment
+  if(!preg_match('/\.php$/iD', (string)$file) || $osc_render_depth >= 10) { return; }   // never an uploaded image or attachment
+
+  $osc_render_depth++;
 
   if(file_exists(osc_themes_path() . osc_theme() . '/plugins/' . $file)) {
     include osc_themes_path() . osc_theme() . '/plugins/' . $file;
@@ -53,6 +57,8 @@ function osc_render_file($file = '') {
   } else if(file_exists(osc_plugins_path() . $file)) {
     include osc_plugins_path() . $file;
   }
+
+  $osc_render_depth--;
 }
 
 

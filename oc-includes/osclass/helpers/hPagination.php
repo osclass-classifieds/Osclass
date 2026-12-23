@@ -69,6 +69,8 @@ function osc_comments_pagination() {
  * @return string
  */
 function osc_pagination_items($extra_params = null, $field = false) {
+  $options = $extra_params;   // display options come only from the theme, never from the request
+
   if($extra_params === null) {
     $extra_params = Params::getParamsAsArray();
   }
@@ -107,8 +109,8 @@ function osc_pagination_items($extra_params = null, $field = false) {
     'first_url' => $first_url
   );
 
-  if(is_array($extra_params) && !empty($extra_params)) {
-    foreach($extra_params as $key => $value) {
+  if(is_array($options) && !empty($options)) {
+    foreach($options as $key => $value) {
       $params[$key] = $value;
     }
   }

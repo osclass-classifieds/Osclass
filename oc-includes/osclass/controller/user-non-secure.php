@@ -64,9 +64,11 @@ class CWebUserNonSecure extends BaseModel {
           $userManager = new User();
           $user = $userManager->findByPrimaryKey(Params::getParam('userId'));
 
-          if($user['s_pass_code'] == Params::getParam('code') && $user['b_enabled']==1) {
+          $userEmailTmp = (is_array($user) ? UserEmailTmp::newInstance()->findByPrimaryKey(Params::getParam('userId')) : false);
+
+          // unknown user or no pending new email: the link is not valid
+          if(is_array($user) && is_array($userEmailTmp) && (string)$user['s_pass_code'] !== '' && $user['s_pass_code'] == Params::getParam('code') && $user['b_enabled']==1) {
             $userOldEmail = $user['s_email'];
-            $userEmailTmp = UserEmailTmp::newInstance()->findByPrimaryKey(Params::getParam('userId'));
             $code = osc_genRandomPassword(50);
             $userManager->update(array('s_email' => $userEmailTmp['s_new_email'], 's_pass_code' => $code), array('pk_i_id' => $userEmailTmp['fk_i_user_id']));   // the link works once
             

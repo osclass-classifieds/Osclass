@@ -234,18 +234,10 @@ class CAdminUsers extends AdminSecBaseModel {
 
           if(!in_array($resourceType, osc_allowed_mime_types())) {
             osc_add_flash_warning_message(_m('Attachment had incorrect extension or mime type and has not been attached to message'), 'admin');
-          } else if(!is_writable(osc_uploads_path())) {
-            osc_add_flash_warning_message(_m('Uploads folder is not writable, attachment has not been attached to message'), 'admin');
           } else {
-            $attachmentTmpPath = osc_uploads_path() . 'tmp_admin_message_' . time() . '_' . mt_rand(1000, 9999) . '_' . $resourceName;
-
-            if(!@move_uploaded_file($tmpName, $attachmentTmpPath)) {
-              $attachmentTmpPath = null;
-              osc_add_flash_warning_message(_m('Attachment could not be moved to uploads folder and has not been attached to message'), 'admin');
-            } else {
-              $attachmentUploaded = true;
-              $attachmentName = $resourceName;
-            }
+            $attachmentTmpPath = $tmpName;   // sent from the temporary folder of PHP, never through a public folder
+            $attachmentUploaded = true;
+            $attachmentName = $resourceName;
           }
         }
 

@@ -534,7 +534,7 @@ function osc_logout_request_allowed() {
   $site = (isset($_SERVER['HTTP_SEC_FETCH_SITE']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) : '');
   $ref = (isset($_SERVER['HTTP_REFERER']) ? (string)$_SERVER['HTTP_REFERER'] : '');
 
-  return (bool)osc_apply_filter('logout_request_allowed', (osc_request_from_own_site() !== false), $site, $ref);
+  return (bool)osc_apply_filter('logout_request_allowed', (osc_request_from_own_site(true) !== false), $site, $ref);
 }
 
 
@@ -563,10 +563,11 @@ function osc_first_page_after_login() {
 /**
  * Did the request come from this site? The browser says it itself, old browsers and plain http addresses send only the referrer.
  *
- * @return bool|null true: own page or a typed address, false: link or form on another site, null: the browser did not say
+ * @param bool $typed also accept a typed address or bookmark; a link opened from an email program or a document looks the same, so not for changes
+ * @return bool|null true: own page, false: link or form from elsewhere, null: the browser did not say
  * @since 8.4.1
  */
-function osc_request_from_own_site() {
+function osc_request_from_own_site($typed = false) {
   if(osc_first_page_after_login()) {
     return false;
   }
@@ -575,7 +576,7 @@ function osc_request_from_own_site() {
   $ref = (isset($_SERVER['HTTP_REFERER']) ? (string)$_SERVER['HTTP_REFERER'] : '');
 
   if($site !== '') {
-    return in_array($site, array('same-origin', 'same-site', 'none'), true);
+    return ($site === 'same-origin' || $site === 'same-site' || ($typed && $site === 'none'));
   }
 
   if($ref === '') {

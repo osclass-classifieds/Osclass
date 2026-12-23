@@ -576,7 +576,8 @@ function osc_user_info($locale = "") {
       }
     }
   }
-  return (string) $info;
+  // text saved with the visual editor, also when the editor was switched off later
+  return (strpos((string)$info, '<') !== false ? osc_sanitize_rich_text((string)$info) : (string)$info);
 }
 
 /**

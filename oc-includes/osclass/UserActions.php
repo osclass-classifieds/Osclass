@@ -136,7 +136,7 @@ class UserActions {
     }
 
     if(is_array(Params::getParam('s_info'))) {
-      $pinfo = (osc_tinymce_users_enabled() == '1' ? Params::getParam('s_info', false, false) : Params::getParam('s_info'));   // update 420
+      $pinfo = (osc_tinymce_users_enabled() == '1' ? array_map('osc_sanitize_rich_text', Params::getParam('s_info', false, false)) : Params::getParam('s_info'));
       $pinfo = osc_apply_filter('user_update_description', $pinfo);
 
       foreach($pinfo as $key => $value) {
@@ -247,7 +247,7 @@ class UserActions {
     }
 
     if(is_array(Params::getParam('s_info'))) {
-      $pinfo = (osc_tinymce_users_enabled() == '1' ? Params::getParam('s_info', false, false) : Params::getParam('s_info'));   // update 420
+      $pinfo = (osc_tinymce_users_enabled() == '1' ? array_map('osc_sanitize_rich_text', Params::getParam('s_info', false, false)) : Params::getParam('s_info'));
 
       foreach($pinfo as $key => $value) {
         $this->manager->updateDescription($userId, $key, $value);
@@ -300,6 +300,8 @@ class UserActions {
       array('s_pass_code' => $code, 's_pass_date' => $date, 's_pass_ip' => osc_get_ip()),
       array('pk_i_id' => $user['pk_i_id'])
    );
+
+    UserEmailTmp::newInstance()->delete(array('fk_i_user_id' => $user['pk_i_id']));   // the new code must not confirm an email change requested before
 
     $password_url = osc_forgot_user_password_confirm_url($user['pk_i_id'], $code);
     osc_run_hook('hook_email_user_forgot_password', $user, $password_url);

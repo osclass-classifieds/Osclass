@@ -67,7 +67,7 @@ if($file != '' && strtolower(pathinfo($file, PATHINFO_EXTENSION)) === 'log' && f
   $log_file = '';
   $handle = fopen(CONTENT_PATH . $file, "r");
   while(!feof($handle)){
-    $log_file .= fgets($handle);
+    $log_file .= htmlspecialchars((string)fgets($handle), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');   // a log holds text of requests
     $i++;
 
     if($i > $limit_lines) {

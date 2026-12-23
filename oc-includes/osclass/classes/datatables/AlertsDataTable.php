@@ -165,7 +165,7 @@ class AlertsDataTable extends DataTable {
         $options = osc_apply_filter('actions_manage_alerts', $options, $aRow);
         $actions = $this->buildRowActions($options, array(), 8);
 
-        $row['name'] = ($aRow['s_name'] <> '' ? $aRow['s_name'] : '-');
+        $row['name'] = ($aRow['s_name'] <> '' ? osc_esc_html($aRow['s_name']) : '-');
         if(is_array($user) && isset($user['pk_i_id']) && (int)$user['pk_i_id'] > 0 && $userEmail != '') {
           $displayName = trim((string)$user['s_name']);
           if($displayName == '') {
@@ -191,7 +191,7 @@ class AlertsDataTable extends DataTable {
             $cat_array[] = $conditions['aCategories'][$c];
           }
           if(count($conditions['aCategories'])>$l) {
-            $cat_array[] = '<a href="#" class="more-tooltip" categories="'.osc_esc_html(implode( ', ' , $conditions['aCategories'])) . '" >' . __( '...More' ) . '</a>';
+            $cat_array[] = '<a href="#" class="more-tooltip" categories="' . htmlspecialchars(implode(', ', $conditions['aCategories']), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '" >' . __( '...More' ) . '</a>';
           }
 
           $pieces[] = sprintf( __( '<b>Categories:</b> %s' ), implode(', ', $cat_array));
@@ -201,7 +201,7 @@ class AlertsDataTable extends DataTable {
 
         if(strlen($details) > 240) {
           $row['alert'] = substr($details, 0, 200);
-          $row['alert'] .= '<a href="#" class="more-tooltip" details="' . osc_esc_html($details) . '">' . __( '...More' ) . '</a>';
+          $row['alert'] .= '<a href="#" class="more-tooltip" details="' . htmlspecialchars($details, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8') . '">' . __( '...More' ) . '</a>';
 
         } else {
           $row['alert'] = $details;
