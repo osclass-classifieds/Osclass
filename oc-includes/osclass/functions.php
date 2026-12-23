@@ -2327,6 +2327,11 @@ function osc_base64_to_image($data, $user_id = null) {
   $image_array_2 = explode(",", $image_array_1[1]);
   $data = base64_decode($image_array_2[1]);
 
+  // store only a real image
+  if($data === false || @getimagesizefromstring($data) === false) {
+    return false;
+  }
+
   $image_name = $user_id . '_' . osc_generate_rand_string(5) . '_' . date('Ymd') . '.png';
   $image_url = osc_content_url() . 'uploads/user-images/' . $image_name;
   $image_path = osc_content_path() . 'uploads/user-images/' . $image_name;
