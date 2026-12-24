@@ -113,8 +113,9 @@ if(!defined('OSC_DEBUG_LOG')) {
 }
 
 // Safe mode: no plugin, theme, translation, core update or SQL file can be added, updated or removed from the backoffice
+// A demo site (any DEMO constant in config.php) is in safe mode too
 if(!defined('OSC_SAFE_MODE')) {
-  define('OSC_SAFE_MODE', false);
+  define('OSC_SAFE_MODE', defined('DEMO') || (defined('DEMO_PLUGINS') && DEMO_PLUGINS === true) || (defined('DEMO_THEMES') && DEMO_THEMES === true));
 }
 
 if(!defined('OSC_MEMORY_LIMIT')) {

@@ -2136,12 +2136,22 @@ function osc_is_moderator() {
 
 
 /**
- * Safe mode (OSC_SAFE_MODE in config.php): files of the site cannot be changed from the backoffice
+ * Demo site (any DEMO constant in config.php)
+ *
+ * @return boolean
+ */
+function osc_is_demo_site() {
+  return defined('DEMO') || (defined('DEMO_PLUGINS') && DEMO_PLUGINS === true) || (defined('DEMO_THEMES') && DEMO_THEMES === true);
+}
+
+
+/**
+ * Safe mode (OSC_SAFE_MODE in config.php): files of the site cannot be changed from the backoffice. Always on at a demo site
  *
  * @return boolean
  */
 function osc_is_safe_mode() {
-  return defined('OSC_SAFE_MODE') && OSC_SAFE_MODE;
+  return (defined('OSC_SAFE_MODE') && OSC_SAFE_MODE) || osc_is_demo_site();
 }
 
 
@@ -2149,6 +2159,10 @@ function osc_is_safe_mode() {
  * @return string
  */
 function osc_safe_mode_message() {
+  if(osc_is_demo_site()) {
+    return _m('This action cannot be done because it is a demo site');
+  }
+
   return __('Safe mode is on, so nothing was changed. Plugins, themes, translations and Osclass cannot be uploaded, updated or deleted from the backoffice, and SQL files cannot be imported. To allow it, set OSC_SAFE_MODE to false in config.php.');
 }
 

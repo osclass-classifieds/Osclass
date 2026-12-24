@@ -168,7 +168,7 @@ function osc_admin_widget_title_controls($id) {
       <div class="row-wrapper">
         <?php if(osc_is_safe_mode()) { ?>
           <div class="flashmessage flashmessage-info">
-            <p class="info"><strong><?php _e('Safe mode is on.'); ?></strong> <?php _e('Files of your site are locked: plugins, themes, translations and Osclass cannot be uploaded, updated or deleted from the backoffice, SQL files cannot be imported and automatic updates are off. To install or update something, upload it over FTP, or set OSC_SAFE_MODE to false in config.php while you do it.'); ?></p>
+            <p class="info"><strong><?php _e('Safe mode is on.'); ?></strong> <?php echo (osc_is_demo_site() ? __('This is a demo site, so its files are locked: plugins, themes, translations and Osclass cannot be uploaded, updated or deleted from the backoffice, SQL files cannot be imported and automatic updates are off.') : __('Files of your site are locked: plugins, themes, translations and Osclass cannot be uploaded, updated or deleted from the backoffice, SQL files cannot be imported and automatic updates are off. To install or update something, upload it over FTP, or set OSC_SAFE_MODE to false in config.php while you do it.')); ?></p>
           </div>
         <?php } ?>
 
