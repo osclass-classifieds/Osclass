@@ -597,6 +597,25 @@ function osc_request_from_own_site($typed = false) {
 
 
 /**
+ * As osc_request_from_own_site(), but a page on another subdomain does not count: the backoffice has one address, with or without www.
+ *
+ * @return bool|null
+ * @since 8.4.1
+ */
+function osc_request_from_own_host() {
+  $own = osc_request_from_own_site();
+
+  if($own !== true || (isset($_SERVER['HTTP_SEC_FETCH_SITE']) && strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) === 'same-origin')) {
+    return $own;
+  }
+
+  $host = preg_replace('/^www\./', '', strtolower((string)parse_url((isset($_SERVER['HTTP_REFERER']) ? (string)$_SERVER['HTTP_REFERER'] : ''), PHP_URL_HOST)));
+
+  return ($host !== '' && $host === preg_replace('/^www\./', '', strtolower((string)parse_url(osc_admin_base_url(), PHP_URL_HOST))));
+}
+
+
+/**
  * Settings pages of plugins and themes: a change sent from another site needs a valid token, whatever the page checks itself.
  * Call it when all parameters are known (also those hidden in the file parameter).
  *
@@ -605,7 +624,7 @@ function osc_request_from_own_site($typed = false) {
 function osc_csrf_check_foreign_change() {
   Params::cleanForeignQuery();
 
-  if(osc_request_from_own_site() !== false) {
+  if(osc_request_from_own_host() !== false) {
     return;
   }
 
