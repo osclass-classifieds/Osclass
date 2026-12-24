@@ -54,6 +54,7 @@ define('WEB_PATH', 'http://localhost');
 // and SQL files cannot be imported, not even by an administrator. Automatic updates are off too.
 // Keeps files of your site untouched even if someone gets into the backoffice.
 // Upload new versions over FTP, or set it to false while you update.
+// A demo site (DEMO constants above) is always in safe mode.
 // define('OSC_SAFE_MODE', true);
 
 

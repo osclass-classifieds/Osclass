@@ -174,7 +174,7 @@ if(Params::getParam('details') == 1) {
         <p><strong><?php _e('Web URL'); ?>:</strong> <span><?php echo osc_base_url(); ?></span></p>
         <p><strong><?php _e('Web path'); ?>:</strong> <span><?php echo osc_base_path(); ?></span></p>
         <p><strong><?php _e('Oc-admin URL'); ?>:</strong> <span><?php echo osc_admin_base_url(); ?></span></p>
-        <p><strong><?php _e('Last update check'); ?>:</strong> <span><?php echo date('Y-m-d H:i:s', osc_get_preference('last_version_check', 'osclass')); ?></span></p>
+        <p><strong><?php _e('Last update check'); ?>:</strong> <span><?php echo ((int)osc_get_preference('last_version_check', 'osclass') > 0 ? date('Y-m-d H:i:s', (int)osc_get_preference('last_version_check', 'osclass')) : '-'); ?></span></p>
         <p><strong><?php _e('Using dev cron'); ?>:</strong> <span><?php echo osc_get_preference('auto_cron', 'osclass') == 1 ? __('Yes') : __('No'); ?></span></p>
         <p><strong><?php _e('Current front theme'); ?>:</strong> <span><?php echo $theme_front; ?></span></p>
         <p><strong><?php _e('Current oc-admin theme'); ?>:</strong> <span><?php echo $theme_back; ?></span></p>
