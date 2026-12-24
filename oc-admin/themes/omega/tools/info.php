@@ -178,6 +178,7 @@ if(Params::getParam('details') == 1) {
         <p><strong><?php _e('Using dev cron'); ?>:</strong> <span><?php echo osc_get_preference('auto_cron', 'osclass') == 1 ? __('Yes') : __('No'); ?></span></p>
         <p><strong><?php _e('Current front theme'); ?>:</strong> <span><?php echo $theme_front; ?></span></p>
         <p><strong><?php _e('Current oc-admin theme'); ?>:</strong> <span><?php echo $theme_back; ?></span></p>
+        <p><strong><?php _e('Safe mode'); ?>:</strong> <span><?php if(osc_is_safe_mode()) { _e('Enabled'); } else { _e('Disabled'); } ?></span></p>
         <p><strong><?php _e('PHP error log'); ?>:</strong> <span><?php if(defined('OSC_DEBUG') && OSC_DEBUG) { _e('Enabled'); } else { _e('Disabled'); } ?></span></p>
         <p><strong><?php _e('PHP errors output to file'); ?>:</strong> <span><?php if(defined('OSC_DEBUG_LOG') && OSC_DEBUG_LOG) { _e('Enabled'); } else { _e('Disabled'); } ?></span></p>
         <p><strong><?php _e('Database debug mode'); ?>:</strong> <span><?php if(defined('OSC_DEBUG_DB') && OSC_DEBUG_DB) { _e('Enabled'); } else { _e('Disabled'); } ?></span></p>

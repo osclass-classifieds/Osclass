@@ -50,6 +50,13 @@ define('WEB_PATH', 'http://localhost');
 //define('DEMO_PLUGINS', true);
 
 
+// Safe mode: plugins, themes, translations and Osclass itself cannot be uploaded, updated or deleted from the backoffice
+// and SQL files cannot be imported, not even by an administrator. Automatic updates are off too.
+// Keeps files of your site untouched even if someone gets into the backoffice.
+// Upload new versions over FTP, or set it to false while you update.
+// define('OSC_SAFE_MODE', true);
+
+
 // PHP memory limit (ideally should be more than 128MB)
 // define('OSC_MEMORY_LIMIT', '256M');
 

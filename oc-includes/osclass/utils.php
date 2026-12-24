@@ -2883,6 +2883,10 @@ function osc_prune_array(&$input) {
 // UPGRADE FUNCTION
 // Download ZIP from osclass and perform upgrade of system
 function osc_do_upgrade() {
+  if(osc_is_safe_mode()) {
+    return array('error' => 6, 'message' => osc_safe_mode_message(), 'version' => '');
+  }
+
   $message = '';
   $error = 0;
   $sql_error_msg = '';
@@ -3074,6 +3078,10 @@ function osc_do_upgrade() {
 // AUTO-UPGRADE PROCESS
 // Usually executed via cron, covers core, themes, plugins, languages
 function osc_do_auto_upgrade() {
+  if(osc_is_safe_mode()) {
+    return;
+  }
+
   $data = osc_file_get_contents(osc_osclass_url());
   //$data = preg_replace('|^\?\((.*?)\);$|', '$01', $data);
   $json = json_decode($data, true);
@@ -3310,6 +3318,10 @@ function osc_is_update_compatible($section, $product_key, $osclass_version = OSC
  */
 
 function osc_market($type, $product_key, $install = 0) {
+  if(osc_is_safe_mode()) {
+    return array('error' => 6, 'message' => osc_safe_mode_message(), 'data' => array());
+  }
+
   $plugin = false;
   $re_enable = false;
   $message = "";

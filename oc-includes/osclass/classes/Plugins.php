@@ -395,7 +395,8 @@ class Plugins {
       return array ('error_code' => 'error_installed');
     }
 
-    if(!file_exists(osc_plugins_path() . $path)) {
+    // only <folder>/index.php of a plugin, never another file of the site
+    if(!is_string($path) || !preg_match('#^[a-zA-Z0-9_\-]+/index\.php$#D', $path) || !file_exists(osc_plugins_path() . $path)) {
       return array('error_code' => 'error_file');
     }
 
@@ -440,7 +441,7 @@ class Plugins {
 
     $path = str_replace(osc_plugins_path(), '', $path);
 
-    if(!is_array($plugins_list)) {
+    if(!is_array($plugins_list) || !preg_match('#^[a-zA-Z0-9_\-]+/index\.php$#D', $path)) {
       return false;
     }
 
@@ -475,6 +476,10 @@ class Plugins {
    * @return bool
    */
   public static function activate($path) {
+    if(!is_string($path) || !preg_match('#^[a-zA-Z0-9_\-]+/index\.php$#D', $path)) {
+      return false;
+    }
+
     osc_run_hook('before_plugin_activate');
 
     // get list of active plugins
