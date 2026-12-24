@@ -97,7 +97,7 @@ if(is_array($aThemesToUpdate) && count($aThemesToUpdate) > 0) {
   }
 }
 
-$aThemesToUpdate = array_values(array_filter($aThemesToUpdate));
+$aThemesToUpdate = array_values(array_filter((array)$aThemesToUpdate));
 
 
 // maybe here, we should update back 'plugins_to_update' preference
