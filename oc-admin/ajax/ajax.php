@@ -74,6 +74,11 @@ class CAdminAjax extends AdminSecBaseModel {
           break;
         }
 
+        // Hooks of the backoffice are called by its own pages, a request from elsewhere needs a token
+        if(osc_request_from_own_host() === false) {
+          osc_csrf_check();
+        }
+
         switch($hook) {
           case 'item_form':
             osc_run_hook('item_form', Params::getParam('catId'));

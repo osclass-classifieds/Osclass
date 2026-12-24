@@ -427,6 +427,11 @@ class CWebAjax extends BaseModel {
           break;
         }
 
+        // Hooks of the backoffice are called by its own pages, a request from elsewhere needs a token
+        if(is_string($hook) && substr($hook, 0, 6) == 'admin_' && osc_request_from_own_host() === false) {
+          osc_csrf_check();
+        }
+
         // Saved values of a listing are only for its owner, an admin or who opened its edit page, others get the empty form
         if(is_string($hook) && ($hook == 'item_edit' || substr($hook, 0, 10) == 'item_edit_') && !osc_is_admin_user_logged_in()) {
           $itemId = (int)Params::getParam('itemId');
