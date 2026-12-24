@@ -1843,7 +1843,7 @@ class ItemForm extends Form {
               $img = $_r['pk_i_id'].'.'.$_r['s_extension']; ?>
               <li class="qq-upload-success qq-img-stored" id="res-<?php echo $_r['pk_i_id']; ?>">
                 <span class="qq-upload-file"><?php echo $img; ?></span>
-                <a class="qq-upload-delete" href="#" photoid="<?php echo $_r['pk_i_id']; ?>" itemid="<?php echo $_r['fk_i_item_id']; ?>" photoname="<?php echo $_r['s_name']; ?>" photosecret="<?php echo Params::getParam('secret'); ?>" style="display: inline; cursor:pointer;"><?php _e('Delete'); ?></a>
+                <a class="qq-upload-delete" href="#" photoid="<?php echo $_r['pk_i_id']; ?>" itemid="<?php echo $_r['fk_i_item_id']; ?>" photoname="<?php echo $_r['s_name']; ?>" photosecret="<?php echo osc_esc_html(Params::getParam('secret')); ?>" style="display: inline; cursor:pointer;"><?php _e('Delete'); ?></a>
                 <div class="ajax_preview_img">
                   <?php if(osc_image_upload_reorder()) { ?>
                     <span class="qq-upload-move" title="<?php echo osc_esc_html(__('Reorder')); ?>"><i class="fa fa-arrows-alt"></i></span>
@@ -2188,7 +2188,7 @@ class ItemForm extends Form {
             $img = $_r['pk_i_id'].'.'.$_r['s_extension']; ?>
             <li class=" qq-upload-success">
               <span class="qq-upload-file"><?php echo $img; ?></span>
-              <a class="qq-upload-delete" href="#" photoid="<?php echo $_r['pk_i_id']; ?>" itemid="<?php echo $_r['fk_i_item_id']; ?>" photoname="<?php echo $_r['s_name']; ?>" photosecret="<?php echo Params::getParam('secret'); ?>" style="display: inline; cursor:pointer;"><?php _e('Delete'); ?></a>
+              <a class="qq-upload-delete" href="#" photoid="<?php echo $_r['pk_i_id']; ?>" itemid="<?php echo $_r['fk_i_item_id']; ?>" photoname="<?php echo $_r['s_name']; ?>" photosecret="<?php echo osc_esc_html(Params::getParam('secret')); ?>" style="display: inline; cursor:pointer;"><?php _e('Delete'); ?></a>
               <div class="ajax_preview_img"><img src="<?php echo osc_apply_filter('resource_thumbnail_url', osc_apply_filter('resource_path', osc_base_url().$_r['s_path']).$_r['pk_i_id'].'_thumbnail.'.$_r['s_extension']); ?>" alt="<?php echo osc_esc_html($img); ?>"></div>
             </li>
           <?php } ?>
