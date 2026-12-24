@@ -7,6 +7,7 @@ Osclass 8.4.1
 - Visitors cannot open pages of disabled plugins, and plugin settings can only be changed from the site itself.
 - Uploaded files, administrator actions and moderator rights are checked more strictly.
 - If email validation is turned off, guest listings are no longer added to a new account with the same email address.
+- New optional safe mode: with define('OSC_SAFE_MODE', true); in config.php nobody can upload, update or delete plugins, themes, translations and Osclass files or import SQL files from the backoffice, not even an administrator. It is off by default, and the dashboard shows whether it is on.
 - After updating, check your administrator accounts, plugins and themes and remove anything you do not recognize.
 
 

@@ -2136,6 +2136,24 @@ function osc_is_moderator() {
 
 
 /**
+ * Safe mode (OSC_SAFE_MODE in config.php): files of the site cannot be changed from the backoffice
+ *
+ * @return boolean
+ */
+function osc_is_safe_mode() {
+  return defined('OSC_SAFE_MODE') && OSC_SAFE_MODE;
+}
+
+
+/**
+ * @return string
+ */
+function osc_safe_mode_message() {
+  return __('Safe mode is on, so nothing was changed. Plugins, themes, translations and Osclass cannot be uploaded, updated or deleted from the backoffice, and SQL files cannot be imported. To allow it, set OSC_SAFE_MODE to false in config.php.');
+}
+
+
+/**
  * @return mixed
  */
 function osc_get_domain() {

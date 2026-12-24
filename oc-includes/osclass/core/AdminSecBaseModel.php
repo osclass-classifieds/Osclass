@@ -52,6 +52,31 @@ class AdminSecBaseModel extends SecBaseModel
       $this->redirectTo($url);
     }
 
+    // safe mode: nobody can add, update or remove files of the site or run SQL files, not even an administrator
+    if(osc_is_safe_mode()) {
+      $blocked = array(
+        'plugins' => array('add', 'add_post', 'uninstall', 'uninstall_all', 'delete', 'delete_all', 'error_plugin'),
+        'appearance' => array('add', 'add_post', 'delete'),
+        'languages' => array('add', 'add_post', 'delete'),
+        'translations' => array('edit_post', 'update_from_source', 'remove', 'copy'),
+        'tools' => array('import', 'import_post'),
+        'locations' => array('locations_import'),
+        'ajax' => array('upgrade', 'market', 'languages-plugins', 'languages-themes', 'locations_import')
+      );
+
+      $action = ($this->page == 'plugins' && $this->action == 'bulk_actions' ? Params::getParam('bulk_actions') : $this->action);
+
+      if(is_string($this->page) && isset($blocked[$this->page]) && in_array($action, $blocked[$this->page], true)) {
+        if($this->page == 'ajax') {
+          echo json_encode(array('error' => 6, 'message' => osc_safe_mode_message()));
+          exit;
+        }
+
+        osc_add_flash_warning_message(osc_safe_mode_message(), 'admin');
+        $this->redirectTo(osc_admin_base_url(true) . '?page=' . $this->page);
+      }
+    }
+
     osc_csrf_check_foreign_change();
     osc_run_hook( 'init_admin' );
 

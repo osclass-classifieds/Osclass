@@ -112,6 +112,11 @@ if(!defined('OSC_DEBUG_LOG')) {
   define('OSC_DEBUG_LOG', false);
 }
 
+// Safe mode: no plugin, theme, translation, core update or SQL file can be added, updated or removed from the backoffice
+if(!defined('OSC_SAFE_MODE')) {
+  define('OSC_SAFE_MODE', false);
+}
+
 if(!defined('OSC_MEMORY_LIMIT')) {
   define('OSC_MEMORY_LIMIT', '64M');
 }

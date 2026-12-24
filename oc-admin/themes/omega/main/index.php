@@ -165,7 +165,15 @@ function osc_admin_widget_title_controls($id) {
   <div class="widget-maximized-cover"></div>
   <div class="grid-system">
     <div class="grid-row grid-100">
-      <div class="row-wrapper"><?php osc_run_hook('admin_dashboard_top'); ?></div>
+      <div class="row-wrapper">
+        <?php if(osc_is_safe_mode()) { ?>
+          <div class="flashmessage flashmessage-info">
+            <p class="info"><strong><?php _e('Safe mode is on.'); ?></strong> <?php _e('Files of your site are locked: plugins, themes, translations and Osclass cannot be uploaded, updated or deleted from the backoffice, SQL files cannot be imported and automatic updates are off. To install or update something, upload it over FTP, or set OSC_SAFE_MODE to false in config.php while you do it.'); ?></p>
+          </div>
+        <?php } ?>
+
+        <?php osc_run_hook('admin_dashboard_top'); ?>
+      </div>
     </div>
 
     <?php if(count($cols_hidden) == 3) { ?>
@@ -215,6 +223,7 @@ function osc_admin_widget_title_controls($id) {
 
                 <div class="row"><?php echo sprintf(__('Running on osclass v%s, using %s for front office and %s for backoffice.'), OSCLASS_VERSION, $front_name, $back_name); ?></div>
                 <div class="row"><?php echo sprintf(__('This website is using %s plugins, %s are active, %s are disabled and %s are not installed.'), $plugins_all, $plugins_active, $plugins_disabled, $plugins_notinstalled); ?></div>
+                <div class="row"><strong><?php echo (osc_is_safe_mode() ? __('Safe mode is on.') : __('Safe mode is off.')); ?></strong> <?php echo (osc_is_safe_mode() ? __('Administrators cannot upload, update or delete plugins, themes and other site files.') : __('Administrators can upload, update and delete plugins, themes and other site files. To lock them, set OSC_SAFE_MODE to true in config.php.')); ?></div>
               </div>
             </div>
           <?php } ?>
