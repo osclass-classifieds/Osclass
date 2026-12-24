@@ -143,23 +143,46 @@ class Params
   {
     $dest = (isset($_SERVER['HTTP_SEC_FETCH_DEST']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_DEST']) : '');
     $ref = (isset($_SERVER['HTTP_REFERER']) ? (string)parse_url((string)$_SERVER['HTTP_REFERER'], PHP_URL_PATH) : '');
-    $site = (isset($_SERVER['HTTP_SEC_FETCH_SITE']) ? strtolower((string)$_SERVER['HTTP_SEC_FETCH_SITE']) : '');
-    $own = (osc_request_from_own_site() === true && $site !== 'same-site');
+    $base = (string)parse_url(osc_admin_base_url(), PHP_URL_PATH);
 
-    if($own && ($dest === 'empty' || strpos($ref, (string)parse_url(osc_admin_base_url(), PHP_URL_PATH)) === 0)) {
+    if(osc_request_from_own_host() === true && ($dest === 'empty' || preg_match('#^' . preg_quote($base, '#') . '(index\.php)?$#D', $ref))) {
       return;
     }
 
-    foreach(array_diff_key(self::$_request, $_POST) as $k => $v) {
-      $clean = self::_removeMarkup(array($k => $v), true);
-      unset(self::$_request[$k]);
-      self::$_request += $clean;
+    $changed = false;
+    foreach(array(array_diff_key(self::$_request, $_POST), $_GET) as $is_get => $values) {
+      foreach($values as $k => $v) {
+        // the file parameter can hold more parameters, they are decoded later
+        while($k === 'file' && is_string($v) && urldecode($v) !== $v) {
+          $v = urldecode($v);
+        }
 
-      if(isset($_GET[$k])) {
-        unset($_GET[$k], $_REQUEST[$k]);
+        $clean = self::_removeMarkup(array($k => $v), true);
+        if($clean === array($k => $v)) {
+          continue;
+        }
+
+        if(!$is_get) {
+          unset(self::$_request[$k]);
+          self::$_request += $clean;
+          continue;
+        }
+
+        unset($_GET[$k]);
         $_GET += $clean;
-        $_REQUEST += $clean;
+        $changed = true;
+
+        if(!isset($_POST[$k])) {
+          unset($_REQUEST[$k]);
+          $_REQUEST += $clean;
+        }
       }
+    }
+
+    // the address still has the original values: reload, Back or a form without action would send them again, then from the backoffice itself
+    $uri = explode('?', (isset($_SERVER['REQUEST_URI']) ? (string)$_SERVER['REQUEST_URI'] : ''), 2);
+    if($_SERVER['REQUEST_METHOD'] === 'GET' && ($changed || preg_match('/["\'<>`\\\\]/', str_replace($base, '', urldecode($uri[0]))))) {
+      osc_redirect_to(osc_admin_base_url(true) . (empty($_GET) ? '' : '?' . http_build_query($_GET, '', '&')));
     }
   }
 
