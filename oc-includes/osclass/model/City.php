@@ -72,11 +72,17 @@ class City extends DAO
    * @return array If there's an error or 0 results, it returns an empty array
    */
   public function ajax($query, $regionId = null) {
+    // an empty term without a region would return every city
+    if(trim((string)$query) == '' && trim((string)$regionId) == '') {
+      return array();
+    }
+
     $this->dao->select('a.pk_i_id as id, a.s_name as label, a.s_name_native as label_native, a.s_name as value, aux.s_name as region, aux.s_name_native as region_native');
     $this->dao->from($this->getTableName().' as a');
     $this->dao->join(Region::newInstance()->getTableName().' as aux', 'aux.pk_i_id = a.fk_i_region_id', 'LEFT');
-    $this->dao->like('a.s_name', $query, 'after');
-    $this->dao->orLike('a.s_name_native', $query, 'after');
+    // grouped, so the region filter applies to both names
+    $term = $this->dao->escapeStr((string)$query, true);
+    $this->dao->where("(a.s_name LIKE '" . $term . "%' OR a.s_name_native LIKE '" . $term . "%')");
     if($regionId != null ) {
       if(is_numeric($regionId)) {
         $this->dao->where('a.fk_i_region_id', $regionId);

@@ -470,7 +470,7 @@ function osc_search_url($params = null, $lang_code = '') {
     $params['page'] = 'search';
   }
 
-  if(isset($params['iPage']) && $params['iPage'] <= 1) {
+  if(isset($params['iPage']) && is_numeric($params['iPage']) && $params['iPage'] <= 1) {
     unset($params['iPage']);
   }
 
@@ -686,7 +686,7 @@ function osc_search_url($params = null, $lang_code = '') {
           $url .= '/' . osc_get_preference('rewrite_search_show_as') . ',' . $params['sShowAs'];
         }
 
-        if(isset($params['iPage']) && $params['iPage'] > 1) {
+        if(isset($params['iPage']) && ($params['iPage'] > 1 || !is_numeric($params['iPage']))) {
           $url .= '/' . $params['iPage'];
         }
 

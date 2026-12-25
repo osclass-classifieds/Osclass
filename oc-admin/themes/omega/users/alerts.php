@@ -57,7 +57,7 @@ function customHead() {
       e.preventDefault();
       var btn = $(this);
 
-      $("#alert_id").text(btn.attr('data-id'));
+      $("#alert_detail_id").text(btn.attr('data-id'));
       $("#alert_secret").text(btn.attr('data-secret'));
       $("#alert_conditions").text(btn.attr('data-conditions'));
       $("#alert_params").text(btn.attr('data-params'));
@@ -343,7 +343,7 @@ osc_current_admin_theme_path( 'parts/header.php' );
 
         <tr class="table-first-row">
           <td><strong><?php _e('ID'); ?></strong></td>
-          <td><span id="alert_id" class="alert-modal-id"></span></td>
+          <td><span id="alert_detail_id" class="alert-modal-id"></span></td>
         </tr>
 
         <tr class="even">

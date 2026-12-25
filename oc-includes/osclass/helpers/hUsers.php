@@ -490,6 +490,11 @@ function osc_user_is_online($user_id = '') {
     }
   }
 
+  // never signed in
+  if(empty($date)) {
+    return false;
+  }
+
   $limit_seconds = 300; // 5 minutes
   $last_access_date = date('Y-m-d H:i:s', strtotime($date));
   $threshold = date('Y-m-d H:i:s', strtotime(' -' . $limit_seconds . ' seconds', time()));

@@ -119,7 +119,7 @@ class FieldsDataTable extends DataTable {
     }
 
     $this->iPage = (int)$params['iPage'];
-    $this->limit = (int)$params['iDisplayLength'];
+    $this->limit = ((int)$params['iDisplayLength'] > 0 ? (int)$params['iDisplayLength'] : 25);
     $this->start = (int)(($this->iPage - 1) * $this->limit);
 
     $this->search = (isset($params['sSearch']) ? trim((string)$params['sSearch']) : '');

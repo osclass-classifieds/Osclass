@@ -177,7 +177,7 @@ class Plugins {
 
   // Load active plugins by including their folder to script
   public static function loadActive() {
-    $plugins_list = unserialize(osc_active_plugins());
+    $plugins_list = unserialize(osc_active_plugins() ?: 'a:0:{}');
 
     if(is_array($plugins_list)) {
       foreach($plugins_list as $plugin_name) {
@@ -194,7 +194,7 @@ class Plugins {
   // List all plugins those are installed
   public static function listInstalled() {
     $p_array = array();
-    $plugins_list = unserialize(osc_installed_plugins());
+    $plugins_list = unserialize(osc_installed_plugins() ?: 'a:0:{}');
 
     if(is_array($plugins_list)) {
       foreach($plugins_list as $plugin_name) {
@@ -209,7 +209,7 @@ class Plugins {
   // List all plugins those are enabled - activated
   public static function listEnabled() {
     $p_array = array();
-    $plugins_list = unserialize(osc_active_plugins());
+    $plugins_list = unserialize(osc_active_plugins() ?: 'a:0:{}');
 
     if(is_array($plugins_list)) {
       foreach($plugins_list as $plugin_name) {
@@ -389,7 +389,7 @@ class Plugins {
   public static function install($path) {
     osc_run_hook('before_plugin_install');
 
-    $plugins_list = unserialize(osc_installed_plugins());
+    $plugins_list = unserialize(osc_installed_plugins() ?: 'a:0:{}');
 
     if(is_array($plugins_list) && in_array($path, $plugins_list)) {
       return array ('error_code' => 'error_installed');
@@ -437,7 +437,7 @@ class Plugins {
   public static function uninstall($path) {
     osc_run_hook('before_plugin_uninstall');
 
-    $plugins_list = unserialize(osc_installed_plugins());
+    $plugins_list = unserialize(osc_installed_plugins() ?: 'a:0:{}');
 
     $path = str_replace(osc_plugins_path(), '', $path);
 
@@ -483,7 +483,7 @@ class Plugins {
     osc_run_hook('before_plugin_activate');
 
     // get list of active plugins
-    $plugins_list = unserialize(osc_active_plugins());
+    $plugins_list = unserialize(osc_active_plugins() ?: 'a:0:{}');
 
     if(is_array($plugins_list) && in_array($path, $plugins_list)) {
       return false;
@@ -511,7 +511,7 @@ class Plugins {
   public static function deactivate($path) {
     osc_run_hook('before_plugin_deactivate');
 
-    $plugins_list = unserialize(osc_active_plugins());
+    $plugins_list = unserialize(osc_active_plugins() ?: 'a:0:{}');
 
     // check if there is some plugin enabled
     if(!is_array($plugins_list)) {
@@ -657,7 +657,7 @@ class Plugins {
     $plugin = str_replace(osc_plugins_path(), '', $path);
 
     if(stripos($plugin, '.php') === FALSE) {
-      $plugins_list = unserialize(osc_active_plugins());
+      $plugins_list = unserialize(osc_active_plugins() ?: 'a:0:{}');
 
       if(is_array($plugins_list)) {
         foreach($plugins_list as $p){

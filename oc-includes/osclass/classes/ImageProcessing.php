@@ -140,8 +140,6 @@ class ImageProcessing {
 
         break;
     }
-
-    return $this;
   }
 
   /**

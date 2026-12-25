@@ -83,6 +83,11 @@ class CAdminUsers extends AdminSecBaseModel {
 
       case('edit'):       // calling the edit view
         $aUser = $this->userManager->findByPrimaryKey(Params::getParam("id"));
+        if(!is_array($aUser) || empty($aUser['pk_i_id'])) {
+          osc_add_flash_error_message(_m('The user doesn\'t exist'), 'admin');
+          $this->redirectTo(osc_admin_base_url(true) . '?page=users');
+        }
+
         $aCountries = Country::newInstance()->listAll();
         $aRegions = array();
 
@@ -222,7 +227,7 @@ class CAdminUsers extends AdminSecBaseModel {
           if(function_exists('finfo_open')) {
             $finfo = finfo_open(FILEINFO_MIME);
             $output = finfo_file($finfo, $tmpName);
-            finfo_close($finfo);
+            if(PHP_VERSION_ID < 80100) { finfo_close($finfo); }
             $output = explode('; ', $output);
 
             if(is_array($output)) {

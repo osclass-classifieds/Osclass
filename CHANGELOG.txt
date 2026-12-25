@@ -9,6 +9,13 @@ Osclass 8.4.1
 - If email validation is turned off, guest listings are no longer added to a new account with the same email address.
 - New optional safe mode: with define('OSC_SAFE_MODE', true); in config.php nobody can upload, update or delete plugins, themes, translations and Osclass files or import SQL files from the backoffice, not even an administrator. It is off by default, always on at demo sites, and the dashboard shows whether it is on.
 - The Appearance and Tools pages open again on new installations with PHP 8.
+- Search results: on PHP 7.4 every page number led back to the first page. The links work again.
+- Publishing: photos stay on the listing when the form comes back with an error, and 0 as the number of photos means no limit again.
+- City and region suggestions stay within the chosen region or country, also for native names.
+- An invalid email address no longer stops the page when an email is sent.
+- Backoffice: lists open again after a wrong page size, several alerts can be deleted one after another, and the cron warning shows only when the hourly cron really stopped.
+- Installer: "Create DB" no longer ends with an error.
+- Fewer warnings in the log on PHP 8.5 and 8.6.
 - After updating, check your administrator accounts, plugins and themes and remove anything you do not recognize.
 
 

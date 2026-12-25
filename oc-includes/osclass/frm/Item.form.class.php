@@ -1818,7 +1818,7 @@ class ItemForm extends Form {
 
       $allowed_extensions = implode(',', $aExt);
       $images_size_limit = (int)(osc_max_size_kb() * 1024);
-      $images_limit = (int)osc_max_images_per_item();
+      $images_limit = (osc_max_images_per_item() > 0 ? (int)osc_max_images_per_item() : 9999);    // 0 = no limit
 
       $note_extensions = '.' . implode(', .', explode(',', osc_allowed_extension()));
       $note_message = sprintf(__('Allowed image extensions: %s. Max. image size: %skb. Limit: %s image(s).'), $note_extensions, osc_max_size_kb(), osc_max_images_per_item());
@@ -1868,7 +1868,7 @@ class ItemForm extends Form {
 
                     <img src="<?php echo osc_base_url() . OC_CONTENT_FOLDER; ?>/uploads/temp/<?php echo $img; ?>" alt="<?php echo $img; ?>">
                   </div>
-                  <input type="hidden" name="ajax_photos[]" value="new-<?php echo $img; ?>">
+                  <input type="hidden" name="ajax_photos[]" value="<?php echo $img; ?>">
                 </li>
               <?php } ?>
             <?php } ?>

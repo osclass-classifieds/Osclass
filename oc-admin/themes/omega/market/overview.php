@@ -131,11 +131,11 @@
     <?php if($api_valid) { ?>}
       <?php if($p['b_purchased'] <> 1 && $p['i_price'] > 0) { ?>
         <div class="line purch">
-          <a href="<?php echo $p['s_purchase_url']; ?>" target="_blank" class="btn btn-submit purchase"><?php echo ($p['type'] == 'theme' ? __('Purchase theme') : __('Purchase plugin')); ?></a>
+          <a href="<?php echo (isset($p['s_purchase_url']) ? $p['s_purchase_url'] : '#'); ?>" target="_blank" class="btn btn-submit purchase"><?php echo ($p['type'] == 'theme' ? __('Purchase theme') : __('Purchase plugin')); ?></a>
         </div>
       <?php } else { ?>
         <div class="line purch">
-          <a href="<?php echo $p['s_download_url']; ?>" target="_blank" class="btn btn-submit purchase"><?php echo ($p['type'] == 'theme' ? __('Download theme') : __('Download plugin')); ?></a>
+          <a href="<?php echo (isset($p['s_download_url']) ? $p['s_download_url'] : '#'); ?>" target="_blank" class="btn btn-submit purchase"><?php echo ($p['type'] == 'theme' ? __('Download theme') : __('Download plugin')); ?></a>
         </div>
       <?php } ?>
     <?php } ?>

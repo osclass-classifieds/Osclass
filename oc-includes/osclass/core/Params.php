@@ -32,6 +32,14 @@ class Params
   public static function init()
   {
     self::$_request = array_merge($_GET, $_POST);
+
+    // the address of a page is one word, a list (route[]=x) is dropped: used as a key it is a fatal error on PHP 8
+    foreach(array('page', 'route') as $key) {
+      if(isset(self::$_request[$key]) && !is_string(self::$_request[$key])) {
+        unset(self::$_request[$key]);
+      }
+    }
+
     self::$_server  = $_SERVER;
   }
 

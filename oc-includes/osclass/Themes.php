@@ -37,6 +37,7 @@ abstract class Themes
 
   protected $resolved;
   protected $unresolved;
+  protected $error;
 
   public function __construct()
   {

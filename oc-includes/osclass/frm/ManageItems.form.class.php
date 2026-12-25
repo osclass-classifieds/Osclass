@@ -62,7 +62,7 @@ class ManageItemsForm extends Form {
         }
       } else {
         $selected = ( ( isset($item[ 'fk_i_category_id' ]) && $item[ 'fk_i_category_id' ] == $c['pk_i_id']) || ( isset($catId) && $catId == $c['pk_i_id']) );
-        echo '<option value="' . $c['pk_i_id'] . '"' . ($selected ? 'selected="selected"' : '' ). '>' . $c['s_name'] . '</option>';
+        echo '<option value="' . $c['pk_i_id'] . '"' . ($selected ? ' selected="selected"' : ''). '>' . $c['s_name'] . '</option>';
         if(isset($c['categories']) && is_array($c['categories'])) {
           self::subcategory_select( $c[ 'categories' ] , $item , $default_item , 1 );
         }
@@ -93,7 +93,7 @@ class ManageItemsForm extends Form {
     foreach($categories as $c) {
       $selected = ( ( isset($item[ 'fk_i_category_id' ]) && $item[ 'fk_i_category_id' ] == $c['pk_i_id']) || ( isset($catId) && $catId == $c['pk_i_id']) );
 
-      echo '<option value="' . $c['pk_i_id'] . '"' . ($selected ? 'selected="selected'.$item[ 'fk_i_category_id' ] . '"' : '') . '>' . $deep_string . $c['s_name'] . '</option>';
+      echo '<option value="' . $c['pk_i_id'] . '"' . ($selected ? ' selected="selected"' : '') . '>' . $deep_string . $c['s_name'] . '</option>';
       if(isset($c['categories']) && is_array($c['categories'])) {
         self::subcategory_select( $c[ 'categories' ] , $item , $default_item , $deep );
       }

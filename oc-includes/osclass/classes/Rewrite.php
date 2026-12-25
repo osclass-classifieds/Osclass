@@ -242,14 +242,13 @@ class Rewrite {
           // Before Osclass 8.3.1, if there was query param at the end, it was assign to value of last matched route parameter
           // Workaround: end route url with slash /
           if(defined('ROUTE_CUSTOM_QUERY_PARAMS') && ROUTE_CUSTOM_QUERY_PARAMS === true) {
-            if(strpos($route_match_last, '?') !== false) {
-              $route_match_last_split = array_filter(explode('?', $route_match_last));
+            if(is_string($route_match_last) && strpos($route_match_last, '?') !== false) {
+              $route_match_last_split = explode('?', $route_match_last, 2);
 
               $route_match[count($route_match)-1] = $route_match_last_split[0];
-              $route_match_last_split_params = $route_match_last_split[1];
 
-              // Query tail: ?param1=xyz&param2=abc&...
-              $route_match_custom_params = explode('&', $route_match_last_split_params);
+              // Query tail: ?param1=xyz&param2=abc&... (empty tail = no params)
+              $route_match_custom_params = ($route_match_last_split[1] !== '' ? explode('&', $route_match_last_split[1]) : array());
             }
           }
 
