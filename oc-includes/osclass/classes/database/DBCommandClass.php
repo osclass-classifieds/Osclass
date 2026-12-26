@@ -1346,11 +1346,9 @@ class DBCommandClass
     }
 
     // "FROM" portion of the query
+    $this->aFrom = (array)$this->aFrom;
     if(count($this->aFrom) > 0) {
       $sql .= "\nFROM ";
-      if(!is_array($this->aFrom)) {
-        $this->a_from = array($this->aFrom);
-      }
       $sql .= '(' . implode(', ', $this->aFrom) . ')';
     }
 

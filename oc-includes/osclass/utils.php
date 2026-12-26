@@ -762,8 +762,13 @@ function osc_sendMail($params, $type = '') {
   $no_recipient = true;
   foreach($to as $to_email => $to_name) {
     if(trim((string)$to_email) <> '') {
-      $no_recipient = false;
-      $mail->addAddress($to_email, $to_name);
+      // an invalid address is skipped, it must not stop the page
+      try {
+        $mail->addAddress($to_email, (string)$to_name);
+        $no_recipient = false;
+      } catch(Exception $e) {
+        continue;
+      }
     }
   }
 
@@ -778,14 +783,22 @@ function osc_sendMail($params, $type = '') {
       $params['add_bcc'] = array($params['add_bcc']);
     }
 
-    foreach($params['add_bcc'] as $bcc) {
-      $mail->addBCC($bcc);
+    foreach((array)$params['add_bcc'] as $bcc) {
+      try {
+        $mail->addBCC($bcc);
+      } catch(Exception $e) {
+        continue;
+      }
     }
   }
 
   if(array_key_exists('reply_to', $params)) {
     if(trim((string)$params['reply_to']) != '') {
-      $mail->addReplyTo($params['reply_to']);
+      try {
+        $mail->addReplyTo($params['reply_to']);
+      } catch(Exception $e) {
+        // sent without a reply address
+      }
     }
   }
 

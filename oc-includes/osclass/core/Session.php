@@ -128,7 +128,9 @@ class Session {
   }
 
   public function session_destroy() {
-    session_destroy();
+    if(session_status() === PHP_SESSION_ACTIVE) {
+      session_destroy();
+    }
     $_SESSION = [];
 
     // Delete session cookie with name "oc_session"

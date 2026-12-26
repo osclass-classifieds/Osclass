@@ -201,7 +201,7 @@ osc_current_admin_theme_path( 'market/header.php' );
             <div class="actions">
               <?php if($api_valid) { ?>
                 <?php if($pstat != 'NOT' && $need_update && ($p['b_purchased'] == 1 || $p['i_price'] <= 0) && $compatible_from && $compatible_to && $pstat != 'ACTIVATED') { ?>
-                  <a class="mkt-update btn btn-gray is-update" href="<?php echo $p['s_download_url']; ?>" data-product-key="<?php echo osc_esc_html($p['s_product_key']); ?>"><i class="fa fa-refresh"></i> <?php _e('Update'); ?></a>
+                  <a class="mkt-update btn btn-gray is-update" href="<?php echo (isset($p['s_download_url']) ? $p['s_download_url'] : '#'); ?>" data-product-key="<?php echo osc_esc_html($p['s_product_key']); ?>"><i class="fa fa-refresh"></i> <?php _e('Update'); ?></a>
 
                 <?php } elseif($pstat != 'NOT' && $need_update && ($p['b_purchased'] == 1 || $p['i_price'] <= 0) && $compatible_from && $compatible_to && $pstat == 'ACTIVATED') { ?>
                   <a href="#" onclick="return false;" class="btn btn-gray" title="<?php echo osc_esc_html(__('Theme must be deactivated before update')); ?>"><i class="fa fa-exclamation-circle"></i> <?php _e('Cannot update'); ?></a>
@@ -210,7 +210,7 @@ osc_current_admin_theme_path( 'market/header.php' );
                   <a href="#" onclick="return false;" class="btn btn-gray" title="<?php echo osc_esc_html(__('Not compatible with your osclass version')); ?>"><i class="fa fa-exclamation-circle"></i> <?php _e('Cannot update'); ?></a>
 
                 <?php } else if(($p['b_purchased'] == 1 || $p['i_price'] <= 0) && $pstat == 'NOT') { ?>
-                  <a class="mkt-update btn btn-gray" href="<?php echo $p['s_download_url']; ?>" data-product-key="<?php echo osc_esc_html($p['s_product_key']); ?>"><i class="fa fa-download"></i> <?php _e('Download'); ?></a>
+                  <a class="mkt-update btn btn-gray" href="<?php echo (isset($p['s_download_url']) ? $p['s_download_url'] : '#'); ?>" data-product-key="<?php echo osc_esc_html($p['s_product_key']); ?>"><i class="fa fa-download"></i> <?php _e('Download'); ?></a>
 
                 <?php } else if(($p['b_purchased'] == 1 || $p['i_price'] <= 0) && $pstat == 'DOWNLOADED') { ?>
                   <a href="<?php echo osc_admin_base_url(true); ?>?page=appearance&action=activate&theme=<?php echo $info['int_name']; ?>&<?php echo osc_csrf_token_url(); ?>" class="btn btn-gray install"><i class="fa fa-play"></i> <?php _e('Activate'); ?></a>
@@ -234,7 +234,7 @@ osc_current_admin_theme_path( 'market/header.php' );
                   <?php } ?>
 
                 <?php } else { ?>
-                  <a href="<?php echo $p['s_purchase_url']; ?>" class="btn btn-gray" target="_blank">
+                  <a href="<?php echo (isset($p['s_purchase_url']) ? $p['s_purchase_url'] : '#'); ?>" class="btn btn-gray" target="_blank">
                     <i class="fa fa-external-link"></i>
                     <?php echo ($p['b_expired'] == 1 ? __('Extend support') : __('Purchase')); ?>
                   </a>
@@ -242,7 +242,7 @@ osc_current_admin_theme_path( 'market/header.php' );
                 <?php } ?>
               <?php } else { ?>
                 <?php if($p['i_price'] > 0) { ?>
-                  <a href="<?php echo $p['s_purchase_url']; ?>" class="btn btn-gray" target="_blank">
+                  <a href="<?php echo (isset($p['s_purchase_url']) ? $p['s_purchase_url'] : '#'); ?>" class="btn btn-gray" target="_blank">
                     <i class="fa fa-external-link"></i>
                     <?php echo ($p['b_expired'] == 1 ? __('Extend support') : __('Purchase')); ?>
                   </a>

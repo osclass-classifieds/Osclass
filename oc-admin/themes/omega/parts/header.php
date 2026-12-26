@@ -60,7 +60,7 @@
       $author = @$themeInfo['author'] <> '' ? @$themeInfo['author'] : @$themeInfo['author_name'];
     }
 
-    if(strtolower($author) == 'mb themes' || strtolower($author) == 'mb-themes' || strtolower($author) == 'mbthemes' || strtolower($author) == 'osclasspoint') {
+    if(in_array(strtolower((string)$author), array('mb themes', 'mb-themes', 'mbthemes', 'osclasspoint'))) {
       $author = 'osclasspoint';
     }
   } else {

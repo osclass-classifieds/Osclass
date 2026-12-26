@@ -157,8 +157,9 @@ class WebThemes extends Themes {
     $this->theme_path   = osc_lib_path() . 'osclass/gui/';
     $this->theme_url  = osc_base_url() . OC_INCLUDES_FOLDER . '/osclass/gui/';
 
+    // gui is a copy of Sigma, its functions are already loaded when Sigma is the active theme
     $functions_path = $this->getCurrentThemePath() . 'functions.php';
-    if(file_exists($functions_path)) {
+    if(file_exists($functions_path) && !defined('SIGMA_THEME_VERSION')) {
       require_once $functions_path;
     }
   }

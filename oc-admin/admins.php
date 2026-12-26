@@ -163,7 +163,7 @@ class CAdminAdmins extends AdminSecBaseModel {
           $adminEdit = $this->adminManager->findByPrimaryKey( Session::newInstance()->_get('adminId') );
         }
 
-        if(count($adminEdit) == 0 ) {
+        if(empty($adminEdit['pk_i_id'])) {
           osc_add_flash_error_message( _m('There is no admin with this id'), 'admin');
           $this->redirectTo(osc_admin_base_url(true) . '?page=admins');
         }

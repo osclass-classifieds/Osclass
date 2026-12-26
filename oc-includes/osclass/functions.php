@@ -60,9 +60,10 @@ osc_add_hook('admin_dashboard_col1_top', function() {
 
   // Check hourly cron
   $cron_hourly = Cron::newInstance()->getCronByType('HOURLY');
+  $cron_last = isset($cron_hourly['d_last_exec']) ? (string)$cron_hourly['d_last_exec'] : '';
 
-  if(!isset($cron_hourly['d_last_exec']) || $cron_hourly['d_last_exec'] == '' || $cron_hourly['d_last_exec'] < time() - (3 * 3600)) {
-    $warnings[] = sprintf(__('Your daily <b>cron is unstable</b>, last run happened more than 3 hours ago (%s) - it should run every hour!'), $cron_hourly['d_last_exec'] == '' ? __('has not run yet') : $cron_hourly['d_last_exec']);
+  if($cron_last == '' || strtotime($cron_last) < time() - (3 * 3600)) {
+    $warnings[] = sprintf(__('Your daily <b>cron is unstable</b>, last run happened more than 3 hours ago (%s) - it should run every hour!'), $cron_last == '' ? __('has not run yet') : $cron_last);
   }
 
   // Check if mail sever is configured

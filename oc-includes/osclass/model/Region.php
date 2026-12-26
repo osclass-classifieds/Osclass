@@ -138,10 +138,17 @@ class Region extends DAO
    */
   public function ajax($query, $country = null) {
     $country = trim((string)$country);
+
+    // an empty term without a country would return every region
+    if(trim((string)$query) == '' && $country == '') {
+      return array();
+    }
+
     $this->dao->select('a.pk_i_id as id, a.s_name as label,  a.s_name_native as label_native, a.s_name as value');
     $this->dao->from($this->getTableName() . ' as a');
-    $this->dao->like('a.s_name', $query, 'after');
-    $this->dao->orLike('a.s_name_native', $query, 'after');
+    // grouped, so the country filter applies to both names
+    $term = $this->dao->escapeStr((string)$query, true);
+    $this->dao->where("(a.s_name LIKE '" . $term . "%' OR a.s_name_native LIKE '" . $term . "%')");
     if($country != null ) {
       if(strlen($country)==2) {
         $this->dao->where('a.fk_c_country_code', strtolower($country));

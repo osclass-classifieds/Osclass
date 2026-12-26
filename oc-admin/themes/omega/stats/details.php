@@ -37,7 +37,8 @@ function render_offset() {
 }
 osc_add_filter('render-wrapper', 'render_offset');
 
-function addHelp() {
+// closure: this view is required inside a function, so $enabled is not global
+osc_add_hook('help_box', function() use($enabled) {
   echo '<p>' . __('Daily listing measures for the selected period. Cards at the top are period totals for the measures on the chart. Use the checkboxes to compare measures. Filters limit the chart to one category, listing or seller.') . '</p>';
   echo '<p>' . __('Drag across the chart to zoom. Right-click to reset. Charts redraw when the window is resized or zoomed.') . '</p>';
   echo '<ul>';
@@ -45,8 +46,7 @@ function addHelp() {
     echo '<li><strong>' . osc_esc_html($row['label']) . ':</strong> ' . osc_esc_html($row['help']) . '</li>';
   }
   echo '</ul>';
-}
-osc_add_hook('help_box', 'addHelp');
+});
 
 function customPageHeader() {
   echo '<h1>' . __('Statistics') . ' <a href="#" class="btn ico ico-32 ico-help float-right"></a></h1>';

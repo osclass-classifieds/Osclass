@@ -890,7 +890,7 @@ class Page extends DAO {
   public function isIndelible($id) {
     $page = $this->findByPrimaryKey($id);
 
-    return $page['b_indelible'] == 1;
+    return isset($page['b_indelible']) && $page['b_indelible'] == 1;
   }
 
   /**

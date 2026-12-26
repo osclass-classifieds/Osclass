@@ -166,7 +166,7 @@ function osc_show_pagination_admin( $aData )
   $pageActual = isset($aData['iPage'])?$aData['iPage']:Params::getParam('iPage');
   $urlActual  = osc_admin_base_url(true).'?'.Params::getServerParam('QUERY_STRING', false, false);
   $urlActual  = preg_replace('/&iPage=(\d+)?/', '', $urlActual);
-  $pageTotal  = ceil($aData['iTotalDisplayRecords']/$aData['iDisplayLength']);
+  $pageTotal  = ceil($aData['iTotalDisplayRecords']/max(1, (int)$aData['iDisplayLength']));
   $params   = array(
     'total'  => $pageTotal,
     'selected' => $pageActual - 1,

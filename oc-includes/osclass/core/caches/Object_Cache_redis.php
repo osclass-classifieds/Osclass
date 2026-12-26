@@ -284,7 +284,6 @@ class Object_Cache_redis implements iObject_Cache {
     if(defined('OSC_DEBUG_CACHE') && OSC_DEBUG_CACHE === true && osc_is_admin_user_logged_in()) {
       $this->stats();
     }
-    return true;
   }
 
   /**

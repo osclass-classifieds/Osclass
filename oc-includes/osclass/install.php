@@ -28,6 +28,7 @@ define('PHP_MAX', '');
 
 
 // Moved here to avoid issues with session_start() in Osclass 8.3
+require_once LIB_PATH . 'osclass/helpers/hPreference.php';   // Session uses osc_time_cookie()
 require_once LIB_PATH . 'osclass/core/Session.php';
 Session::newInstance()->session_start();
 

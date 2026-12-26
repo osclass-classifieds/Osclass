@@ -125,7 +125,7 @@ MESSAGE;
             if(function_exists('finfo_open')){
               $finfo = finfo_open(FILEINFO_MIME);
               $output = finfo_file($finfo, $tmpName);
-              finfo_close($finfo);
+              if(PHP_VERSION_ID < 80100) { finfo_close($finfo); }
 
               $output = explode('; ', $output);
 

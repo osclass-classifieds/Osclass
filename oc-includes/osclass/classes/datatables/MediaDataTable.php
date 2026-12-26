@@ -214,10 +214,10 @@ class MediaDataTable extends DataTable {
     Params::setParam('direction', $sortData['direction']);
 
     // set start and limit using iPage param
-    $start = ((int)Params::getParam('iPage')-1) * $params['iDisplayLength'];
+    $start = ((int)Params::getParam('iPage')-1) * ((int)$params['iDisplayLength'] > 0 ? (int)$params['iDisplayLength'] : 25);
 
     $this->start = (int) $start;
-    $this->limit = (int)$params['iDisplayLength'];
+    $this->limit = ((int)$params['iDisplayLength'] > 0 ? (int)$params['iDisplayLength'] : 25);
 
   }
 

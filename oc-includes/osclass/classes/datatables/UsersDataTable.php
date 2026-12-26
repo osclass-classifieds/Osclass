@@ -371,10 +371,10 @@ class UsersDataTable extends DataTable {
 
 
     // set start and limit using iPage param
-    $start = ($this->iPage - 1) * $params['iDisplayLength'];
+    $start = ($this->iPage - 1) * ((int)$params['iDisplayLength'] > 0 ? (int)$params['iDisplayLength'] : 25);
 
     $this->start = (int)$start;
-    $this->limit = (int)$params['iDisplayLength'];
+    $this->limit = ((int)$params['iDisplayLength'] > 0 ? (int)$params['iDisplayLength'] : 25);
   }
 
   /**
