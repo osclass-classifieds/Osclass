@@ -3,13 +3,13 @@
 # This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
-#: oc-includes/osclass/controller/ajax.php:165
+#: oc-includes/osclass/controller/ajax.php:172
 #, fuzzy
 msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-01 14:15+0200\n"
+"POT-Creation-Date: 2026-12-26 20:41+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,34 +23,42 @@ msgstr ""
 msgid "You don't have enough permissions"
 msgstr ""
 
-#: oc-admin/admins.php:51 oc-admin/admins.php:177 oc-admin/admins.php:303
-#: oc-admin/ajax/ajax.php:726 oc-admin/appearance.php:37
-#: oc-admin/appearance.php:89 oc-admin/controller/settings/advanced.php:33
+#: oc-admin/admins.php:51 oc-admin/admins.php:177 oc-admin/admins.php:309
+#: oc-admin/ajax/ajax.php:771 oc-admin/appearance.php:37
+#: oc-admin/appearance.php:89 oc-admin/appearance.php:221
+#: oc-admin/appearance.php:248 oc-admin/appearance.php:258
+#: oc-admin/appearance.php:269 oc-admin/appearance.php:325
+#: oc-admin/controller/settings/advanced.php:33
 #: oc-admin/controller/settings/mailserver.php:33
-#: oc-admin/controller/settings/media.php:256 oc-admin/languages.php:47
-#: oc-admin/locations.php:31 oc-admin/locations.php:79
-#: oc-admin/locations.php:163 oc-admin/locations.php:199
-#: oc-admin/locations.php:244 oc-admin/locations.php:315
-#: oc-admin/locations.php:358 oc-admin/locations.php:407
-#: oc-admin/locations.php:489 oc-admin/locations.php:529 oc-admin/login.php:157
-#: oc-admin/plugins.php:40 oc-admin/plugins.php:271 oc-admin/plugins.php:322
-#: oc-admin/plugins.php:368 oc-admin/plugins.php:386 oc-admin/plugins.php:404
-#: oc-admin/tools.php:408 oc-admin/tools.php:460 oc-admin/tools.php:479
-#: oc-admin/tools.php:498 oc-admin/tools.php:517 oc-admin/tools.php:595
-#: oc-admin/tools.php:636 oc-admin/tools.php:689 oc-admin/tools.php:722
-#: oc-admin/tools.php:749 oc-admin/tools.php:786 oc-admin/translations.php:39
-#: oc-admin/translations.php:82 oc-admin/translations.php:278
-#: oc-admin/translations.php:525 oc-admin/translations.php:549
-#: oc-admin/upgrade.php:34
+#: oc-admin/controller/settings/media.php:256 oc-admin/index.php:118
+#: oc-admin/languages.php:48 oc-admin/locations.php:31
+#: oc-admin/locations.php:79 oc-admin/locations.php:163
+#: oc-admin/locations.php:199 oc-admin/locations.php:244
+#: oc-admin/locations.php:315 oc-admin/locations.php:358
+#: oc-admin/locations.php:407 oc-admin/locations.php:489
+#: oc-admin/locations.php:529 oc-admin/login.php:174 oc-admin/plugins.php:40
+#: oc-admin/plugins.php:271 oc-admin/plugins.php:322 oc-admin/plugins.php:368
+#: oc-admin/plugins.php:386 oc-admin/plugins.php:404 oc-admin/plugins.php:481
+#: oc-admin/plugins.php:505 oc-admin/plugins.php:529 oc-admin/tools.php:231
+#: oc-admin/tools.php:269 oc-admin/tools.php:363 oc-admin/tools.php:418
+#: oc-admin/tools.php:470 oc-admin/tools.php:490 oc-admin/tools.php:509
+#: oc-admin/tools.php:528 oc-admin/tools.php:549 oc-admin/tools.php:584
+#: oc-admin/tools.php:616 oc-admin/tools.php:657 oc-admin/tools.php:710
+#: oc-admin/tools.php:743 oc-admin/tools.php:770 oc-admin/tools.php:808
+#: oc-admin/translations.php:39 oc-admin/translations.php:82
+#: oc-admin/translations.php:279 oc-admin/translations.php:505
+#: oc-admin/translations.php:529 oc-admin/upgrade.php:39
+#: oc-includes/osclass/helpers/hDefines.php:2163
 msgid "This action cannot be done because it is a demo site"
 msgstr ""
 
 #: oc-admin/admins.php:86 oc-admin/admins.php:216 oc-admin/comments.php:187
-#: oc-admin/comments.php:316 oc-admin/main.php:162
+#: oc-admin/comments.php:316 oc-admin/main.php:167
 #: oc-includes/osclass/controller/contact.php:76
-#: oc-includes/osclass/controller/item.php:667
-#: oc-includes/osclass/controller/login.php:275
+#: oc-includes/osclass/controller/item.php:676
+#: oc-includes/osclass/controller/login.php:269
 #: oc-includes/osclass/controller/user.php:167
+#: oc-includes/osclass/controller/user-non-secure.php:453
 #: oc-includes/osclass/ItemActions.php:155
 #: oc-includes/osclass/UserActions.php:70
 msgid "The email is not valid"
@@ -104,39 +112,39 @@ msgstr ""
 msgid "The password could not be updated. The passwords do not match"
 msgstr ""
 
-#: oc-admin/admins.php:285
+#: oc-admin/admins.php:291
 msgid "The admin has been updated"
 msgstr ""
 
-#: oc-admin/admins.php:287
+#: oc-admin/admins.php:293
 msgid "Data has not been changed"
 msgstr ""
 
-#: oc-admin/admins.php:312
+#: oc-admin/admins.php:318
 msgid "The admin id isn't in the correct format"
 msgstr ""
 
-#: oc-admin/admins.php:318
+#: oc-admin/admins.php:324
 msgid "The operation hasn't been completed. You're trying to remove yourself!"
 msgstr ""
 
-#: oc-admin/admins.php:325
+#: oc-admin/admins.php:331
 msgid "The admin has been deleted"
 msgstr ""
 
-#: oc-admin/admins.php:327
+#: oc-admin/admins.php:333
 msgid "The admin couldn't be deleted"
 msgstr ""
 
-#: oc-admin/ajax/ajax.php:747 oc-admin/locations.php:549
+#: oc-admin/ajax/ajax.php:792 oc-admin/locations.php:549
 msgid "The location has been imported"
 msgstr ""
 
-#: oc-admin/ajax/ajax.php:751
+#: oc-admin/ajax/ajax.php:796
 msgid "Unable to download locations .sql file"
 msgstr ""
 
-#: oc-admin/ajax/ajax.php:755
+#: oc-admin/ajax/ajax.php:800
 msgid "Country file name is missing"
 msgstr ""
 
@@ -148,17 +156,17 @@ msgstr ""
 msgid "The theme has been installed"
 msgstr ""
 
-#: oc-admin/appearance.php:66 oc-admin/languages.php:79
+#: oc-admin/appearance.php:66 oc-admin/languages.php:80
 #: oc-admin/plugins.php:300
 msgid "The zip file is not valid"
 msgstr ""
 
-#: oc-admin/appearance.php:71 oc-admin/languages.php:84
+#: oc-admin/appearance.php:71 oc-admin/languages.php:85
 #: oc-admin/plugins.php:305
 msgid "No files were uploaded"
 msgstr ""
 
-#: oc-admin/appearance.php:78 oc-admin/languages.php:91
+#: oc-admin/appearance.php:78 oc-admin/languages.php:92
 #: oc-admin/plugins.php:312
 msgid "There was a problem adding this package"
 msgstr ""
@@ -179,70 +187,70 @@ msgstr ""
 msgid "No theme selected"
 msgstr ""
 
-#: oc-admin/appearance.php:197 oc-admin/appearance.php:317
-#: oc-admin/appearance.php:319 oc-admin/controller/settings/advanced.php:115
+#: oc-admin/appearance.php:197 oc-admin/appearance.php:349
+#: oc-admin/appearance.php:351 oc-admin/controller/settings/advanced.php:115
 #: oc-admin/controller/settings/breadcrumbs.php:83
 #: oc-admin/controller/settings/comments.php:99
 #: oc-admin/controller/settings/latestsearches.php:71
-#: oc-admin/controller/settings/main.php:293
-#: oc-admin/controller/settings/main.php:295
+#: oc-admin/controller/settings/main.php:299
+#: oc-admin/controller/settings/main.php:301
 #: oc-admin/controller/settings/media.php:235
 #: oc-admin/controller/settings/optimization.php:75
-#: oc-admin/controller/settings/optimization.php:112
+#: oc-admin/controller/settings/optimization.php:113
 #: oc-admin/controller/settings/spamnbots.php:81 oc-admin/items.php:677
-#: oc-admin/main.php:84 oc-admin/plugins.php:486 oc-admin/reports.php:413
-#: oc-admin/stats.php:181 oc-admin/users.php:702
+#: oc-admin/main.php:89 oc-admin/plugins.php:493 oc-admin/reports.php:415
+#: oc-admin/stats.php:181 oc-admin/users.php:699
 msgid "Settings have been updated"
 msgstr ""
 
-#: oc-admin/appearance.php:210 oc-admin/appearance.php:465
+#: oc-admin/appearance.php:210 oc-admin/appearance.php:497
 msgid "Widget cannot be found"
 msgstr ""
 
-#: oc-admin/appearance.php:232
+#: oc-admin/appearance.php:237
 #, php-format
 msgid "%s widgets have been deleted"
 msgstr ""
 
-#: oc-admin/appearance.php:234
+#: oc-admin/appearance.php:239
 msgid "The widget has been removed"
 msgstr ""
 
-#: oc-admin/appearance.php:236
+#: oc-admin/appearance.php:241
 msgid "Widget cannot be deleted"
 msgstr ""
 
-#: oc-admin/appearance.php:255
+#: oc-admin/appearance.php:275
 msgid "The theme has been activated"
 msgstr ""
 
-#: oc-admin/appearance.php:440 oc-admin/appearance.php:445
-#: oc-admin/controller/settings/main.php:206
-#: oc-admin/controller/settings/main.php:209 oc-admin/languages.php:157
-#: oc-admin/languages.php:160 oc-admin/languages.php:163
-#: oc-admin/languages.php:166 oc-includes/osclass/ItemActions.php:186
+#: oc-admin/appearance.php:472 oc-admin/appearance.php:477
+#: oc-admin/controller/settings/main.php:212
+#: oc-admin/controller/settings/main.php:215 oc-admin/languages.php:158
+#: oc-admin/languages.php:161 oc-admin/languages.php:164
+#: oc-admin/languages.php:167 oc-includes/osclass/ItemActions.php:186
 #: oc-includes/osclass/ItemActions.php:793
 #, php-format
 msgid "%s is required"
 msgstr ""
 
-#: oc-admin/appearance.php:470 oc-admin/appearance.php:492
+#: oc-admin/appearance.php:502 oc-admin/appearance.php:524
 msgid "Internal name is already in use"
 msgstr ""
 
-#: oc-admin/appearance.php:484
+#: oc-admin/appearance.php:516
 msgid "The widget has been updated"
 msgstr ""
 
-#: oc-admin/appearance.php:486
+#: oc-admin/appearance.php:518
 msgid "The widget could not be updated"
 msgstr ""
 
-#: oc-admin/appearance.php:505
+#: oc-admin/appearance.php:537
 msgid "Widget cannot be added"
 msgstr ""
 
-#: oc-admin/appearance.php:515
+#: oc-admin/appearance.php:547
 msgid "The widget has been added"
 msgstr ""
 
@@ -295,19 +303,19 @@ msgid "Comment is required"
 msgstr ""
 
 #: oc-admin/comments.php:204 oc-admin/comments.php:339
-#: oc-includes/osclass/controller/item.php:692
+#: oc-includes/osclass/controller/item.php:701
 msgid "Parent comment does not exists"
 msgstr ""
 
 #: oc-admin/comments.php:208 oc-admin/comments.php:343
-#: oc-includes/osclass/controller/item.php:697
+#: oc-includes/osclass/controller/item.php:706
 msgid ""
 "Parent comment is already reply. Only 1 level of replies are allowed, parent "
 "comment cannot be reply to other comment."
 msgstr ""
 
 #: oc-admin/comments.php:212 oc-admin/comments.php:347
-#: oc-includes/osclass/controller/item.php:702
+#: oc-includes/osclass/controller/item.php:711
 msgid "Parent comment belongs to different listing"
 msgstr ""
 
@@ -327,7 +335,7 @@ msgstr ""
 msgid "The comment has been updated"
 msgstr ""
 
-#: oc-admin/comments.php:397 oc-includes/osclass/controller/item.php:776
+#: oc-admin/comments.php:397 oc-includes/osclass/controller/item.php:785
 msgid "The comment has been deleted"
 msgstr ""
 
@@ -337,7 +345,7 @@ msgid ""
 "into base URL\" is enabled!"
 msgstr ""
 
-#: oc-admin/controller/settings/advanced.php:124
+#: oc-admin/controller/settings/advanced.php:125
 msgid "The cache has been flushed"
 msgstr ""
 
@@ -400,33 +408,33 @@ msgstr ""
 msgid "API key \"%s\" validation failed, invalid response from server"
 msgstr ""
 
-#: oc-admin/controller/settings/main.php:123
+#: oc-admin/controller/settings/main.php:129
 msgid ""
 "Option \"Add language code into base URL\" is not supported when subdomain "
 "type \"Language\" is enabled!"
 msgstr ""
 
-#: oc-admin/controller/settings/main.php:212
+#: oc-admin/controller/settings/main.php:218
 msgid "Number of listings in the RSS has to be a numeric value"
 msgstr ""
 
-#: oc-admin/controller/settings/main.php:215
+#: oc-admin/controller/settings/main.php:221
 msgid "Number of category levels has to be a numeric value"
 msgstr ""
 
-#: oc-admin/controller/settings/main.php:218
+#: oc-admin/controller/settings/main.php:224
 msgid "Max latest listings has to be a numeric value"
 msgstr ""
 
-#: oc-admin/controller/settings/main.php:221
+#: oc-admin/controller/settings/main.php:227
 msgid "Number of listings on search has to be a numeric value"
 msgstr ""
 
-#: oc-admin/controller/settings/main.php:252
+#: oc-admin/controller/settings/main.php:258
 msgid "Number of listings in the RSS must be an integer"
 msgstr ""
 
-#: oc-admin/controller/settings/main.php:259
+#: oc-admin/controller/settings/main.php:265
 msgid "Number of recent listings displayed at home must be an integer"
 msgstr ""
 
@@ -467,74 +475,74 @@ msgid ""
 "currently active image library: %s"
 msgstr ""
 
-#: oc-admin/controller/settings/optimization.php:84
+#: oc-admin/controller/settings/optimization.php:85
 msgid "Optimized CSS and JS files have been removed"
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:632
+#: oc-admin/controller/settings/permalinks.php:634
 msgid "All fields are required"
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:632
+#: oc-admin/controller/settings/permalinks.php:634
 #, php-format
 msgid "One field was not updated"
 msgid_plural "%s fields were not updated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/controller/settings/permalinks.php:636
-#: oc-admin/controller/settings/permalinks.php:646
-#: oc-admin/controller/settings/permalinks.php:688
+#: oc-admin/controller/settings/permalinks.php:638
+#: oc-admin/controller/settings/permalinks.php:648
+#: oc-admin/controller/settings/permalinks.php:690
 msgid "Permalinks structure updated"
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:648
+#: oc-admin/controller/settings/permalinks.php:650
 msgid ""
 "However, we cannot check if Apache module <b>mod_rewrite</b> is loaded. If "
 "you experience some problems with the URLs, you should deactivate "
 "<em>Friendly URLs</em>"
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:656
-#: oc-admin/controller/settings/permalinks.php:667
+#: oc-admin/controller/settings/permalinks.php:658
+#: oc-admin/controller/settings/permalinks.php:669
 msgid "File <b>.htaccess</b> couldn't be filled out with the right content."
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:658
+#: oc-admin/controller/settings/permalinks.php:660
 msgid ""
 "Here's the content you have to add to the <b>.htaccess</b> file. If you "
 "cannot create the file, please deactivate the <em>Friendly URLs</em> option."
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:669
+#: oc-admin/controller/settings/permalinks.php:671
 msgid ""
 "Here's the content you have to add to the <b>.htaccess</b> file. If you "
 "cannot create the file or experience some problems with the URLs, please "
 "deactivate the <em>Friendly URLs</em> option."
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:682
+#: oc-admin/controller/settings/permalinks.php:684
 msgid "File <b>.htaccess</b> already exists and was not modified."
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:684
+#: oc-admin/controller/settings/permalinks.php:686
 msgid ""
 "Here's the content you have to add to the <b>.htaccess</b> file. If you "
 "cannot modify the file or experience some problems with the URLs, please "
 "deactivate the <em>Friendly URLs</em> option."
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:722
+#: oc-admin/controller/settings/permalinks.php:724
 msgid "Friendly URLs have been deactivated"
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:725
+#: oc-admin/controller/settings/permalinks.php:727
 msgid ""
 "Friendly URLs deactivated, but .htaccess file could not be deleted. Please, "
 "remove it manually"
 msgstr ""
 
-#: oc-admin/controller/settings/permalinks.php:727
+#: oc-admin/controller/settings/permalinks.php:729
 msgid ""
 "Friendly URLs deactivated, but .htaccess file was modified outside Osclass "
 "and was not deleted"
@@ -714,7 +722,7 @@ msgstr ""
 msgid "The listing cannot be activated because it is blocked"
 msgstr ""
 
-#: oc-admin/items.php:239 oc-includes/osclass/controller/item.php:355
+#: oc-admin/items.php:239 oc-includes/osclass/controller/item.php:364
 msgid "The listing has been deactivated"
 msgstr ""
 
@@ -730,7 +738,7 @@ msgstr ""
 msgid "Changes have been saved"
 msgstr ""
 
-#: oc-admin/items.php:346 oc-includes/osclass/controller/item.php:390
+#: oc-admin/items.php:346 oc-includes/osclass/controller/item.php:399
 msgid "The listing has been renewed"
 msgstr ""
 
@@ -778,76 +786,76 @@ msgstr ""
 msgid "Description Length has to be a numeric value"
 msgstr ""
 
-#: oc-admin/languages.php:37
+#: oc-admin/languages.php:38
 msgid "Languages synchronized"
 msgstr ""
 
-#: oc-admin/languages.php:64
+#: oc-admin/languages.php:65
 msgid "The translation folder is not writable"
 msgstr ""
 
-#: oc-admin/languages.php:70
+#: oc-admin/languages.php:71
 msgid "The language has been installed"
 msgstr ""
 
-#: oc-admin/languages.php:73
+#: oc-admin/languages.php:74
 msgid "File uploaded but unable to activate the language"
 msgstr ""
 
-#: oc-admin/languages.php:102 oc-admin/languages.php:139
+#: oc-admin/languages.php:103 oc-admin/languages.php:140
 msgid "Language id isn't in the correct format"
 msgstr ""
 
-#: oc-admin/languages.php:109
+#: oc-admin/languages.php:110
 msgid "Language id doesn't exist"
 msgstr ""
 
-#: oc-admin/languages.php:169
+#: oc-admin/languages.php:170
 msgid "Number of decimals must only contain numeric characters"
 msgstr ""
 
-#: oc-admin/languages.php:202
+#: oc-admin/languages.php:203
 #, php-format
 msgid "%s has been updated"
 msgstr ""
 
-#: oc-admin/languages.php:212
+#: oc-admin/languages.php:213
 msgid "Selected languages have been enabled for the website"
 msgstr ""
 
-#: oc-admin/languages.php:219 oc-admin/languages.php:245
-#: oc-admin/languages.php:280 oc-admin/languages.php:306
+#: oc-admin/languages.php:220 oc-admin/languages.php:246
+#: oc-admin/languages.php:281 oc-admin/languages.php:307
 msgid "The language ids aren't in the correct format"
 msgstr ""
 
-#: oc-admin/languages.php:237
+#: oc-admin/languages.php:238
 msgid "Selected languages have been disabled for the website"
 msgstr ""
 
-#: oc-admin/languages.php:251 oc-admin/languages.php:312
+#: oc-admin/languages.php:252 oc-admin/languages.php:313
 #, php-format
 msgid "%s cannot be disabled because it is the default language"
 msgstr ""
 
-#: oc-admin/languages.php:273
+#: oc-admin/languages.php:274
 msgid "Selected languages have been enabled for the backoffice (oc-admin)"
 msgstr ""
 
-#: oc-admin/languages.php:298
+#: oc-admin/languages.php:299
 msgid "Selected languages have been disabled for the backoffice (oc-admin)"
 msgstr ""
 
-#: oc-admin/languages.php:340 oc-admin/languages.php:348
+#: oc-admin/languages.php:341 oc-admin/languages.php:349
 #, php-format
 msgid "Directory '%s' couldn't be removed"
 msgstr ""
 
-#: oc-admin/languages.php:343
+#: oc-admin/languages.php:344
 #, php-format
 msgid "Directory \"%s\" has been removed"
 msgstr ""
 
-#: oc-admin/languages.php:354
+#: oc-admin/languages.php:355
 #, php-format
 msgid ""
 "Directory '%s' couldn't be removed because it's the default language. <a "
@@ -938,95 +946,99 @@ msgstr ""
 msgid "There was a problem importing the selected location"
 msgstr ""
 
-#: oc-admin/login.php:51
+#: oc-admin/login.php:58
 msgid "The username field is empty"
 msgstr ""
 
-#: oc-admin/login.php:56
+#: oc-admin/login.php:63
 msgid "The password field is empty"
 msgstr ""
 
-#: oc-admin/login.php:89 oc-includes/osclass/controller/login.php:121
+#: oc-admin/login.php:96 oc-includes/osclass/controller/login.php:121
 #, php-format
 msgid ""
 "Sorry, you have entered incorrect password more than %s times. You will be "
 "able to login again in %s minutes"
 msgstr ""
 
-#: oc-admin/login.php:96
+#: oc-admin/login.php:103
 #, php-format
 msgid ""
 "Sorry, incorrect username. <a href=\"%s\">Have you lost your password?</a>"
 msgstr ""
 
-#: oc-admin/login.php:104
+#: oc-admin/login.php:111
 #, php-format
 msgid ""
 "Sorry, incorrect password. <a href=\"%s\">Have you lost your password?</a>"
 msgstr ""
 
-#: oc-admin/login.php:171 oc-includes/osclass/controller/contact.php:47
-#: oc-includes/osclass/controller/item.php:128
-#: oc-includes/osclass/controller/item.php:279
-#: oc-includes/osclass/controller/item.php:528
-#: oc-includes/osclass/controller/item.php:598
-#: oc-includes/osclass/controller/login.php:294
+#: oc-admin/login.php:188 oc-includes/osclass/controller/contact.php:47
+#: oc-includes/osclass/controller/item.php:131
+#: oc-includes/osclass/controller/item.php:288
+#: oc-includes/osclass/controller/item.php:537
+#: oc-includes/osclass/controller/item.php:607
+#: oc-includes/osclass/controller/login.php:288
 #: oc-includes/osclass/controller/report.php:88
-#: oc-includes/osclass/controller/user-non-secure.php:439
+#: oc-includes/osclass/controller/user-non-secure.php:442
 msgid "Recaptcha validation has failed"
 msgstr ""
 
-#: oc-admin/login.php:189
+#: oc-admin/login.php:200
 msgid "A new password has been sent to your email"
 msgstr ""
 
-#: oc-admin/login.php:196 oc-admin/login.php:207
-#: oc-includes/osclass/controller/login.php:306
-#: oc-includes/osclass/controller/login.php:339
-#: oc-includes/osclass/controller/user-non-secure.php:85
-#: oc-includes/osclass/controller/user-non-secure.php:90
+#: oc-admin/login.php:207 oc-admin/login.php:218
+#: oc-includes/osclass/controller/login.php:300
+#: oc-includes/osclass/controller/login.php:334
+#: oc-includes/osclass/controller/user-non-secure.php:87
+#: oc-includes/osclass/controller/user-non-secure.php:92
 msgid "Sorry, the link is not valid"
 msgstr ""
 
-#: oc-admin/login.php:217 oc-includes/osclass/controller/login.php:332
-#: oc-includes/osclass/controller/user.php:262
+#: oc-admin/login.php:223 oc-includes/osclass/UserActions.php:53
+msgid "The password cannot be empty"
+msgstr ""
+
+#: oc-admin/login.php:233 oc-includes/osclass/controller/login.php:327
+#: oc-includes/osclass/controller/user.php:263
 msgid "The password has been changed"
 msgstr ""
 
-#: oc-admin/login.php:221 oc-includes/osclass/controller/login.php:335
+#: oc-admin/login.php:237 oc-includes/osclass/controller/login.php:330
 #: oc-includes/osclass/controller/user.php:256
 #: oc-includes/osclass/UserActions.php:58
-#: oc-includes/osclass/UserActions.php:207
+#: oc-includes/osclass/UserActions.php:210
 msgid "The passwords do not match"
 msgstr ""
 
-#: oc-admin/main.php:111
+#: oc-admin/main.php:116
 msgid "Unable to save notes"
 msgstr ""
 
-#: oc-admin/main.php:116
+#: oc-admin/main.php:121
 msgid "Notes have been updated"
-msgstr ""
-
-#: oc-admin/main.php:149
-msgid ""
-"You have very few free space left, users will not be able to upload pictures"
 msgstr ""
 
 #: oc-admin/main.php:154
 msgid ""
+"You have very few free space left, users will not be able to upload pictures"
+msgstr ""
+
+#: oc-admin/main.php:159
+msgid ""
 "User alerts are currently disabled. You can enable them in Users > Settings."
 msgstr ""
 
-#: oc-admin/main.php:166
+#: oc-admin/main.php:171
 msgid "You're already subscribed"
 msgstr ""
 
-#: oc-admin/main.php:170
+#: oc-admin/main.php:175
 msgid "You have been subscribed"
 msgstr ""
 
-#: oc-admin/main.php:174
+#: oc-admin/main.php:179
 msgid "Error subscribing"
 msgstr ""
 
@@ -1173,22 +1185,22 @@ msgstr ""
 msgid "Plugin is already disabled"
 msgstr ""
 
-#: oc-admin/plugins.php:490 oc-admin/plugins.php:510
+#: oc-admin/plugins.php:497 oc-admin/plugins.php:523
 msgid "No plugin selected"
 msgstr ""
 
-#: oc-admin/plugins.php:503
+#: oc-admin/plugins.php:516
 msgid "The files were deleted"
 msgstr ""
 
-#: oc-admin/plugins.php:505
+#: oc-admin/plugins.php:518
 #, php-format
 msgid ""
 "There were an error deleting the files, please check the permissions of the "
 "files in %s"
 msgstr ""
 
-#: oc-admin/plugins.php:518
+#: oc-admin/plugins.php:538
 msgid "Invalid plugin file"
 msgstr ""
 
@@ -1240,39 +1252,39 @@ msgstr ""
 msgid "There was a problem submitting your reply, please try again later."
 msgstr ""
 
-#: oc-admin/reports.php:278 oc-admin/reports.php:287
+#: oc-admin/reports.php:278 oc-admin/reports.php:288
 msgid "Reported user could not be blocked"
 msgstr ""
 
-#: oc-admin/reports.php:285
+#: oc-admin/reports.php:286
 msgid "The reported user has been blocked"
 msgstr ""
 
-#: oc-admin/reports.php:298 oc-admin/reports.php:307
+#: oc-admin/reports.php:299 oc-admin/reports.php:309
 msgid "Reporter could not be blocked"
 msgstr ""
 
-#: oc-admin/reports.php:305
+#: oc-admin/reports.php:307
 msgid "The reporter has been blocked"
 msgstr ""
 
-#: oc-admin/reports.php:318 oc-admin/reports.php:327
+#: oc-admin/reports.php:320 oc-admin/reports.php:329
 msgid "Reported listing could not be blocked"
 msgstr ""
 
-#: oc-admin/reports.php:325
+#: oc-admin/reports.php:327
 msgid "The reported listing has been blocked"
 msgstr ""
 
-#: oc-admin/reports.php:339
+#: oc-admin/reports.php:341
 msgid "Feedback cannot be requested, report has no related user"
 msgstr ""
 
-#: oc-admin/reports.php:345
+#: oc-admin/reports.php:347
 msgid "Feedback has been requested from reported user"
 msgstr ""
 
-#: oc-admin/reports.php:352
+#: oc-admin/reports.php:354
 msgid "The report has been deleted"
 msgstr ""
 
@@ -1283,219 +1295,219 @@ msgid ""
 "downloads/</b>"
 msgstr ""
 
-#: oc-admin/tools.php:176
+#: oc-admin/tools.php:170
 #, php-format
 msgid ""
 "%s statistics recalculation started. Progress will continue on this page "
 "until finished. Do not close this window."
 msgstr ""
 
-#: oc-admin/tools.php:240 oc-admin/tools.php:277
+#: oc-admin/tools.php:239 oc-admin/tools.php:282
 #, php-format
 msgid "Log file \"%s\" has not been found"
 msgstr ""
 
-#: oc-admin/tools.php:273
+#: oc-admin/tools.php:278
 #, php-format
 msgid "Log file \"%s\" has been removed"
 msgstr ""
 
-#: oc-admin/tools.php:281
+#: oc-admin/tools.php:286
 #, php-format
 msgid "Log file \"%s\" is invalid and cannot be removed"
 msgstr ""
 
-#: oc-admin/tools.php:362
+#: oc-admin/tools.php:372
 msgid "Log id isn't in the correct format"
 msgstr ""
 
-#: oc-admin/tools.php:393
+#: oc-admin/tools.php:403
 msgid "No logs have been deleted"
 msgstr ""
 
-#: oc-admin/tools.php:395
+#: oc-admin/tools.php:405
 #, php-format
 msgid "One log has been deleted"
 msgid_plural "%s logs have been deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/tools.php:429
+#: oc-admin/tools.php:439
 msgid "Import complete"
 msgstr ""
 
-#: oc-admin/tools.php:447
+#: oc-admin/tools.php:457
 msgid ""
 "SQL File could not be uploaded into server temp folder - check your server "
 "permissions and file size!"
 msgstr ""
 
-#: oc-admin/tools.php:490
+#: oc-admin/tools.php:501
 msgid "Location statistics are already up to date"
 msgstr ""
 
-#: oc-admin/tools.php:541 oc-admin/tools.php:572
+#: oc-admin/tools.php:557 oc-admin/tools.php:593
 msgid "Invalid backup file name"
 msgstr ""
 
-#: oc-admin/tools.php:549 oc-admin/tools.php:580
+#: oc-admin/tools.php:565 oc-admin/tools.php:601
 msgid "Backup file does not exist"
 msgstr ""
 
-#: oc-admin/tools.php:585
+#: oc-admin/tools.php:606
 msgid "Backup file has been deleted"
 msgstr ""
 
-#: oc-admin/tools.php:587
+#: oc-admin/tools.php:608
 msgid "Backup file could not be deleted"
 msgstr ""
 
-#: oc-admin/tools.php:605 oc-admin/tools.php:646
+#: oc-admin/tools.php:626 oc-admin/tools.php:667
 msgid "Path is empty"
 msgstr ""
 
-#: oc-admin/tools.php:611 oc-admin/tools.php:652
+#: oc-admin/tools.php:632 oc-admin/tools.php:673
 #, php-format
 msgid "Cannot connect to the database. Error: %s"
 msgstr ""
 
-#: oc-admin/tools.php:616 oc-admin/tools.php:657
+#: oc-admin/tools.php:637 oc-admin/tools.php:678
 msgid "There are no tables to back up"
 msgstr ""
 
-#: oc-admin/tools.php:621 oc-admin/tools.php:662
+#: oc-admin/tools.php:642 oc-admin/tools.php:683
 msgid "The folder is not writable"
 msgstr ""
 
-#: oc-admin/tools.php:626 oc-admin/tools.php:667
+#: oc-admin/tools.php:647 oc-admin/tools.php:688
 msgid "The backup has been completed"
 msgstr ""
 
-#: oc-admin/tools.php:698 oc-admin/tools.php:733
+#: oc-admin/tools.php:719 oc-admin/tools.php:754
 msgid "The archive has been created"
 msgstr ""
 
-#: oc-admin/tools.php:714 oc-admin/tools.php:736
+#: oc-admin/tools.php:735 oc-admin/tools.php:757
 msgid "Error, the zip file was not created in the specified directory"
 msgstr ""
 
-#: oc-admin/tools.php:761
+#: oc-admin/tools.php:782
 msgid "Maintenance mode is ON"
 msgstr ""
 
-#: oc-admin/tools.php:763
+#: oc-admin/tools.php:784
 msgid ""
 "There was an error creating the .maintenance file, please create it manually "
 "at the root folder"
 msgstr ""
 
-#: oc-admin/tools.php:773
+#: oc-admin/tools.php:794
 msgid "Maintenance mode is OFF"
 msgstr ""
 
-#: oc-admin/tools.php:775
+#: oc-admin/tools.php:796
 msgid ""
 "There was an error removing the .maintenance file, please remove it manually "
 "from the root folder"
 msgstr ""
 
-#: oc-admin/tools.php:794
+#: oc-admin/tools.php:816
 msgid ""
 "Cleanup threshold is set to 0 days. Increase threshold in General Settings "
 "to enable cleanup."
 msgstr ""
 
-#: oc-admin/tools.php:802
+#: oc-admin/tools.php:824
 msgid "Unknown cleanup type"
 msgstr ""
 
-#: oc-admin/tools.php:804
+#: oc-admin/tools.php:826
 #, php-format
 msgid "Data cleaned up successfully (%s records removed)"
 msgstr ""
 
-#: oc-admin/tools.php:806
+#: oc-admin/tools.php:828
 msgid "There was problem cleaning data (no data has been found)"
 msgstr ""
 
-#: oc-admin/translations.php:201 oc-admin/translations.php:332
-#: oc-admin/translations.php:589
+#: oc-admin/translations.php:201 oc-admin/translations.php:333
+#: oc-admin/translations.php:569
 #, php-format
 msgid ""
 "Required and missing folder %s could not be created. Create it manually in "
 "your file system."
 msgstr ""
 
-#: oc-admin/translations.php:271
+#: oc-admin/translations.php:272
 msgid "Translations have been updated"
 msgstr ""
 
-#: oc-admin/translations.php:311
+#: oc-admin/translations.php:312
 msgid ""
 "Translation catalog could not be created, invalid language code for Gettext. "
 "Create catalog manually."
 msgstr ""
 
-#: oc-admin/translations.php:374
+#: oc-admin/translations.php:375
 msgid "Translations have been created from source code."
 msgstr ""
 
-#: oc-admin/translations.php:376
+#: oc-admin/translations.php:377
 msgid "Translations have been updated from source code."
 msgstr ""
 
-#: oc-admin/translations.php:388 oc-admin/translations.php:425
-#: oc-admin/translations.php:534
+#: oc-admin/translations.php:389 oc-admin/translations.php:426
+#: oc-admin/translations.php:514
 msgid "Translations does not exists."
 msgstr ""
 
-#: oc-admin/translations.php:399 oc-admin/translations.php:457
+#: oc-admin/translations.php:400 oc-admin/translations.php:458
 msgid "ZIP archive could not be created."
 msgstr ""
 
-#: oc-admin/translations.php:451
+#: oc-admin/translations.php:452
 #, php-format
 msgid ""
 "Translation does not contain all required files (Required: %s, Found: %s)."
 msgstr ""
 
-#: oc-admin/translations.php:501
+#: oc-admin/translations.php:481
 #, php-format
 msgid "There was problem sending translation (cURL issue): [%s] %s"
 msgstr ""
 
-#: oc-admin/translations.php:508
+#: oc-admin/translations.php:488
 #, php-format
 msgid "Translation was not accepted with following error: %s"
 msgstr ""
 
-#: oc-admin/translations.php:514
+#: oc-admin/translations.php:494
 msgid "Your server does not have cURL extension activated."
 msgstr ""
 
-#: oc-admin/translations.php:518
+#: oc-admin/translations.php:498
 msgid ""
 "Translation successfully sent to Osclass Team and is pending validation. "
 "Thanks for sharing and helping community!"
 msgstr ""
 
-#: oc-admin/translations.php:543
+#: oc-admin/translations.php:523
 msgid "The translation has been removed"
 msgstr ""
 
-#: oc-admin/translations.php:561
+#: oc-admin/translations.php:541
 msgid "Source translations catalog is same as target translations catalog."
 msgstr ""
 
-#: oc-admin/translations.php:568
+#: oc-admin/translations.php:548
 msgid "Source translations catalog does not exists."
 msgstr ""
 
-#: oc-admin/translations.php:575
+#: oc-admin/translations.php:555
 msgid "Target translations catalog does not exists."
 msgstr ""
 
-#: oc-admin/translations.php:601
+#: oc-admin/translations.php:581
 msgid ""
 "Target translations catalog has been merged with translations from source "
 "catalog"
@@ -1509,305 +1521,299 @@ msgstr ""
 msgid "The user has been created"
 msgstr ""
 
-#: oc-admin/users.php:155
+#: oc-admin/users.php:87 oc-admin/users.php:924
+#: oc-includes/osclass/controller/login.php:86
+#: oc-includes/osclass/controller/login.php:169
+msgid "The user doesn't exist"
+msgstr ""
+
+#: oc-admin/users.php:160
 msgid "The user has been updated"
 msgstr ""
 
-#: oc-admin/users.php:159
+#: oc-admin/users.php:164
 msgid "The user has been updated and activated"
 msgstr ""
 
-#: oc-admin/users.php:177
+#: oc-admin/users.php:182
 msgid "User doesn't exist"
 msgstr ""
 
-#: oc-admin/users.php:185
+#: oc-admin/users.php:190
 msgid "Email title and body are required"
 msgstr ""
 
-#: oc-admin/users.php:236 oc-includes/osclass/emails.php:818
+#: oc-admin/users.php:241 oc-includes/osclass/emails.php:814
 msgid ""
 "Attachment had incorrect extension or mime type and has not been attached to "
 "message"
 msgstr ""
 
-#: oc-admin/users.php:238 oc-includes/osclass/emails.php:821
-msgid ""
-"Uploads folder is not writable, attachment has not been attached to message"
-msgstr ""
-
-#: oc-admin/users.php:244 oc-includes/osclass/emails.php:825
-msgid ""
-"Attachment could not be moved to uploads folder and has not been attached to "
-"message"
-msgstr ""
-
-#: oc-admin/users.php:297
+#: oc-admin/users.php:294
 msgid "Message has been sent to user"
 msgstr ""
 
-#: oc-admin/users.php:300
+#: oc-admin/users.php:297
 msgid "Unable to send message to user"
 msgstr ""
 
-#: oc-admin/users.php:313 oc-admin/users.php:337 oc-admin/users.php:363
-#: oc-admin/users.php:388 oc-admin/users.php:413 oc-admin/users.php:441
-#: oc-admin/users.php:477 oc-admin/users.php:510 oc-admin/users.php:900
+#: oc-admin/users.php:310 oc-admin/users.php:334 oc-admin/users.php:360
+#: oc-admin/users.php:385 oc-admin/users.php:410 oc-admin/users.php:438
+#: oc-admin/users.php:474 oc-admin/users.php:507 oc-admin/users.php:897
 msgid "User id isn't in the correct format"
 msgstr ""
 
-#: oc-admin/users.php:323
+#: oc-admin/users.php:320
 msgid "No users have been selected"
 msgstr ""
 
-#: oc-admin/users.php:325
+#: oc-admin/users.php:322
 #, php-format
 msgid "Activation email sent to one user"
 msgid_plural "Activation email sent to %s users"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:347
+#: oc-admin/users.php:344
 msgid "No users have been activated"
 msgstr ""
 
-#: oc-admin/users.php:349
+#: oc-admin/users.php:346
 #, php-format
 msgid "One user has been activated"
 msgid_plural "%s users have been activated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:373
+#: oc-admin/users.php:370
 msgid "No users have been deactivated"
 msgstr ""
 
-#: oc-admin/users.php:375
+#: oc-admin/users.php:372
 #, php-format
 msgid "One user has been deactivated"
 msgid_plural "%s users have been deactivated"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:398
+#: oc-admin/users.php:395
 msgid "No users have been enabled"
 msgstr ""
 
-#: oc-admin/users.php:400
+#: oc-admin/users.php:397
 #, php-format
 msgid "One user has been unblocked"
 msgid_plural "%s users have been unblocked"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:423
+#: oc-admin/users.php:420
 msgid "No users have been disabled"
 msgstr ""
 
-#: oc-admin/users.php:425
+#: oc-admin/users.php:422
 #, php-format
 msgid "One user has been blocked"
 msgid_plural "%s users have been blocked"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:459
+#: oc-admin/users.php:456
 msgid "No users listings have been unblocked"
 msgstr ""
 
-#: oc-admin/users.php:461
+#: oc-admin/users.php:458
 #, php-format
 msgid "One user listing has been unblocked"
 msgid_plural "%s user listings have been unblocked"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:495
+#: oc-admin/users.php:492
 msgid "No users listings have been blocked"
 msgstr ""
 
-#: oc-admin/users.php:497
+#: oc-admin/users.php:494
 #, php-format
 msgid "One user listing has been blocked"
 msgid_plural "%s user listings have been blocked"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:523
+#: oc-admin/users.php:520
 msgid "No users have been deleted"
 msgstr ""
 
-#: oc-admin/users.php:525
+#: oc-admin/users.php:522
 #, php-format
 msgid "One user has been deleted"
 msgid_plural "%s users have been deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:537 oc-admin/users.php:574
+#: oc-admin/users.php:534 oc-admin/users.php:571
 msgid "Alert id isn't in the correct format"
 msgstr ""
 
-#: oc-admin/users.php:552
+#: oc-admin/users.php:549
 msgid "No alerts have been deleted"
 msgstr ""
 
-#: oc-admin/users.php:554
+#: oc-admin/users.php:551
 #, php-format
 msgid "One alert has been deleted"
 msgid_plural "%s alerts have been deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:618
+#: oc-admin/users.php:615
 #, php-format
 msgid "No alerts have been %s"
 msgstr ""
 
-#: oc-admin/users.php:620
+#: oc-admin/users.php:617
 #, php-format
 msgid "One alert has been %s"
 msgstr ""
 
-#: oc-admin/users.php:622
+#: oc-admin/users.php:619
 #, php-format
 msgid "%d alerts have been %s"
 msgstr ""
 
-#: oc-admin/users.php:710 oc-includes/osclass/controller/ajax.php:284
+#: oc-admin/users.php:707 oc-includes/osclass/controller/ajax.php:291
 #: oc-includes/osclass/controller/user.php:131
-#: oc-includes/osclass/controller/user.php:490
-#: oc-includes/osclass/controller/user.php:513
-#: oc-includes/osclass/controller/user.php:551
-#: oc-includes/osclass/controller/user.php:583
+#: oc-includes/osclass/controller/user.php:491
+#: oc-includes/osclass/controller/user.php:514
+#: oc-includes/osclass/controller/user.php:552
+#: oc-includes/osclass/controller/user.php:584
 msgid "Alerts are disabled"
 msgstr ""
 
-#: oc-admin/users.php:854 oc-admin/users.php:878
+#: oc-admin/users.php:851 oc-admin/users.php:875
 msgid "Both rules cannot be empty"
 msgstr ""
 
-#: oc-admin/users.php:866
+#: oc-admin/users.php:863
 msgid "The rule has been updated"
 msgstr ""
 
-#: oc-admin/users.php:890
+#: oc-admin/users.php:887
 msgid "The rule has been saved"
 msgstr ""
 
-#: oc-admin/users.php:912
+#: oc-admin/users.php:909
 msgid "No rules have been deleted"
 msgstr ""
 
-#: oc-admin/users.php:914
+#: oc-admin/users.php:911
 #, php-format
 msgid "One ban rule has been deleted"
 msgid_plural "%s ban rules have been deleted"
 msgstr[0] ""
 msgstr[1] ""
 
-#: oc-admin/users.php:927 oc-includes/osclass/controller/login.php:86
-#: oc-includes/osclass/controller/login.php:169
-msgid "The user doesn't exist"
-msgstr ""
-
-#: oc-admin/users.php:930
+#: oc-admin/users.php:927
 msgid "The user is blocked or not activated"
 msgstr ""
 
-#: oc-admin/users.php:939
+#: oc-admin/users.php:937
 #, php-format
 msgid "You have logged in as %s"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:144
+#: oc-includes/osclass/controller/ajax.php:84
+msgid "The selected photo couldn't be rotated"
+msgstr ""
+
+#: oc-includes/osclass/controller/ajax.php:151
 msgid "The selected photo has been rotated"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:187
-#: oc-includes/osclass/controller/ajax.php:258
-#: oc-includes/osclass/controller/item.php:471
+#: oc-includes/osclass/controller/ajax.php:194
+#: oc-includes/osclass/controller/ajax.php:265
+#: oc-includes/osclass/controller/item.php:480
 msgid "The selected photo has been deleted"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:204
-#: oc-includes/osclass/controller/item.php:439
+#: oc-includes/osclass/controller/ajax.php:211
+#: oc-includes/osclass/controller/item.php:448
 msgid "The selected photo couldn't be deleted, the url doesn't exist"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:217
-#: oc-includes/osclass/controller/item.php:446
+#: oc-includes/osclass/controller/ajax.php:224
+#: oc-includes/osclass/controller/item.php:455
 msgid "The listing doesn't exist"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:226
-#: oc-includes/osclass/controller/ajax.php:234
-#: oc-includes/osclass/controller/item.php:452
-#: oc-includes/osclass/controller/item.php:457
+#: oc-includes/osclass/controller/ajax.php:233
+#: oc-includes/osclass/controller/ajax.php:241
+#: oc-includes/osclass/controller/item.php:461
+#: oc-includes/osclass/controller/item.php:466
 msgid "The listing doesn't belong to you"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:261
-#: oc-includes/osclass/controller/item.php:473
+#: oc-includes/osclass/controller/ajax.php:268
+#: oc-includes/osclass/controller/item.php:482
 msgid "The selected photo does not belong to you"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:265
-#: oc-includes/osclass/controller/item.php:476
+#: oc-includes/osclass/controller/ajax.php:272
+#: oc-includes/osclass/controller/item.php:485
 msgid "The selected photo couldn't be deleted"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:316
+#: oc-includes/osclass/controller/ajax.php:323
 msgid "Alert integrity check failed"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:339
+#: oc-includes/osclass/controller/ajax.php:346
 msgid "Missing email or alert"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:349
+#: oc-includes/osclass/controller/ajax.php:356
 msgid "Email is invalid"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:373
+#: oc-includes/osclass/controller/ajax.php:380
 msgid "Alert already exists"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:386
+#: oc-includes/osclass/controller/ajax.php:393
 msgid "Alert created"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:395
+#: oc-includes/osclass/controller/ajax.php:402
 msgid "Alert was created but cannot be activated for this user"
 msgstr ""
 
-#: oc-includes/osclass/controller/ajax.php:407
+#: oc-includes/osclass/controller/ajax.php:414
 msgid "Alert created. Please confirm it via email"
 msgstr ""
 
 #: oc-includes/osclass/controller/contact.php:35
 #: oc-includes/osclass/controller/contact.php:178
-#: oc-includes/osclass/controller/item.php:552
-#: oc-includes/osclass/controller/item.php:581
+#: oc-includes/osclass/controller/item.php:561
+#: oc-includes/osclass/controller/item.php:590
 msgid "Sorry, the contact form is disabled"
 msgstr ""
 
 #: oc-includes/osclass/controller/contact.php:60
 #: oc-includes/osclass/controller/contact.php:71
-#: oc-includes/osclass/controller/item.php:150
-#: oc-includes/osclass/controller/item.php:610
+#: oc-includes/osclass/controller/item.php:153
+#: oc-includes/osclass/controller/item.php:619
 #: oc-includes/osclass/controller/login.php:151
 #: oc-includes/osclass/controller/register.php:64
-#: oc-includes/osclass/controller/user-non-secure.php:452
+#: oc-includes/osclass/controller/user-non-secure.php:460
 msgid "Your current email is not allowed"
 msgstr ""
 
 #: oc-includes/osclass/controller/contact.php:64
-#: oc-includes/osclass/controller/item.php:154
-#: oc-includes/osclass/controller/item.php:613
+#: oc-includes/osclass/controller/item.php:157
+#: oc-includes/osclass/controller/item.php:622
 #: oc-includes/osclass/controller/login.php:155
 #: oc-includes/osclass/controller/register.php:67
-#: oc-includes/osclass/controller/user-non-secure.php:456
+#: oc-includes/osclass/controller/user-non-secure.php:464
 msgid "Your current IP is not allowed"
 msgstr ""
 
@@ -1823,177 +1829,177 @@ msgstr ""
 msgid "Error: Attachment has incorrect extension or mime type"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:52
-#: oc-includes/osclass/controller/item.php:122
+#: oc-includes/osclass/controller/item.php:55
+#: oc-includes/osclass/controller/item.php:125
 msgid "Only registered users are allowed to post listings"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:142
+#: oc-includes/osclass/controller/item.php:145
 msgid ""
 "A user with that email address already exists, if it is you, please log in"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:174
+#: oc-includes/osclass/controller/item.php:177
 msgid "Check your inbox to validate your listing"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:176
+#: oc-includes/osclass/controller/item.php:179
 msgid "Your listing has been published"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:240
+#: oc-includes/osclass/controller/item.php:249
 msgid "Sorry, we don't have any listings with that ID"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:295
+#: oc-includes/osclass/controller/item.php:304
 msgid "The listing has been updated"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:325
+#: oc-includes/osclass/controller/item.php:334
 msgid "The listing has been validated"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:327
+#: oc-includes/osclass/controller/item.php:336
 msgid "The listing cannot be validated"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:330
+#: oc-includes/osclass/controller/item.php:339
 msgid "The listing has already been validated"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:357
+#: oc-includes/osclass/controller/item.php:366
 msgid "The listing cannot be deactivated"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:360
+#: oc-includes/osclass/controller/item.php:369
 msgid "The listing has already been deactivated"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:392
-#: oc-includes/osclass/controller/item.php:395
+#: oc-includes/osclass/controller/item.php:401
+#: oc-includes/osclass/controller/item.php:404
 msgid "The listing cannot be renewed"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:409
+#: oc-includes/osclass/controller/item.php:418
 msgid "Your listing has been deleted"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:411
-#: oc-includes/osclass/controller/item.php:419
+#: oc-includes/osclass/controller/item.php:420
+#: oc-includes/osclass/controller/item.php:428
 msgid "The listing you are trying to delete couldn't be deleted"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:510
+#: oc-includes/osclass/controller/item.php:519
 msgid "Sorry, the send to a friend form is disabled"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:560
-#: oc-includes/osclass/controller/item.php:745
+#: oc-includes/osclass/controller/item.php:569
+#: oc-includes/osclass/controller/item.php:754
 msgid "This listing doesn't exist"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:566
-#: oc-includes/osclass/controller/item.php:618
+#: oc-includes/osclass/controller/item.php:575
+#: oc-includes/osclass/controller/item.php:627
 msgid "This listing has expired. You cannot contact the seller."
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:573
-#: oc-includes/osclass/controller/item.php:588
+#: oc-includes/osclass/controller/item.php:582
+#: oc-includes/osclass/controller/item.php:597
 msgid "You cannot contact the seller. Only registered users can."
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:573
+#: oc-includes/osclass/controller/item.php:582
 #, php-format
 msgid "<a href=\"%s\">Click here to sign-in</a>"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:633
+#: oc-includes/osclass/controller/item.php:642
 msgid "We have sent an email to the seller"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:652
+#: oc-includes/osclass/controller/item.php:661
 msgid "Sorry, we could not save your comment. Try again later"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:657
+#: oc-includes/osclass/controller/item.php:666
 msgid "Your comment is awaiting moderation"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:662
+#: oc-includes/osclass/controller/item.php:671
 msgid "Your comment has been approved"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:672
+#: oc-includes/osclass/controller/item.php:681
 msgid "Please type a comment"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:677
+#: oc-includes/osclass/controller/item.php:686
 msgid "Your comment has been marked as spam"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:682
+#: oc-includes/osclass/controller/item.php:691
 msgid "You need to be logged to comment"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:687
+#: oc-includes/osclass/controller/item.php:696
 msgid "Sorry, comments are disabled"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:707
+#: oc-includes/osclass/controller/item.php:716
 msgid "Sorry, replies are disabled"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:712
+#: oc-includes/osclass/controller/item.php:721
 msgid "You need to be logged to reply on comment"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:717
+#: oc-includes/osclass/controller/item.php:726
 msgid "Only the listing owner can reply to comments"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:722
+#: oc-includes/osclass/controller/item.php:731
 msgid "Only a logged-in administrator can reply to comments"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:752
+#: oc-includes/osclass/controller/item.php:761
 msgid "You must be logged in to delete a comment"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:760
+#: oc-includes/osclass/controller/item.php:769
 msgid "The comment doesn't exist"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:765
+#: oc-includes/osclass/controller/item.php:774
 msgid "The comment is not active, you cannot delete it"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:770
+#: oc-includes/osclass/controller/item.php:779
 msgid "The comment was not added by you, you cannot delete it"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:803
+#: oc-includes/osclass/controller/item.php:812
 msgid "The listing has expired. Please renew it in order to make it public"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:810
+#: oc-includes/osclass/controller/item.php:819
 msgid "The listing has not been validated. Validate it to make it public"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:813
+#: oc-includes/osclass/controller/item.php:822
 msgid "The listing is deactivated"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:823
+#: oc-includes/osclass/controller/item.php:832
 msgid "The listing has not been enabled. Enable it to make it public"
 msgstr ""
 
-#: oc-includes/osclass/controller/item.php:826
+#: oc-includes/osclass/controller/item.php:835
 msgid "The listing has been blocked or is awaiting moderation from the admin"
 msgstr ""
 
 #: oc-includes/osclass/controller/login.php:29
 #: oc-includes/osclass/controller/login.php:41
-#: oc-includes/osclass/controller/login.php:215
+#: oc-includes/osclass/controller/login.php:209
 #: oc-includes/osclass/controller/register.php:29
 #: oc-includes/osclass/controller/register.php:55
 #: oc-includes/osclass/controller/user.php:31
@@ -2029,48 +2035,48 @@ msgstr ""
 msgid "The user has been suspended"
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:203
+#: oc-includes/osclass/controller/login.php:197
 msgid "This should never happen"
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:220
+#: oc-includes/osclass/controller/login.php:214
 msgid "User validation is not required"
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:229
-#: oc-includes/osclass/controller/login.php:236
+#: oc-includes/osclass/controller/login.php:223
+#: oc-includes/osclass/controller/login.php:230
 msgid "The link is not valid. It looks like the ID or email may be incorrect."
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:241
+#: oc-includes/osclass/controller/login.php:235
 msgid "This account has been blocked by administrator."
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:246
+#: oc-includes/osclass/controller/login.php:240
 msgid "This account has already been validated."
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:255
+#: oc-includes/osclass/controller/login.php:249
 #, php-format
 msgid "A validation link has been re-sent to your email address %s."
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:259
+#: oc-includes/osclass/controller/login.php:253
 #, php-format
 msgid ""
 "We've recently sent you a validation email. Please check your inbox and spam "
 "folder. You can request a new one in %d minute(s) if you don't receive it."
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:284
+#: oc-includes/osclass/controller/login.php:278
 msgid "We have sent you an email with the instructions to reset your password"
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:289
+#: oc-includes/osclass/controller/login.php:283
 msgid "We were not able to identify you given the information provided"
 msgstr ""
 
-#: oc-includes/osclass/controller/login.php:315
+#: oc-includes/osclass/controller/login.php:309
 #: oc-includes/osclass/controller/user.php:241
 msgid "Password cannot be blank"
 msgstr ""
@@ -2091,11 +2097,11 @@ msgstr ""
 msgid "Your account has already been validated"
 msgstr ""
 
-#: oc-includes/osclass/controller/register.php:124
+#: oc-includes/osclass/controller/register.php:125
 msgid "Your account has been validated"
 msgstr ""
 
-#: oc-includes/osclass/controller/register.php:126
+#: oc-includes/osclass/controller/register.php:127
 msgid "Account validation failed"
 msgstr ""
 
@@ -2245,100 +2251,100 @@ msgstr ""
 msgid "Passwords cannot be empty"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:503
-#: oc-includes/osclass/controller/user-non-secure.php:115
+#: oc-includes/osclass/controller/user.php:504
+#: oc-includes/osclass/controller/user-non-secure.php:117
 msgid "Alert activated"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:505
-#: oc-includes/osclass/controller/user-non-secure.php:117
+#: oc-includes/osclass/controller/user.php:506
+#: oc-includes/osclass/controller/user-non-secure.php:119
 msgid ""
 "Oops! There was a problem trying to activate your alert. Please contact an "
 "administrator"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:534
-#: oc-includes/osclass/controller/user-non-secure.php:141
+#: oc-includes/osclass/controller/user.php:535
+#: oc-includes/osclass/controller/user-non-secure.php:143
 #, php-format
 msgid "This alert was tied to account %s."
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:539
-#: oc-includes/osclass/controller/user-non-secure.php:146
+#: oc-includes/osclass/controller/user.php:540
+#: oc-includes/osclass/controller/user-non-secure.php:148
 msgid "You have successfully unsubscribed from this alert."
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:541
-#: oc-includes/osclass/controller/user-non-secure.php:148
+#: oc-includes/osclass/controller/user.php:542
+#: oc-includes/osclass/controller/user-non-secure.php:150
 msgid "You have been unsubscribed from this alert"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:543
-#: oc-includes/osclass/controller/user-non-secure.php:150
+#: oc-includes/osclass/controller/user.php:544
+#: oc-includes/osclass/controller/user-non-secure.php:152
 msgid ""
 "Oops! There was a problem trying to unsubscribe you. Please contact an "
 "administrator"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:564
+#: oc-includes/osclass/controller/user.php:565
 msgid ""
 "Oops! There was a problem trying to change alert frequency - invalid type. "
 "Please contact an administrator"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:573
+#: oc-includes/osclass/controller/user.php:574
 msgid "Alert frequency has been changed"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:575
+#: oc-includes/osclass/controller/user.php:576
 msgid ""
 "Oops! There was a problem trying to change alert frequency. Please contact "
 "an administrator"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:588
+#: oc-includes/osclass/controller/user.php:589
 msgid "Changing alert expiration is not allowed"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:599
+#: oc-includes/osclass/controller/user.php:600
 msgid ""
 "Oops! There was a problem trying to change alert expiration. Please contact "
 "an administrator"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:601
-#: oc-includes/osclass/controller/user.php:643
-#: oc-includes/osclass/controller/user.php:647
+#: oc-includes/osclass/controller/user.php:602
+#: oc-includes/osclass/controller/user.php:645
+#: oc-includes/osclass/controller/user.php:649
 msgid "Oops! You cannot do that"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:607
+#: oc-includes/osclass/controller/user.php:608
 msgid "Alert expiration has been changed"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:609
+#: oc-includes/osclass/controller/user.php:610
 msgid ""
 "Oops! There was a problem trying to change alert expiration - invalid "
 "operation. Please contact an administrator"
 msgstr ""
 
-#: oc-includes/osclass/controller/user.php:640
+#: oc-includes/osclass/controller/user.php:642
 msgid "Your account has been deleted"
 msgstr ""
 
-#: oc-includes/osclass/controller/user-non-secure.php:81
+#: oc-includes/osclass/controller/user-non-secure.php:83
 msgid "Your email has been changed"
 msgstr ""
 
-#: oc-includes/osclass/controller/user-non-secure.php:461
+#: oc-includes/osclass/controller/user-non-secure.php:469
 msgid "Your email has been sent"
 msgstr ""
 
-#: oc-includes/osclass/core/AdminSecBaseModel.php:42
+#: oc-includes/osclass/core/AdminSecBaseModel.php:49
 msgid "You don't have enough permissions to access this section"
 msgstr ""
 
-#: oc-includes/osclass/core/AdminSecBaseModel.php:64
+#: oc-includes/osclass/core/AdminSecBaseModel.php:97
 msgid "Thank you very much for your donation"
 msgstr ""
 
@@ -2371,16 +2377,16 @@ msgstr ""
 msgid "A report already exists (report #%d)."
 msgstr ""
 
-#: oc-includes/osclass/helpers/hReport.php:1037
-#: oc-includes/osclass/helpers/hReport.php:1041
+#: oc-includes/osclass/helpers/hReport.php:1042
+#: oc-includes/osclass/helpers/hReport.php:1046
 msgid "Your message could not be stored. Please try again later."
 msgstr ""
 
-#: oc-includes/osclass/helpers/hSecurity.php:95
+#: oc-includes/osclass/helpers/hSecurity.php:96
 msgid "Probable invalid request."
 msgstr ""
 
-#: oc-includes/osclass/helpers/hSecurity.php:100
+#: oc-includes/osclass/helpers/hSecurity.php:101
 msgid "Invalid CSRF/Security token."
 msgstr ""
 
@@ -2534,18 +2540,14 @@ msgid ""
 "Your rating has been removed as you already rated this listing %d time(s)"
 msgstr ""
 
-#: oc-includes/osclass/upgrade-funcs.php:1008
+#: oc-includes/osclass/upgrade-funcs.php:1020
 msgid ""
 "Osclass has been updated successfully. <a href=\"https://"
 "forums.osclasspoint.com\">Need more help?</a>"
 msgstr ""
 
-#: oc-includes/osclass/UserActions.php:53
-msgid "The password cannot be empty"
-msgstr ""
-
 #: oc-includes/osclass/UserActions.php:65
-#: oc-includes/osclass/UserActions.php:201
+#: oc-includes/osclass/UserActions.php:204
 msgid "The name cannot be empty"
 msgstr ""
 
@@ -2553,11 +2555,11 @@ msgstr ""
 msgid "Username is already taken"
 msgstr ""
 
-#: oc-includes/osclass/UserActions.php:195
+#: oc-includes/osclass/UserActions.php:198
 #, php-format
 msgid "This email is already used by %s"
 msgstr ""
 
-#: oc-includes/osclass/utils.php:1576
+#: oc-includes/osclass/utils.php:1749
 msgid "Empty server response"
 msgstr ""

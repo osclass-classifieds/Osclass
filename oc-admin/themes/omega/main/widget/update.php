@@ -31,7 +31,7 @@ if(isset($prepare['date']) && strtotime('-3 day') < strtotime($prepare['date']) 
 }
 
 $updatedata = osc_sanitize_feed($updatedata);
-$s_version = $updatedata['version_string'];
+$s_version = isset($updatedata['version_string']) ? $updatedata['version_string'] : '';
 
 $latest = true;
 if($s_version <> '') {

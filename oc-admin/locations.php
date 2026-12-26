@@ -565,7 +565,7 @@ class CAdminLocations extends AdminSecBaseModel {
 
         $existing_locations = $mCountries->listNames();
         $a_external_locations_list = osc_file_get_contents_json(osc_get_locations_json_url());
-        $a_external_locations_list = $a_external_locations_list['children'];
+        $a_external_locations_list = (isset($a_external_locations_list['children']) && is_array($a_external_locations_list['children']) ? $a_external_locations_list['children'] : array());   // no list when the server was not reached
 
         // IDEA: This probably can be improved.
         foreach($a_external_locations_list as $key => $location) {

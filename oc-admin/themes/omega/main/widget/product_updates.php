@@ -64,5 +64,5 @@ $list = isset($updates['updates']) ? $updates['updates'] : array();
 <?php } ?>
 
 <div class="foot">
-  <a href="<?php echo $updates['link_all']; ?>"><?php _e('All updates'); ?></a>
+  <a href="<?php echo isset($updates['link_all']) ? $updates['link_all'] : 'https://osclasspoint.com/search'; ?>"><?php _e('All updates'); ?></a>
 </div>

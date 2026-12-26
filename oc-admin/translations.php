@@ -463,25 +463,6 @@ class CAdminTranslations extends AdminSecBaseModel {
         $url = osc_share_translation_url(Params::getParam('language'), Params::getParam('type'), Params::getParam('plugin'), Params::getParam('theme'));
 
         if(testCurl()) {
-          $ch = curl_init();
-          curl_setopt($ch, CURLOPT_URL, $url);
-          @curl_setopt($ch, CURLOPT_CONNECTTIMEOUT_MS, 10000);
-          curl_setopt($ch, CURLOPT_USERAGENT, Params::getServerParam('HTTP_USER_AGENT') . ' Osclass (v.' . osc_version() . ')');
-
-          if(!defined('CURLOPT_RETURNTRANSFER')) {
-            define('CURLOPT_RETURNTRANSFER', 1);
-          }
-
-          @curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
-          curl_setopt($ch, CURLOPT_REFERER, osc_base_url());
-          curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-          curl_setopt($ch, CURLOPT_HTTPHEADER, osc_req_headers());
-
-          if(stripos($url, 'https') !== false) {
-            curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-            curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
-          }
-
           $post = array(
             'domain' => osc_get_parent_domain(),
             'site_email' => osc_contact_email(),
@@ -491,14 +472,12 @@ class CAdminTranslations extends AdminSecBaseModel {
             'file' => curl_file_create($zip_path)
           );
 
-          curl_setopt($ch, CURLOPT_POST, 1);
-          curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
-
-          $response = curl_exec($ch);
+          $request = osc_curl_request($url, $post);
+          $response = $request['body'];
           @unlink($zip_path);
 
-          if($errno = curl_errno($ch)) {
-            $error_message = curl_strerror($errno);
+          if($errno = $request['errno']) {
+            $error_message = osc_esc_html($request['error']);
             osc_add_flash_error_message(sprintf(_m('There was problem sending translation (cURL issue): [%s] %s'), $errno, $error_message), 'admin');
             $this->redirectTo(osc_admin_base_url(true) . '?page=translations&action=edit&language=' . Params::getParam('language') . '&type=' . Params::getParam('type') . '&section=' . Params::getParam('section') . '&theme=' . Params::getParam('theme') . '&plugin=' . Params::getParam('plugin'));
           }

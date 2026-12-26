@@ -31,6 +31,9 @@ if(isset($prepare['date']) && strtotime('-3 day') < strtotime($prepare['date']) 
 }
 
 $products = osc_sanitize_feed($products);
+
+// no answer = list of error texts, not of products
+$products = (is_array($products) ? array_filter($products, 'is_array') : array());
 ?>
 
 <?php if(!is_array($products) || count($products) <= 0) { ?>

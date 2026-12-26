@@ -167,3 +167,5 @@ oc-includes/vendor/**/*.md
 
 dist/
 node_modules/
+# Public CA list (curl.se/ca), part of the release zip only
+/oc-includes/osclass/cacert.pem
