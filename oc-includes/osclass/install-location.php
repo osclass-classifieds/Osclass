@@ -149,7 +149,7 @@ function basic_info() {
   $mail->Subject = 'Osclass successfully installed!';
   $mail->addAddress(Params::getParam('email'), 'Osclass administrator');
   $mail->Body = $body;
-  $mail->AltBody = $body;
+  $mail->AltBody = osc_html_to_text($body);
 
   try {
     $mail->send();

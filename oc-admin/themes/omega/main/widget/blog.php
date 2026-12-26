@@ -32,6 +32,9 @@ if(isset($prepare['date']) && strtotime('-3 day') < strtotime($prepare['date']) 
 
 $articles = osc_sanitize_feed($articles);
 
+// no answer = list of error texts, not of articles
+$articles = (is_array($articles) ? array_filter($articles, 'is_array') : array());
+
 if(is_array($articles)) {
   $articles = array_slice($articles, 0, 5);
 }

@@ -839,6 +839,12 @@ function osc_sendMail($params, $type = '') {
     return false;
   }
 
+  // Plain text part, made of the final email when the sender did not write its own (core emails repeat the HTML there)
+  if($mail instanceof PHPMailer && $mail->ContentType != 'text/plain' && trim((string)$mail->AltBody) == '') {
+    $text = (isset($params['alt_body']) && is_string($params['alt_body']) && trim($params['alt_body']) != '' && $params['alt_body'] !== $params['body'] ? $params['alt_body'] : (string)$mail->Body);
+    $mail->AltBody = (preg_match('/<\/?[a-z][a-z0-9]*[\s\/>]/i', $text) ? osc_html_to_text($text) : $text);
+  }
+
   osc_run_hook('before_send_email', $params, $mail, $type);
 
   // Send email!
@@ -857,6 +863,21 @@ function osc_sendMail($params, $type = '') {
   osc_run_hook('after_send_email', $params, $mail);
 
   return true;
+}
+
+
+// HTML of an email as plain text: line breaks and list items stay, a link shows its address
+function osc_html_to_text($html) {
+  $text = preg_replace('/<(style|script|head|title)\b.*?<\/\1>/is', '', (string)$html);
+  $text = preg_replace_callback('/<a\b[^>]*?href\s*=\s*(["\'])(.*?)\1[^>]*>(.*?)<\/a>/is', function($m) {
+    $name = trim(strip_tags($m[3]));
+    $url = preg_replace('/^mailto:/i', '', $m[2]);
+    return ($name == '' || html_entity_decode($name, ENT_QUOTES, 'UTF-8') == html_entity_decode($url, ENT_QUOTES, 'UTF-8') ? $url : $name . ' (' . $url . ')');
+  }, (string)$text);
+  $text = preg_replace(array('/\s+/u', '/<br\s*\/?>/i', '/<li\b[^>]*>/i', '/<\/(p|div|h[1-6]|table|ul|ol|blockquote)>/i', '/<\/(tr|li)>/i', '/<\/t[dh]>/i'), array(' ', "\n", '- ', "\n\n", "\n", ' '), (string)$text);
+  $text = html_entity_decode(strip_tags((string)$text), ENT_QUOTES, 'UTF-8');
+
+  return trim((string)preg_replace(array('/[ \t\x{A0}]+/u', '/ ?\n ?/', '/\n{3,}/'), array(' ', "\n", "\n\n"), $text));
 }
 
 
@@ -1359,7 +1380,7 @@ function is_hex($hex) {
  * @since 3.0
  */
 function processResponse($content) {
-  $res = explode("\r\n\r\n", $content);
+  $res = explode("\r\n\r\n", $content, 2);
   $headers = $res[0];
   $body = isset($res[1]) ? $res[1] : '';
 
@@ -1396,41 +1417,70 @@ function processHeaders($headers) {
 
 
 /**
- * Download file using fsockopen
+ * Download file using fsockopen, used only when cURL is not available
  *
  * @param string $sourceFile
  * @param mixed  $fileout
  *
  * @param null   $post_data
+ * @param int    $redirects how many redirects may be followed
+ * @param bool   $strict    certificate must be valid, set when the request started at OsclassPoint or Osclass
  *
  * @return bool|string
  * @since 3.0
  */
-function download_fsockopen($sourceFile, $fileout = null, $post_data = null) {
+function download_fsockopen($sourceFile, $fileout = null, $post_data = null, $redirects = 5, $strict = false) {
   // parse URL
   $aUrl = parse_url($sourceFile);
+
+  if(!is_array($aUrl) || (isset($aUrl['scheme']) && !in_array(strtolower($aUrl['scheme']), array('http', 'https')))) {
+    return false;
+  }
+
   $host = (isset($aUrl['host']) ? $aUrl['host'] : 'localhost');
-  $headers = osc_req_headers();
+  $https = (isset($aUrl['scheme']) && strtolower($aUrl['scheme']) == 'https');
+  $port = (isset($aUrl['port']) ? (int)$aUrl['port'] : ($https ? 443 : 80));
+  $strict = ($strict || osc_is_market_url($sourceFile));
+  $headers = osc_req_headers($sourceFile);
 
   if('localhost' === strtolower($host)) {
     $host = '127.0.0.1';
   }
 
-  $link = $aUrl['path'] . (isset($aUrl['query']) ? '?' . $aUrl['query'] : '');
+  $link = (isset($aUrl['path']) ? $aUrl['path'] : '/') . (isset($aUrl['query']) ? '?' . $aUrl['query'] : '');
+  $fp = false;
 
-  if(empty($link)) {
-    $link .= '/';
+  if($https && !function_exists('stream_socket_client')) {   // some hosts disable it, and fsockopen cannot be told what to check
+    return false;
+  } else if($https) {
+    // same order as in osc_curl_request(): CA list of the server, CA list of Osclass, no check
+    $checks = array(array(), array('cafile' => dirname(__FILE__) . '/cacert.pem'));
+    if(!$strict) {
+      $checks[] = array('verify_peer' => false);
+    }
+
+    foreach($checks as $check) {
+      $context = stream_context_create(array('ssl' => array_merge(array('verify_peer' => true, 'verify_peer_name' => true, 'peer_name' => $aUrl['host']), $check)));
+      $fp = @stream_socket_client('ssl://' . $host . ':' . $port, $errno, $errstr, 30, STREAM_CLIENT_CONNECT, $context);
+
+      // an error number means that the server was not reached, the certificate was not the reason
+      if($fp || $errno != 0) {
+        break;
+      }
+    }
+  } else {
+    $fp = @fsockopen($host, $port, $errno, $errstr, 30);
   }
-
-  $fp = @fsockopen($host, 80, $errno, $errstr, 30);
 
   if(!$fp) {
     return false;
   }
 
+  $ip = trim(preg_replace('/:\d+$/', '', (string)@stream_socket_get_name($fp, true)), '[]');
+  $post = ($post_data != null && is_array($post_data) ? http_build_query($post_data) : '');
   $ua = Params::getServerParam('HTTP_USER_AGENT') . ' Osclass (v.' . osc_version() . ')';
-  $out = ($post_data != null && is_array($post_data) ? 'POST' : 'GET') . " $link HTTP/1.1\r\n";
-  $out .= "Host: $host\r\n";
+  $out = ($post != '' ? 'POST' : 'GET') . " $link HTTP/1.1\r\n";
+  $out .= "Host: $host" . ($port != ($https ? 443 : 80) ? ":$port" : '') . "\r\n";
   $out .= "User-Agent: $ua\r\n";
   $out .= "Connection: Close\r\n";
 
@@ -1438,11 +1488,11 @@ function download_fsockopen($sourceFile, $fileout = null, $post_data = null) {
     $out .= implode("\r\n", $headers) . "\r\n";
   }
 
-  $out .= "\r\n";
-
-  if($post_data != null && is_array($post_data)) {
-    $out .= http_build_query($post_data);
+  if($post != '') {
+    $out .= "Content-Type: application/x-www-form-urlencoded\r\nContent-Length: " . strlen($post) . "\r\n";
   }
+
+  $out .= "\r\n" . $post;
 
   fwrite($fp, $out);
 
@@ -1453,47 +1503,172 @@ function download_fsockopen($sourceFile, $fileout = null, $post_data = null) {
 
   fclose($fp);
 
-  // check redirections ?
-  // if(redirections) then do request again
   $aResult = processResponse($contents);
   $headers = processHeaders($aResult['headers']);
 
-  $location = @$headers['location'];
-  if(isset($location) && $location != '') {
-    $aUrl = parse_url($headers['location']);
-
-    $host = $aUrl['host'];
-    if('localhost' === strtolower($host)) {
-      $host = '127.0.0.1';
+  $location = (isset($headers['location']) ? trim($headers['location']) : '');
+  if($location != '') {
+    if(strpos($location, '//') === 0) {
+      $location = ($https ? 'https:' : 'http:') . $location;
+    } else if(strpos($location, '/') === 0) {
+      $location = ($https ? 'https://' : 'http://') . $aUrl['host'] . (isset($aUrl['port']) ? ':' . $aUrl['port'] : '') . $location;
     }
 
-    $requestPath = $aUrl['path'] . (isset($aUrl['query']) ? '?' . $aUrl['query'] : '');
-
-    if(empty($requestPath)) {
-      $requestPath .= '/';
-    }
-
-    download_fsockopen($host, $requestPath, $fileout);
-  } else {
-    $body = $aResult['body'];
-    $transferEncoding = @$headers['transfer-encoding'];
-    if($transferEncoding === 'chunked') {
-      $body = http_chunked_decode($aResult['body']);
-    }
-    if($fileout != null) {
-      $ff = @fopen($fileout, 'wb+');
-      if($ff !== false) {
-        fwrite($ff, $body);
-        fclose($ff);
-
-        return true;
-      }
-
+    if($redirects <= 0 || !osc_redirect_allowed($location, $ip, $strict)) {
       return false;
     }
 
-    return $body;
+    // like browsers and cURL do: posted data are not repeated after a usual redirect
+    return download_fsockopen($location, $fileout, null, $redirects - 1, $strict);
   }
+
+  $body = $aResult['body'];
+  $transferEncoding = @$headers['transfer-encoding'];
+  if($transferEncoding === 'chunked') {
+    $body = http_chunked_decode($aResult['body']);
+  }
+  if($fileout != null) {
+    $ff = @fopen($fileout, 'wb+');
+    if($ff !== false) {
+      fwrite($ff, $body);
+      fclose($ff);
+
+      return true;
+    }
+
+    return false;
+  }
+
+  return $body;
+}
+
+
+// https address of OsclassPoint or Osclass. Compared with the start of the address up to its path, so a name that only contains or imitates these hosts does not pass
+function osc_is_market_url($url) {
+  return (is_string($url) && preg_match('#^https://([a-z0-9-]+\.)*(osclasspoint|osclass-classifieds)\.com(:443)?(/|$)#iD', $url) === 1);
+}
+
+
+/**
+ * Decide if redirect can be followed: http and https only, OsclassPoint and Osclass (strict) never to http,
+ * and an address in the internet must not lead into the internal network of the server.
+ * Internal addresses called directly are allowed (intranets, own site, services on the same server).
+ *
+ * @param string $url     target of the redirect
+ * @param string $from_ip IP of the server that sent the redirect
+ * @param bool   $strict
+ *
+ * @return bool
+ */
+function osc_redirect_allowed($url, $from_ip, $strict = false) {
+  if(!preg_match('#^http(s)?://#i', (string)$url, $matches) || ($strict && !isset($matches[1]))) {
+    return false;
+  }
+
+  $public = FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE;
+  if(!filter_var($from_ip, FILTER_VALIDATE_IP, $public)) {
+    return true;
+  }
+
+  $host = trim((string)parse_url($url, PHP_URL_HOST), '[]');
+  $ips = (filter_var($host, FILTER_VALIDATE_IP) ? array($host) : ($host != '' && function_exists('gethostbynamel') ? @gethostbynamel($host) : false));
+
+  if(!is_array($ips)) {
+    return false;
+  }
+
+  foreach($ips as $ip) {
+    if(!filter_var($ip, FILTER_VALIDATE_IP, $public)) {
+      return false;
+    }
+  }
+
+  return true;
+}
+
+
+/**
+ * Request by cURL. Redirects are followed here and not by cURL, so every address gets its own headers and certificate check.
+ *
+ * @param string       $url
+ * @param string|array $post_data
+ * @param int          $time_limit_ms time limit to connect
+ * @param resource     $fp            file to write the response to
+ *
+ * @return array body (false on error), http_code, errno, error
+ */
+function osc_curl_request($url, $post_data = null, $time_limit_ms = 10000, $fp = null) {
+  $strict = false;
+
+  for($i = 0; $i <= 5; $i++) {
+    $market = osc_is_market_url($url);
+    $strict = ($strict || $market);
+
+    // Certificate is checked by the CA list of the server and, when this one is missing or old, by the CA list of Osclass.
+    // Without check only other hosts (own certificates in intranets), never OsclassPoint and Osclass: API key and packages to install
+    foreach(($strict ? array('server', 'osclass') : array('server', 'osclass', 'none')) as $check) {
+      if($fp) {
+        ftruncate($fp, 0);
+        rewind($fp);
+      }
+
+      $ch = curl_init();
+      curl_setopt($ch, CURLOPT_URL, (string)$url);
+      curl_setopt($ch, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+      @curl_setopt($ch, CURLOPT_FOLLOWLOCATION, false);
+      @curl_setopt($ch, CURLOPT_CONNECTTIMEOUT_MS, $time_limit_ms);
+      curl_setopt($ch, CURLOPT_USERAGENT, Params::getServerParam('HTTP_USER_AGENT') . ' Osclass (v.' . osc_version() . ')');
+      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, ($check != 'none'));
+      curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
+
+      if($check == 'osclass') {
+        curl_setopt($ch, CURLOPT_CAINFO, dirname(__FILE__) . '/cacert.pem');
+      }
+
+      if($market) {
+        curl_setopt($ch, CURLOPT_REFERER, osc_base_url());
+        curl_setopt($ch, CURLOPT_HTTPHEADER, osc_req_headers($url));
+      }
+
+      if($post_data != null) {
+        curl_setopt($ch, CURLOPT_POST, 1);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, $post_data);
+      }
+
+      if($fp) {
+        curl_setopt($ch, CURLOPT_FILE, $fp);
+      } else {
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
+      }
+
+      $result = array('body' => curl_exec($ch), 'http_code' => (int)curl_getinfo($ch, CURLINFO_HTTP_CODE), 'errno' => curl_errno($ch), 'error' => curl_error($ch));
+      $redirect = (string)curl_getinfo($ch, CURLINFO_REDIRECT_URL);
+      $ip = (string)curl_getinfo($ch, CURLINFO_PRIMARY_IP);
+      if(PHP_VERSION_ID < 80000) { curl_close($ch); }   // no effect since PHP 8.0, deprecated in 8.5
+
+      // next try only for a certificate that was not accepted (51, 60) or a CA list that was not readable (77)
+      if(!in_array($result['errno'], array(51, 60, 77))) {
+        break;
+      }
+    }
+
+    if($result['errno'] != 0 || $redirect == '') {
+      return $result;
+    }
+
+    if(!osc_redirect_allowed($redirect, $ip, $strict)) {
+      break;
+    }
+
+    // like browsers and cURL do: posted data are repeated after 307 and 308 only, and data for OsclassPoint and Osclass never go elsewhere
+    if(!in_array($result['http_code'], array(307, 308)) || ($market && !osc_is_market_url($redirect))) {
+      $post_data = null;
+    }
+
+    $url = $redirect;
+  }
+
+  return array('body' => false, 'http_code' => $result['http_code'], 'errno' => 47, 'error' => 'Redirect was not followed');
 }
 
 
@@ -1514,27 +1689,10 @@ function osc_downloadFile($sourceFile, $downloadedFile, $post_data = null) {
     $fp = @fopen(osc_content_path() . 'downloads/' . $downloadedFile, 'wb+');
 
     if($fp) {
-      $ch = curl_init($sourceFile);
-
-      @curl_setopt($ch, CURLOPT_CONNECTTIMEOUT, 5);
-      curl_setopt($ch, CURLOPT_USERAGENT, Params::getServerParam('HTTP_USER_AGENT') . ' Osclass (v.' . osc_version() . ')');
-      curl_setopt($ch, CURLOPT_FILE, $fp);
-      @curl_setopt($ch, CURLOPT_FOLLOWLOCATION, true);
-      curl_setopt($ch, CURLOPT_REFERER, osc_base_url());
-
-      if(stripos($sourceFile, 'https') !== false) {
-        curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-        curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
-      }
-      if($post_data != null) {
-        curl_setopt($ch, CURLOPT_POST, 1);
-        curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($post_data));
-      }
-
-      curl_exec($ch);
+      $response = osc_curl_request($sourceFile, ($post_data != null ? http_build_query($post_data) : null), 5000, $fp);
       fclose($fp);
 
-      return true;
+      return ($response['body'] !== false);
     }
 
     return false;
@@ -1542,9 +1700,8 @@ function osc_downloadFile($sourceFile, $downloadedFile, $post_data = null) {
 
   if(testFsockopen()) { // test curl/fsockopen
     $downloadedFile = osc_content_path() . 'downloads/' . $downloadedFile;
-    download_fsockopen($sourceFile, $downloadedFile);
 
-    return true;
+    return (download_fsockopen($sourceFile, $downloadedFile, $post_data) !== false);
   }
 
   return false;
@@ -1559,45 +1716,16 @@ function osc_downloadFile($sourceFile, $downloadedFile, $post_data = null) {
 function osc_file_get_contents($url, $post_data = '', $time_limit_ms = 0, $format = '') {
   $response = null;
   $http_code = null;
-  $body = null;
+  $error = '';
 
   $post_data = ($post_data == '' ? null : $post_data);
   $time_limit_ms = ($time_limit_ms > 0 ? $time_limit_ms : 10000);
 
   if(testCurl()) {
-    $ch = curl_init();
-
-    curl_setopt($ch, CURLOPT_URL, $url);
-    @curl_setopt($ch, CURLOPT_CONNECTTIMEOUT_MS, $time_limit_ms);
-    curl_setopt($ch, CURLOPT_USERAGENT, Params::getServerParam('HTTP_USER_AGENT') . ' Osclass (v.' . osc_version() . ')');
-
-    if(!defined('CURLOPT_RETURNTRANSFER')) {
-      define('CURLOPT_RETURNTRANSFER', 1);
-    }
-
-    @curl_setopt($ch, CURLOPT_FOLLOWLOCATION, 1);
-    curl_setopt($ch, CURLOPT_REFERER, osc_base_url());
-    curl_setopt($ch, CURLOPT_RETURNTRANSFER, 1);
-    curl_setopt($ch, CURLOPT_HTTPHEADER, osc_req_headers());
-
-    if(stripos($url, 'https') !== false) {
-      curl_setopt($ch, CURLOPT_SSL_VERIFYPEER, false);
-      curl_setopt($ch, CURLOPT_SSL_VERIFYHOST, 2);
-    }
-
-    if($post_data != null) {
-      curl_setopt($ch, CURLOPT_POST, 1);
-      curl_setopt($ch, CURLOPT_POSTFIELDS, http_build_query($post_data));
-    }
-
-    $response = curl_exec($ch);
-    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-    $header_size = curl_getinfo($ch, CURLINFO_HEADER_SIZE);
-    $headers = substr($response, 0, $header_size);
-    $body = substr($response, $header_size);
-
-    // print_r($response); exit;
-    //echo '<p><strong>' . sprintf(__('Load took %s seconds'), round(@curl_getinfo($ch)['total_time'], 2)) . '</strong></p>';
+    $request = osc_curl_request($url, ($post_data != null ? http_build_query($post_data) : null), $time_limit_ms);
+    $response = $request['body'];
+    $http_code = $request['http_code'];
+    $error = $request['error'];
 
   } elseif(testFsockopen()) {
     $response = download_fsockopen($url, null, $post_data);
@@ -1614,13 +1742,13 @@ function osc_file_get_contents($url, $post_data = '', $time_limit_ms = 0, $forma
     }
 
     // Json is invalid, add some additional info
-    $msg = osc_esc_html(trim(preg_replace('/\s+/', ' ', (strip_tags((string)($body != '' ? $body : $response))))));
+    $msg = osc_esc_html(trim(preg_replace('/\s+/', ' ', (strip_tags((string)($response != '' ? $response : $error))))));
 
     $output = array(
       'status' => 'ERR',
       'message' => '[' . $http_code . '] ' . ($msg != '' ? $msg : _m('Empty server response')),
       'httpcode' => $http_code,
-      'body' => $body,
+      'body' => $response,
       'response' => $response,
       'json_error_code' => json_last_error(),
       'json_error_message' => json_last_error_msg()
@@ -1639,10 +1767,14 @@ function osc_file_get_contents_json($url, $post_data = '', $time_limit_ms = 0) {
 }
 
 
-// Create headers for osclass requests
-function osc_req_headers() {
+// Create headers for osclass requests. They hold the API key, contact email, visitor IP and site address, so any other address than OsclassPoint and Osclass gets none
+function osc_req_headers($url = '') {
+  if(!osc_is_market_url($url)) {
+    return array();
+  }
+
   $headers = array(
-    'X-Request-Id: ' . osc_csrfguard_generate_token(),      // bin2hex(random_bytes(8))
+    'X-Request-Id: ' . md5('osclass-request' . osc_csrfguard_generate_token()),      // same for all requests of a visit, the token itself stays on the site
     'X-Api-Version: 3.0',
     'X-Api-Key: ' . rawurlencode((string)osc_get_preference('osclasspoint_api_key', 'osclass')),
     'X-Email: ' . rawurlencode((string)osc_contact_email()),

@@ -488,7 +488,7 @@ osc_current_admin_theme_path('parts/header.php');
         <label for="location" class="import-label"><?php _e('Import a location'); ?>: </label>
         <div class="row">
           <?php $locations = View::newInstance()->_get('aLocations'); ?>
-          <?php if(count($locations)) { ?>
+          <?php if(is_array($locations) && count($locations) > 0) { ?>
             <select name="location" id="location" required>
               <option value=""><?php _e("Select an option"); ?>
               <?php foreach($locations as $location) { ?>
