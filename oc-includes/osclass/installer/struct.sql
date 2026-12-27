@@ -110,7 +110,8 @@ CREATE TABLE /*TABLE_PREFIX*/t_city_area (
   FOREIGN KEY (fk_c_country_code) REFERENCES /*TABLE_PREFIX*/t_country (pk_c_code)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET 'utf8mb4' COLLATE 'utf8mb4_unicode_ci';
 
-CREATE TABLE /*TABLE_PREFIX*/t_widget (
+/* Two spaces after CREATE are intended at t_widget and t_widget_description: the updater of 8.0.x then skips both, upgrade-funcs.php changes them on old sites */
+CREATE  TABLE /*TABLE_PREFIX*/t_widget (
   pk_i_id INT(10) UNSIGNED NOT NULL AUTO_INCREMENT,
   s_description VARCHAR(40) NOT NULL,
   s_internal_name VARCHAR(50) NOT NULL,
@@ -127,7 +128,7 @@ CREATE TABLE /*TABLE_PREFIX*/t_widget (
   INDEX idx_s_location (s_location, i_order)
 ) ENGINE=InnoDB DEFAULT CHARACTER SET 'utf8mb4' COLLATE 'utf8mb4_unicode_ci';
 
-CREATE TABLE /*TABLE_PREFIX*/t_widget_description (
+CREATE  TABLE /*TABLE_PREFIX*/t_widget_description (
   fk_i_widget_id INT(10) UNSIGNED NOT NULL,
   fk_c_locale_code CHAR(5) NOT NULL,
   s_content MEDIUMTEXT NULL,

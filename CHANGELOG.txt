@@ -15,6 +15,7 @@ Osclass 8.4.1
 - The API key, contact email and site address are no longer sent to any server other than OsclassPoint and Osclass. The market, updates and the API key check verify the certificate of these servers, and a list of trusted certificates is included for hosts that have none or an old one.
 - An invalid email address no longer stops the page when an email is sent. Emails now also contain a plain text version.
 - Backoffice: lists open again after a wrong page size, several alerts can be deleted one after another, the cron warning shows only when the hourly cron really stopped, the Locations page opens even when the list of countries cannot be loaded, and the news and products on the dashboard no longer end with an error when OsclassPoint does not answer.
+- One-click upgrade from the backoffice works from every version since 8.0.0, and widget texts are kept on sites installed before 8.2.0.
 - Installer: "Create DB" no longer ends with an error.
 - Fewer warnings in the log on PHP 8.5 and 8.6.
 - After updating, check your administrator accounts, plugins and themes and remove anything you do not recognize.

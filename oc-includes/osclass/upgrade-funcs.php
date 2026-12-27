@@ -1,7 +1,13 @@
 <?php
 if(!defined('ABS_PATH')) exit('ABS_PATH is not loaded. Direct access is not allowed.');
 
+// IMPORTANT: one-click upgrade and auto-upgrade run this file inside of the OLD version: old functions, classes and constants are already loaded, only this file is new.
+// Use only what exists since 8.0.0. Anything newer must be written out here or stand behind function_exists() / defined().
+
 set_time_limit(0);
+
+// 8.0.0 and 8.0.1 do not switch this off, on PHP 8.1+ each "already exists" of the database would stop the upgrade
+mysqli_report(MYSQLI_REPORT_OFF);
 
 error_log(' ------- START upgrade-funcs ------- ');
 
@@ -18,7 +24,7 @@ if(!defined('OC_CONTENT_FOLDER')) { define('OC_CONTENT_FOLDER', 'oc-content'); }
 
 $updated_version = '100';
 
-if(!defined('AUTO_UPGRADE') && UPGRADE_SKIP_DB === false) {
+if(!defined('AUTO_UPGRADE') && defined('UPGRADE_SKIP_DB') && UPGRADE_SKIP_DB === false) {   // constant is known since 8.1.0
   $error_queries = array();
 
   if(file_exists(osc_lib_path() . 'osclass/installer/struct.sql')) {
@@ -704,6 +710,19 @@ if($current_version < 831) {
   $updated_version = 831;       // Version 8.3.1
 }
 
+// Table with widget texts. Language code must have the charset of t_locale (utf8 on sites installed before 8.2.0), else the table cannot be created
+$locale_column = $comm->query(sprintf("SHOW FULL COLUMNS FROM %st_locale WHERE Field = 'pk_c_code'", DB_TABLE_PREFIX));
+$locale_column = ($locale_column ? $locale_column->row() : array());
+$locale_charset = (isset($locale_column['Collation']) && $locale_column['Collation'] != '' ? 'CHARACTER SET ' . strtok($locale_column['Collation'], '_') . ' COLLATE ' . $locale_column['Collation'] : '');
+$widget_table_sql = sprintf("CREATE TABLE IF NOT EXISTS %st_widget_description (
+  fk_i_widget_id INT(10) UNSIGNED NOT NULL,
+  fk_c_locale_code CHAR(5) %s NOT NULL,
+  s_content MEDIUMTEXT NULL,
+  PRIMARY KEY (fk_i_widget_id, fk_c_locale_code),
+  FOREIGN KEY (fk_i_widget_id) REFERENCES %st_widget (pk_i_id),
+  FOREIGN KEY (fk_c_locale_code) REFERENCES %st_locale (pk_c_code)
+) ENGINE=InnoDB DEFAULT CHARACTER SET 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'", DB_TABLE_PREFIX, $locale_charset, DB_TABLE_PREFIX, DB_TABLE_PREFIX);
+
 if($current_version < 840) {
   // Former 8.3.2 changes (no 8.3.2 release - shipped in 8.4.0)
   $comm->query(sprintf("INSERT INTO %st_preference VALUES ('osclass', 'cleanup_threshold_days', 14, 'INTEGER')", DB_TABLE_PREFIX));
@@ -933,19 +952,24 @@ if($current_version < 840) {
   // Reports email templates (2 variable templates)
   $email_report_admin_text = '<p>Hi admin,</p><p>{REPORT_MESSAGE}</p><p><b>Report #{REPORT_ID}</b><br /><b>Type:</b> {REPORT_TYPE}<br /><b>Reason:</b> {REPORT_REASON}<br /><b>Status:</b> {REPORT_STATUS}<br /><b>Reported:</b> {REPORTED_TITLE}<br /><b>Reporter:</b> {REPORTER_NAME}</p><p>{REPORT_COMMENT}</p>{REPORT_REPLY}<p>{REPORT_ADMIN_LINK}</p><p>Regards,</p><p>{WEB_LINK}</p>';
   $email_report_user_text = '<p>Hi {USER_NAME},</p><p>{REPORT_MESSAGE}</p><p><b>Report #{REPORT_ID}</b><br /><b>Type:</b> {REPORT_TYPE}<br /><b>Reason:</b> {REPORT_REASON}<br /><b>Status:</b> {REPORT_STATUS}<br /><b>Reported:</b> {REPORTED_TITLE}</p><p>{REPORT_COMMENT}</p>{REPORT_REPLY}<p>{REPORT_LINK}</p><p>Regards,</p><p>{WEB_LINK}</p>';
-  osc_email_template_delete('email_report_admin');
-  osc_email_template_delete('email_report_user');
-  osc_email_template_create('email_report_admin', '{WEB_TITLE} - {REPORT_EVENT}', $email_report_admin_text);
-  osc_email_template_create('email_report_user', '{WEB_TITLE} - {REPORT_EVENT}', $email_report_user_text);
 
-  $comm->query(sprintf("CREATE TABLE IF NOT EXISTS %st_widget_description (
-  fk_i_widget_id INT(10) UNSIGNED NOT NULL,
-  fk_c_locale_code CHAR(5) NOT NULL,
-  s_content MEDIUMTEXT NULL,
-  PRIMARY KEY (fk_i_widget_id, fk_c_locale_code),
-  FOREIGN KEY (fk_i_widget_id) REFERENCES %st_widget (pk_i_id),
-  FOREIGN KEY (fk_c_locale_code) REFERENCES %st_locale (pk_c_code)
-) ENGINE=InnoDB DEFAULT CHARACTER SET 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'", DB_TABLE_PREFIX, DB_TABLE_PREFIX, DB_TABLE_PREFIX));
+  // osc_email_template_create() is known since 8.3.1 only
+  foreach(array('email_report_admin' => $email_report_admin_text, 'email_report_user' => $email_report_user_text) as $email_name => $email_text) {
+    $email_page = Page::newInstance()->findByInternalName($email_name);
+
+    if(isset($email_page['pk_i_id'])) {
+      Page::newInstance()->deleteByPrimaryKey($email_page['pk_i_id']);
+    }
+
+    $email_data = array();
+    foreach(OSCLocale::newInstance()->listAll() as $email_locale) {
+      $email_data[$email_locale['pk_c_code']] = array('s_title' => '{WEB_TITLE} - {REPORT_EVENT}', 's_text' => $email_text);
+    }
+
+    Page::newInstance()->insert(array('s_internal_name' => $email_name, 'b_indelible' => '1'), $email_data);
+  }
+
+  $comm->query($widget_table_sql);
   $comm->query(sprintf("ALTER TABLE %st_widget ADD COLUMN s_code MEDIUMTEXT NULL AFTER e_kind", DB_TABLE_PREFIX));
   $comm->query(sprintf("ALTER TABLE %st_widget ADD COLUMN s_internal_name VARCHAR(50) NULL AFTER s_description", DB_TABLE_PREFIX));
   $comm->query(sprintf("ALTER TABLE %st_widget ADD COLUMN s_device_visibility VARCHAR(10) NOT NULL DEFAULT 'all' AFTER s_code", DB_TABLE_PREFIX));
@@ -963,7 +987,12 @@ if($current_version < 840) {
   $comm->query(sprintf("UPDATE %st_widget SET s_internal_name = CONCAT('widget-', pk_i_id) WHERE s_internal_name IS NULL OR s_internal_name = ''", DB_TABLE_PREFIX));
   $comm->query(sprintf("ALTER TABLE %st_widget MODIFY s_internal_name VARCHAR(50) NOT NULL", DB_TABLE_PREFIX));
   $comm->query(sprintf("ALTER TABLE %st_widget ADD UNIQUE INDEX uk_s_internal_name (s_internal_name)", DB_TABLE_PREFIX));
-  $comm->query(sprintf("ALTER TABLE %st_widget DROP COLUMN s_content", DB_TABLE_PREFIX));
+
+  // old texts are removed only when they are safe in the new table
+  if($comm->query(sprintf("SELECT 1 FROM %st_widget_description LIMIT 1", DB_TABLE_PREFIX))) {
+    $comm->query(sprintf("ALTER TABLE %st_widget DROP COLUMN s_content", DB_TABLE_PREFIX));
+  }
+
   $comm->query(sprintf("INSERT INTO %st_preference VALUES ('osclass', 'widget_locale_strict', '0', 'BOOLEAN')", DB_TABLE_PREFIX));
   $comm->query(sprintf("INSERT INTO %st_preference VALUES ('osclass', 'widget_custom_sections', '', 'STRING')", DB_TABLE_PREFIX));
   $comm->query(sprintf("INSERT INTO %st_preference VALUES ('osclass', 'category_bulk_expiration_options', '14d,1m,3m', 'STRING')", DB_TABLE_PREFIX));
@@ -985,8 +1014,25 @@ if($current_version < 840) {
 }
 
 if($current_version < 841) {
-  // Security release, no database changes. Backups made by earlier versions in the web root move to the protected backup folder.
-  $backup_dir = osc_backup_path();
+  $comm->query($widget_table_sql);   // missing on sites older than 8.2.0 that were upgraded to 8.4.0
+
+  // Backups made by earlier versions in the web root move to the protected backup folder.
+  // Same folder as osc_backup_path(), that function is known since 8.4.1 only
+  $backup_dir = rtrim(trim((string)osc_get_preference('tools_backup_folder', 'osclass')), '/\\') . '/';
+
+  if($backup_dir == '/' || $backup_dir == rtrim(osc_base_path(), '/\\') . '/') {
+    $backup_dir = rtrim(osc_base_path(), '/\\') . '/_backup/';
+
+    if(!is_dir($backup_dir)) {
+      @mkdir($backup_dir, 0755, true);
+    }
+
+    if(is_dir($backup_dir) && !file_exists($backup_dir . '.htaccess')) {
+      @file_put_contents($backup_dir . '.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nDeny from all\n</IfModule>\n");
+      @file_put_contents($backup_dir . 'index.php', '<?php http_response_code(404);');
+    }
+  }
+
   foreach((array)@scandir(ABS_PATH) as $backup_file) {
     if(preg_match('/^(osclass_(db|file)_backup_[0-9]+\.(sql|zip)|osclass_backup\.[a-z0-9._\-]+)$/iD', (string)$backup_file) && is_file(ABS_PATH . $backup_file) && $backup_dir != ABS_PATH) {
       @rename(ABS_PATH . $backup_file, $backup_dir . $backup_file);
